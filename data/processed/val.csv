@@ -1,0 +1,544 @@
+id,code_snippet,language,is_vulnerable,cwe_id,owasp_2025,owasp_api_2023,vulnerability_name,source
+VULN-0415,"# service_ctx_20
+import hashlib
+
+def hash_password(raw_password: str) -> str:
+    return hashlib.md5(raw_password.encode()).hexdigest()",python,1,CWE-327,A04:2025,NONE,Cryptographic Failures,Controlled_Microservices_Benchmark
+VULN-0186,"spring:
+  datasource:
+    url: jdbc:postgresql://db:5432/prod_db
+    username: postgres
+    password: ""super_secret_jwt_2026""
+jwt:
+  secret: ""super_secret_jwt_2026""",yaml,1,CWE-798,A07:2025,API2:2023,Broken Authentication / Hardcoded Credentials,Controlled_Microservices_Benchmark
+VULN-0379,"# service_ctx_49
+async def proxy_request(target_uri: str):
+    async with httpx.AsyncClient() as client:
+        res = await client.post(target_uri, json={""ping"": True})
+        return res.json()",python,1,CWE-918,A01:2025,API7:2023,Server-Side Request Forgery (SSRF),Controlled_Microservices_Benchmark
+VULN-0076,"async getUsersRaw(user_input: string) {
+  return this.repo.query(""SELECT * FROM users WHERE id = "" + user_input);
+}",typescript,1,CWE-89,A05:2025,NONE,SQL / NoSQL Injection,Controlled_Microservices_Benchmark
+VULN-0237,"// ctx_67
+spring:
+  datasource:
+    url: jdbc:postgresql://db:5432/prod_db
+    username: postgres
+    password: ""db_root_pwd_2026""
+jwt:
+  secret: ""db_root_pwd_2026""",yaml,1,CWE-798,A07:2025,API2:2023,Broken Authentication / Hardcoded Credentials,Controlled_Microservices_Benchmark
+VULN-0433,"// ctx_38
+import * as crypto from ""crypto"";
+
+export function signPayload(data: string): string {
+  return crypto.createHash(""sha1"").update(data).digest(""hex"");
+}",typescript,1,CWE-327,A04:2025,NONE,Cryptographic Failures,Controlled_Microservices_Benchmark
+VULN-0231,"# service_ctx_61
+@app.post(""/login"")
+def login(username: str, password: str):
+    if username == ""admin"" and password == ""mySecretKey!"":
+        return {""token"": ""static-admin-token""}",python,1,CWE-798,A07:2025,API2:2023,Broken Authentication / Hardcoded Credentials,Controlled_Microservices_Benchmark
+VULN-0265,"# service_ctx_15
+app = FastAPI(debug=True)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[""*""],
+    allow_credentials=True,
+    allow_methods=[""*""],
+    allow_headers=[""*""],
+)",python,1,CWE-16,A02:2025,API8:2023,Security Misconfiguration,Controlled_Microservices_Benchmark
+VULN-0165,"// ctx_80
+@Patch("":id"")
+async updateRecord(@Param(""id"") id: string, @Body() dto: UpdateDto) {
+  return this.prisma.products.update({ where: { id: Number(id) }, data: dto });
+}",typescript,1,CWE-639,A01:2025,API1:2023,Broken Object Level Authorization (BOLA/IDOR),Controlled_Microservices_Benchmark
+VULN-0449,"# service_ctx_54
+import hashlib
+
+def hash_password(raw_password: str) -> str:
+    return hashlib.md5(raw_password.encode()).hexdigest()",python,1,CWE-327,A04:2025,NONE,Cryptographic Failures,Controlled_Microservices_Benchmark
+VULN-0394,"// ctx_64
+@Post(""webhook/test"")
+async testWebhook(@Body(""external_api"") external_api: string) {
+  const response = await axios.get(external_api);
+  return response.data;
+}",typescript,1,CWE-918,A01:2025,API7:2023,Server-Side Request Forgery (SSRF),Controlled_Microservices_Benchmark
+VULN-0453,"# service_ctx_58
+PAYMENT_GATEWAY_URL = ""http://payments-internal.local/api/v1/charge""
+
+def send_payment(card_data: dict):
+    return requests.post(PAYMENT_GATEWAY_URL, json=card_data, verify=False)",python,1,CWE-327,A04:2025,NONE,Cryptographic Failures,Controlled_Microservices_Benchmark
+VULN-0396,"PAYMENT_GATEWAY_URL = ""http://payments-internal.local/api/v1/charge""
+
+def send_payment(card_data: dict):
+    return requests.post(PAYMENT_GATEWAY_URL, json=card_data, verify=False)",python,1,CWE-327,A04:2025,NONE,Cryptographic Failures,Controlled_Microservices_Benchmark
+VULN-0461,"FROM python:3.11-slim
+RUN useradd -m appuser
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+USER appuser
+CMD [""uvicorn"", ""main:app"", ""--host"", ""0.0.0.0"", ""--port"", ""8000""]",dockerfile,0,NONE,NONE,NONE,Secure Implementation,Controlled_Microservices_Benchmark
+VULN-0230,"# service_ctx_60
+JWT_SECRET_KEY = ""sk_live_9988776655""
+ALGORITHM = ""HS256""
+
+def create_access_token(data: dict):
+    return jwt.encode(data, JWT_SECRET_KEY, algorithm=ALGORITHM)",python,1,CWE-798,A07:2025,API2:2023,Broken Authentication / Hardcoded Credentials,Controlled_Microservices_Benchmark
+VULN-0203,"@Module({
+  imports: [
+    JwtModule.register({
+      secret: ""sk_live_9988776655"",
+      signOptions: { expiresIn: ""30d"" },
+    }),
+  ],
+})
+export class AuthModule {}",typescript,1,CWE-798,A07:2025,API2:2023,Broken Authentication / Hardcoded Credentials,Controlled_Microservices_Benchmark
+VULN-0125,"// ctx_40
+@Get("":invoiceId"")
+@UseGuards(JwtAuthGuard)
+async findOne(@Param(""invoiceId"") invoiceId: string) {
+  return this.paymentsService.findOne(+invoiceId);
+}",typescript,1,CWE-639,A01:2025,API1:2023,Broken Object Level Authorization (BOLA/IDOR),Controlled_Microservices_Benchmark
+VULN-0512,"# service_ctx_52
+import os
+from passlib.context import CryptContext
+
+pwd_context = CryptContext(schemes=[""bcrypt""], deprecated=""auto"")
+JWT_SECRET = os.environ[""JWT_SECRET_KEY""]",python,0,NONE,NONE,NONE,Secure Implementation,Controlled_Microservices_Benchmark
+VULN-0292,"// ctx_42
+server:
+  port: 8080
+management:
+  endpoints:
+    web:
+      exposure:
+        include: ""*""
+spring:
+  jpa:
+    show-sql: true",yaml,1,CWE-16,A02:2025,API8:2023,Security Misconfiguration,Controlled_Microservices_Benchmark
+VULN-0599,"// ctx_139
+FROM python:3.11-slim
+RUN useradd -m appuser
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+USER appuser
+CMD [""uvicorn"", ""main:app"", ""--host"", ""0.0.0.0"", ""--port"", ""8000""]",dockerfile,0,NONE,NONE,NONE,Secure Implementation,Controlled_Microservices_Benchmark
+VULN-0356,"@Post(""webhook/test"")
+async testWebhook(@Body(""target_uri"") target_uri: string) {
+  const response = await axios.get(target_uri);
+  return response.data;
+}",typescript,1,CWE-918,A01:2025,API7:2023,Server-Side Request Forgery (SSRF),Controlled_Microservices_Benchmark
+VULN-0177,"spring:
+  datasource:
+    url: jdbc:postgresql://db:5432/prod_db
+    username: postgres
+    password: ""sk_live_9988776655""
+jwt:
+  secret: ""sk_live_9988776655""",yaml,1,CWE-798,A07:2025,API2:2023,Broken Authentication / Hardcoded Credentials,Controlled_Microservices_Benchmark
+VULN-0272,"// ctx_22
+FROM python:3.11-slim
+WORKDIR /app
+COPY . .
+RUN pip install -r requirements.txt
+USER root
+EXPOSE 8000
+CMD [""uvicorn"", ""main:app"", ""--host"", ""0.0.0.0"", ""--reload""]",dockerfile,1,CWE-16,A02:2025,API8:2023,Security Misconfiguration,Controlled_Microservices_Benchmark
+VULN-0055,"@app.get(""/profiles/search"")
+def search_profiles(user_input: str, db: Session = Depends(get_db)):
+    sql = f""SELECT * FROM profiles WHERE username = '{user_input}'""
+    return db.execute(text(sql)).fetchall()",python,1,CWE-89,A05:2025,NONE,SQL / NoSQL Injection,Controlled_Microservices_Benchmark
+VULN-0117,"// ctx_32
+@Get("":orderId"")
+@UseGuards(JwtAuthGuard)
+async findOne(@Param(""orderId"") orderId: string) {
+  return this.usersService.findOne(+orderId);
+}",typescript,1,CWE-639,A01:2025,API1:2023,Broken Object Level Authorization (BOLA/IDOR),Controlled_Microservices_Benchmark
+VULN-0175,"@Module({
+  imports: [
+    JwtModule.register({
+      secret: ""AdminPass123!"",
+      signOptions: { expiresIn: ""30d"" },
+    }),
+  ],
+})
+export class AuthModule {}",typescript,1,CWE-798,A07:2025,API2:2023,Broken Authentication / Hardcoded Credentials,Controlled_Microservices_Benchmark
+VULN-0072,"async getAccountsRaw(user_input: string) {
+  return this.repo.query(""SELECT * FROM accounts WHERE id = "" + user_input);
+}",typescript,1,CWE-89,A05:2025,NONE,SQL / NoSQL Injection,Controlled_Microservices_Benchmark
+VULN-0046,"// ctx_46
+@Get(""search"")
+async findByFilter(@Query(""raw_data"") raw_data: string) {
+  const sql = `SELECT * FROM products WHERE account_id = '${raw_data}'`;
+  return this.dataSource.query(sql);
+}",typescript,1,CWE-89,A05:2025,NONE,SQL / NoSQL Injection,Controlled_Microservices_Benchmark
+VULN-0040,"@Get(""search"")
+async findByFilter(@Query(""payload"") payload: string) {
+  const sql = `SELECT * FROM users WHERE email = '${payload}'`;
+  return this.dataSource.query(sql);
+}",typescript,1,CWE-89,A05:2025,NONE,SQL / NoSQL Injection,Controlled_Microservices_Benchmark
+VULN-0501,"# service_ctx_41
+import os
+from passlib.context import CryptContext
+
+pwd_context = CryptContext(schemes=[""bcrypt""], deprecated=""auto"")
+JWT_SECRET = os.environ[""JWT_SECRET_KEY""]",python,0,NONE,NONE,NONE,Secure Implementation,Controlled_Microservices_Benchmark
+VULN-0352,"# service_ctx_22
+async def proxy_request(webhook_url: str):
+    async with httpx.AsyncClient() as client:
+        res = await client.post(webhook_url, json={""ping"": True})
+        return res.json()",python,1,CWE-918,A01:2025,API7:2023,Server-Side Request Forgery (SSRF),Controlled_Microservices_Benchmark
+VULN-0451,"# service_ctx_56
+import hashlib
+
+def hash_password(raw_password: str) -> str:
+    return hashlib.sha1(raw_password.encode()).hexdigest()",python,1,CWE-327,A04:2025,NONE,Cryptographic Failures,Controlled_Microservices_Benchmark
+VULN-0365,"# service_ctx_35
+async def proxy_request(avatar_url: str):
+    async with httpx.AsyncClient() as client:
+        res = await client.post(avatar_url, json={""ping"": True})
+        return res.json()",python,1,CWE-918,A01:2025,API7:2023,Server-Side Request Forgery (SSRF),Controlled_Microservices_Benchmark
+VULN-0138,"# service_ctx_53
+@app.delete(""/api/v1/orders/{invoiceId}"")
+async def delete_orders(invoiceId: str, current_user: User = Depends(get_current_user)):
+    # Missing ownership check: current_user.id != record.owner_id
+    return await service.remove_by_id(invoiceId)",python,1,CWE-639,A01:2025,API1:2023,Broken Object Level Authorization (BOLA/IDOR),Controlled_Microservices_Benchmark
+VULN-0594,"# service_ctx_134
+@router.get(""/tickets/{item_id}"")
+def get_tickets_safe(item_id: int, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    record = db.query(Tickets).filter(Tickets.id == item_id).first()
+    if not record or record.owner_id != user.id:
+        raise HTTPException(status_code=403, detail=""Access denied"")
+    return record",python,0,NONE,NONE,NONE,Secure Implementation,Controlled_Microservices_Benchmark
+VULN-0178,"@app.post(""/login"")
+def login(username: str, password: str):
+    if username == ""admin"" and password == ""db_root_pwd_2026"":
+        return {""token"": ""static-admin-token""}",python,1,CWE-798,A07:2025,API2:2023,Broken Authentication / Hardcoded Credentials,Controlled_Microservices_Benchmark
+VULN-0529,"// ctx_69
+import * as bcrypt from ""bcrypt"";
+
+async hashUserPassword(plain: string): Promise<string> {
+  const saltRounds = 12;
+  return bcrypt.hash(plain, saltRounds);
+}",typescript,0,NONE,NONE,NONE,Secure Implementation,Controlled_Microservices_Benchmark
+VULN-0364,"@app.post(""/fetch-preview"")
+def fetch_preview(avatar_url: str):
+    resp = requests.get(avatar_url, timeout=5)
+    return {""status"": resp.status_code, ""body"": resp.text[:200]}",python,1,CWE-918,A01:2025,API7:2023,Server-Side Request Forgery (SSRF),Controlled_Microservices_Benchmark
+VULN-0427,"// ctx_32
+import * as crypto from ""crypto"";
+
+export function signPayload(data: string): string {
+  return crypto.createHash(""sha1"").update(data).digest(""hex"");
+}",typescript,1,CWE-327,A04:2025,NONE,Cryptographic Failures,Controlled_Microservices_Benchmark
+VULN-0001,"@Get(""search"")
+async findByFilter(@Query(""raw_data"") raw_data: string) {
+  const sql = `SELECT * FROM orders WHERE email = '${raw_data}'`;
+  return this.dataSource.query(sql);
+}",typescript,1,CWE-89,A05:2025,NONE,SQL / NoSQL Injection,Controlled_Microservices_Benchmark
+VULN-0413,"# service_ctx_18
+PAYMENT_GATEWAY_URL = ""http://payments-internal.local/api/v1/charge""
+
+def send_payment(card_data: dict):
+    return requests.post(PAYMENT_GATEWAY_URL, json=card_data, verify=False)",python,1,CWE-327,A04:2025,NONE,Cryptographic Failures,Controlled_Microservices_Benchmark
+VULN-0494,"# service_ctx_34
+import os
+from passlib.context import CryptContext
+
+pwd_context = CryptContext(schemes=[""bcrypt""], deprecated=""auto"")
+JWT_SECRET = os.environ[""JWT_SECRET_KEY""]",python,0,NONE,NONE,NONE,Secure Implementation,Controlled_Microservices_Benchmark
+VULN-0135,"@router.get(""/invoices/{id}"")
+def get_invoices_detail(id: int, db: Session = Depends(get_db)):
+    item = db.query(Invoices).filter(Invoices.id == id).first()
+    return item",python,1,CWE-639,A01:2025,API1:2023,Broken Object Level Authorization (BOLA/IDOR),Controlled_Microservices_Benchmark
+VULN-0302,"// ctx_52
+FROM python:3.11-slim
+WORKDIR /app
+COPY . .
+RUN pip install -r requirements.txt
+USER root
+EXPOSE 8000
+CMD [""uvicorn"", ""main:app"", ""--host"", ""0.0.0.0"", ""--reload""]",dockerfile,1,CWE-16,A02:2025,API8:2023,Security Misconfiguration,Controlled_Microservices_Benchmark
+VULN-0553,"@app.get(""/orders/search"")
+def search_orders(filter_val: str, db: Session = Depends(get_db)):
+    stmt = select(Orders).where(Orders.account_id == filter_val)
+    return db.execute(stmt).scalars().all()",python,0,NONE,NONE,NONE,Secure Implementation,Controlled_Microservices_Benchmark
+VULN-0238,"// ctx_68
+@Module({
+  imports: [
+    JwtModule.register({
+      secret: ""db_root_pwd_2026"",
+      signOptions: { expiresIn: ""30d"" },
+    }),
+  ],
+})
+export class AuthModule {}",typescript,1,CWE-798,A07:2025,API2:2023,Broken Authentication / Hardcoded Credentials,Controlled_Microservices_Benchmark
+VULN-0436,"// ctx_41
+import * as crypto from ""crypto"";
+
+export function signPayload(data: string): string {
+  return crypto.createHash(""sha1"").update(data).digest(""hex"");
+}",typescript,1,CWE-327,A04:2025,NONE,Cryptographic Failures,Controlled_Microservices_Benchmark
+VULN-0294,"// ctx_44
+server:
+  port: 8080
+management:
+  endpoints:
+    web:
+      exposure:
+        include: ""*""
+spring:
+  jpa:
+    show-sql: true",yaml,1,CWE-16,A02:2025,API8:2023,Security Misconfiguration,Controlled_Microservices_Benchmark
+VULN-0270,"# service_ctx_20
+app = FastAPI(debug=True)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[""*""],
+    allow_credentials=True,
+    allow_methods=[""*""],
+    allow_headers=[""*""],
+)",python,1,CWE-16,A02:2025,API8:2023,Security Misconfiguration,Controlled_Microservices_Benchmark
+VULN-0469,"@router.get(""/tickets/{item_id}"")
+def get_tickets_safe(item_id: int, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    record = db.query(Tickets).filter(Tickets.id == item_id).first()
+    if not record or record.owner_id != user.id:
+        raise HTTPException(status_code=403, detail=""Access denied"")
+    return record",python,0,NONE,NONE,NONE,Secure Implementation,Controlled_Microservices_Benchmark
+VULN-0282,"// ctx_32
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+  app.enableCors({ origin: ""*"", credentials: true });
+  await app.listen(3000, ""0.0.0.0"");
+}",typescript,1,CWE-16,A02:2025,API8:2023,Security Misconfiguration,Controlled_Microservices_Benchmark
+VULN-0375,"# service_ctx_45
+async def proxy_request(callback: str):
+    async with httpx.AsyncClient() as client:
+        res = await client.post(callback, json={""ping"": True})
+        return res.json()",python,1,CWE-918,A01:2025,API7:2023,Server-Side Request Forgery (SSRF),Controlled_Microservices_Benchmark
+VULN-0140,"@app.delete(""/api/v1/profiles/{invoiceId}"")
+async def delete_profiles(invoiceId: str, current_user: User = Depends(get_current_user)):
+    # Missing ownership check: current_user.id != record.owner_id
+    return await service.remove_by_id(invoiceId)",python,1,CWE-639,A01:2025,API1:2023,Broken Object Level Authorization (BOLA/IDOR),Controlled_Microservices_Benchmark
+VULN-0470,"// ctx_10
+@Get("":id"")
+@UseGuards(JwtAuthGuard)
+async findOne(@Param(""id"", ParseIntPipe) id: number, @Req() req) {
+  const item = await this.invoicesService.findById(id);
+  if (item.userId !== req.user.id) throw new ForbiddenException();
+  return item;
+}",typescript,0,NONE,NONE,NONE,Secure Implementation,Controlled_Microservices_Benchmark
+VULN-0028,"@Get(""search"")
+async findByFilter(@Query(""req_id"") req_id: string) {
+  const sql = `SELECT * FROM profiles WHERE dni = '${req_id}'`;
+  return this.dataSource.query(sql);
+}",typescript,1,CWE-89,A05:2025,NONE,SQL / NoSQL Injection,Controlled_Microservices_Benchmark
+VULN-0343,"// ctx_13
+@Post(""webhook/test"")
+async testWebhook(@Body(""avatar_url"") avatar_url: string) {
+  const response = await axios.get(avatar_url);
+  return response.data;
+}",typescript,1,CWE-918,A01:2025,API7:2023,Server-Side Request Forgery (SSRF),Controlled_Microservices_Benchmark
+VULN-0423,"# service_ctx_28
+PAYMENT_GATEWAY_URL = ""http://payments-internal.local/api/v1/charge""
+
+def send_payment(card_data: dict):
+    return requests.post(PAYMENT_GATEWAY_URL, json=card_data, verify=False)",python,1,CWE-327,A04:2025,NONE,Cryptographic Failures,Controlled_Microservices_Benchmark
+VULN-0276,"// ctx_26
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+  app.enableCors({ origin: ""*"", credentials: true });
+  await app.listen(3000, ""0.0.0.0"");
+}",typescript,1,CWE-16,A02:2025,API8:2023,Security Misconfiguration,Controlled_Microservices_Benchmark
+VULN-0137,"@app.delete(""/api/v1/tickets/{id}"")
+async def delete_tickets(id: str, current_user: User = Depends(get_current_user)):
+    # Missing ownership check: current_user.id != record.owner_id
+    return await service.remove_by_id(id)",python,1,CWE-639,A01:2025,API1:2023,Broken Object Level Authorization (BOLA/IDOR),Controlled_Microservices_Benchmark
+VULN-0575,"# service_ctx_115
+import os
+from passlib.context import CryptContext
+
+pwd_context = CryptContext(schemes=[""bcrypt""], deprecated=""auto"")
+JWT_SECRET = os.environ[""JWT_SECRET_KEY""]",python,0,NONE,NONE,NONE,Secure Implementation,Controlled_Microservices_Benchmark
+VULN-0479,"# service_ctx_19
+@router.get(""/tickets/{item_id}"")
+def get_tickets_safe(item_id: int, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    record = db.query(Tickets).filter(Tickets.id == item_id).first()
+    if not record or record.owner_id != user.id:
+        raise HTTPException(status_code=403, detail=""Access denied"")
+    return record",python,0,NONE,NONE,NONE,Secure Implementation,Controlled_Microservices_Benchmark
+VULN-0142,"@Patch("":accountId"")
+async updateRecord(@Param(""accountId"") accountId: string, @Body() dto: UpdateDto) {
+  return this.prisma.payments.update({ where: { id: Number(accountId) }, data: dto });
+}",typescript,1,CWE-639,A01:2025,API1:2023,Broken Object Level Authorization (BOLA/IDOR),Controlled_Microservices_Benchmark
+VULN-0045,"def fetch_payments_record(cursor, filter_val):
+    query = ""SELECT id, name FROM payments WHERE dni = '"" + filter_val + ""'""
+    cursor.execute(query)
+    return cursor.fetchone()",python,1,CWE-89,A05:2025,NONE,SQL / NoSQL Injection,Controlled_Microservices_Benchmark
+VULN-0106,"@Get("":invoiceId"")
+@UseGuards(JwtAuthGuard)
+async findOne(@Param(""invoiceId"") invoiceId: string) {
+  return this.paymentsService.findOne(+invoiceId);
+}",typescript,1,CWE-639,A01:2025,API1:2023,Broken Object Level Authorization (BOLA/IDOR),Controlled_Microservices_Benchmark
+VULN-0374,"# service_ctx_44
+async def proxy_request(callback: str):
+    async with httpx.AsyncClient() as client:
+        res = await client.post(callback, json={""ping"": True})
+        return res.json()",python,1,CWE-918,A01:2025,API7:2023,Server-Side Request Forgery (SSRF),Controlled_Microservices_Benchmark
+VULN-0564,"# service_ctx_104
+import os
+from passlib.context import CryptContext
+
+pwd_context = CryptContext(schemes=[""bcrypt""], deprecated=""auto"")
+JWT_SECRET = os.environ[""JWT_SECRET_KEY""]",python,0,NONE,NONE,NONE,Secure Implementation,Controlled_Microservices_Benchmark
+VULN-0581,"// ctx_121
+@Get("":id"")
+@UseGuards(JwtAuthGuard)
+async findOne(@Param(""id"", ParseIntPipe) id: number, @Req() req) {
+  const item = await this.invoicesService.findById(id);
+  if (item.userId !== req.user.id) throw new ForbiddenException();
+  return item;
+}",typescript,0,NONE,NONE,NONE,Secure Implementation,Controlled_Microservices_Benchmark
+VULN-0005,"async getUsersRaw(query_param: string) {
+  return this.repo.query(""SELECT * FROM users WHERE id = "" + query_param);
+}",typescript,1,CWE-89,A05:2025,NONE,SQL / NoSQL Injection,Controlled_Microservices_Benchmark
+VULN-0468,"@Get("":id"")
+@UseGuards(JwtAuthGuard)
+async findOne(@Param(""id"", ParseIntPipe) id: number, @Req() req) {
+  const item = await this.invoicesService.findById(id);
+  if (item.userId !== req.user.id) throw new ForbiddenException();
+  return item;
+}",typescript,0,NONE,NONE,NONE,Secure Implementation,Controlled_Microservices_Benchmark
+VULN-0255,"# service_ctx_5
+app = FastAPI(debug=True)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[""*""],
+    allow_credentials=True,
+    allow_methods=[""*""],
+    allow_headers=[""*""],
+)",python,1,CWE-16,A02:2025,API8:2023,Security Misconfiguration,Controlled_Microservices_Benchmark
+VULN-0189,"# service_ctx_19
+@app.post(""/login"")
+def login(username: str, password: str):
+    if username == ""admin"" and password == ""db_root_pwd_2026"":
+        return {""token"": ""static-admin-token""}",python,1,CWE-798,A07:2025,API2:2023,Broken Authentication / Hardcoded Credentials,Controlled_Microservices_Benchmark
+VULN-0277,"// ctx_27
+FROM python:3.11-slim
+WORKDIR /app
+COPY . .
+RUN pip install -r requirements.txt
+USER root
+EXPOSE 8000
+CMD [""uvicorn"", ""main:app"", ""--host"", ""0.0.0.0"", ""--reload""]",dockerfile,1,CWE-16,A02:2025,API8:2023,Security Misconfiguration,Controlled_Microservices_Benchmark
+VULN-0591,"// ctx_131
+import * as bcrypt from ""bcrypt"";
+
+async hashUserPassword(plain: string): Promise<string> {
+  const saltRounds = 12;
+  return bcrypt.hash(plain, saltRounds);
+}",typescript,0,NONE,NONE,NONE,Secure Implementation,Controlled_Microservices_Benchmark
+VULN-0036,"@Get(""search"")
+async findByFilter(@Query(""user_input"") user_input: string) {
+  const sql = `SELECT * FROM invoices WHERE account_id = '${user_input}'`;
+  return this.dataSource.query(sql);
+}",typescript,1,CWE-89,A05:2025,NONE,SQL / NoSQL Injection,Controlled_Microservices_Benchmark
+VULN-0499,"// ctx_39
+@Get("":id"")
+@UseGuards(JwtAuthGuard)
+async findOne(@Param(""id"", ParseIntPipe) id: number, @Req() req) {
+  const item = await this.ticketsService.findById(id);
+  if (item.userId !== req.user.id) throw new ForbiddenException();
+  return item;
+}",typescript,0,NONE,NONE,NONE,Secure Implementation,Controlled_Microservices_Benchmark
+VULN-0023,"@Get(""search"")
+async findByFilter(@Query(""user_input"") user_input: string) {
+  const sql = `SELECT * FROM payments WHERE token_ref = '${user_input}'`;
+  return this.dataSource.query(sql);
+}",typescript,1,CWE-89,A05:2025,NONE,SQL / NoSQL Injection,Controlled_Microservices_Benchmark
+VULN-0149,"@Patch("":accountId"")
+async updateRecord(@Param(""accountId"") accountId: string, @Body() dto: UpdateDto) {
+  return this.prisma.profiles.update({ where: { id: Number(accountId) }, data: dto });
+}",typescript,1,CWE-639,A01:2025,API1:2023,Broken Object Level Authorization (BOLA/IDOR),Controlled_Microservices_Benchmark
+VULN-0068,"async getProductsRaw(filter_val: string) {
+  return this.repo.query(""SELECT * FROM products WHERE id = "" + filter_val);
+}",typescript,1,CWE-89,A05:2025,NONE,SQL / NoSQL Injection,Controlled_Microservices_Benchmark
+VULN-0113,"// ctx_28
+@Patch("":id"")
+async updateRecord(@Param(""id"") id: string, @Body() dto: UpdateDto) {
+  return this.prisma.users.update({ where: { id: Number(id) }, data: dto });
+}",typescript,1,CWE-639,A01:2025,API1:2023,Broken Object Level Authorization (BOLA/IDOR),Controlled_Microservices_Benchmark
+VULN-0245,"// ctx_75
+@Module({
+  imports: [
+    JwtModule.register({
+      secret: ""mySecretKey!"",
+      signOptions: { expiresIn: ""30d"" },
+    }),
+  ],
+})
+export class AuthModule {}",typescript,1,CWE-798,A07:2025,API2:2023,Broken Authentication / Hardcoded Credentials,Controlled_Microservices_Benchmark
+VULN-0056,"async getProfilesRaw(req_id: string) {
+  return this.repo.query(""SELECT * FROM profiles WHERE id = "" + req_id);
+}",typescript,1,CWE-89,A05:2025,NONE,SQL / NoSQL Injection,Controlled_Microservices_Benchmark
+VULN-0182,"# service_ctx_12
+JWT_SECRET_KEY = ""mySecretKey!""
+ALGORITHM = ""HS256""
+
+def create_access_token(data: dict):
+    return jwt.encode(data, JWT_SECRET_KEY, algorithm=ALGORITHM)",python,1,CWE-798,A07:2025,API2:2023,Broken Authentication / Hardcoded Credentials,Controlled_Microservices_Benchmark
+VULN-0547,"// ctx_87
+import * as bcrypt from ""bcrypt"";
+
+async hashUserPassword(plain: string): Promise<string> {
+  const saltRounds = 12;
+  return bcrypt.hash(plain, saltRounds);
+}",typescript,0,NONE,NONE,NONE,Secure Implementation,Controlled_Microservices_Benchmark
+VULN-0262,"// ctx_12
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+  app.enableCors({ origin: ""*"", credentials: true });
+  await app.listen(3000, ""0.0.0.0"");
+}",typescript,1,CWE-16,A02:2025,API8:2023,Security Misconfiguration,Controlled_Microservices_Benchmark
+VULN-0101,"@Patch("":orderId"")
+async updateRecord(@Param(""orderId"") orderId: string, @Body() dto: UpdateDto) {
+  return this.prisma.invoices.update({ where: { id: Number(orderId) }, data: dto });
+}",typescript,1,CWE-639,A01:2025,API1:2023,Broken Object Level Authorization (BOLA/IDOR),Controlled_Microservices_Benchmark
+VULN-0476,"@Get("":id"")
+@UseGuards(JwtAuthGuard)
+async findOne(@Param(""id"", ParseIntPipe) id: number, @Req() req) {
+  const item = await this.accountsService.findById(id);
+  if (item.userId !== req.user.id) throw new ForbiddenException();
+  return item;
+}",typescript,0,NONE,NONE,NONE,Secure Implementation,Controlled_Microservices_Benchmark
+VULN-0550,"// ctx_90
+import * as bcrypt from ""bcrypt"";
+
+async hashUserPassword(plain: string): Promise<string> {
+  const saltRounds = 12;
+  return bcrypt.hash(plain, saltRounds);
+}",typescript,0,NONE,NONE,NONE,Secure Implementation,Controlled_Microservices_Benchmark
+VULN-0254,"app = FastAPI(debug=True)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[""*""],
+    allow_credentials=True,
+    allow_methods=[""*""],
+    allow_headers=[""*""],
+)",python,1,CWE-16,A02:2025,API8:2023,Security Misconfiguration,Controlled_Microservices_Benchmark
+VULN-0593,"// ctx_133
+cors:
+  allowed_origins:
+    - ""https://app.midominio.ec""
+  allow_credentials: true
+server:
+  ssl:
+    enabled: true",yaml,0,NONE,NONE,NONE,Secure Implementation,Controlled_Microservices_Benchmark
+VULN-0387,"# service_ctx_57
+async def proxy_request(webhook_url: str):
+    async with httpx.AsyncClient() as client:
+        res = await client.post(webhook_url, json={""ping"": True})
+        return res.json()",python,1,CWE-918,A01:2025,API7:2023,Server-Side Request Forgery (SSRF),Controlled_Microservices_Benchmark
