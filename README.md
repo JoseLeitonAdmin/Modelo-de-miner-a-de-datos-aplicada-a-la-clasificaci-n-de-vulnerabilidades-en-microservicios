@@ -116,15 +116,14 @@ pytest                                       # pruebas automatizadas
 ## Entregables y demostración
 
 * [Informe técnico](docs/informe_tecnico.md): metodología, métricas, resultados, limitaciones e instrucciones de demostración.
-* [Guía breve de exposición](docs/guia_exposicion_ingeniero.md): resumen, comandos y archivos para presentar al ingeniero.
+* [Guía para aplicar VulnMiner al backend NestJS de prueba](../proyectoPrueba/productos-categorias-espam/GUIA_INTEGRACION_VULNMINER.md): requisitos, comando de análisis y archivos necesarios.
 * [Ficha del modelo](models/model_card.json), [comparación de clasificadores](results/model_comparison.csv) y [evaluación independiente](results/assess_summary.json).
-* Reporte del escaneo de `proyectoPrueba`: [HTML](results/proyectoPrueba/analisis.html) y [JSON](results/proyectoPrueba/analisis.json). Son hallazgos potenciales, no confirmaciones; ese proyecto no cuenta con una verdad de referencia independiente.
 
-Desde `laboratorio1`, tras instalar el proyecto, se puede repetir la demostración:
+Desde `laboratorio1`, tras instalar el proyecto, se puede analizar el backend de prueba:
 
 ```bash
-vulnminer scan ../proyectoPrueba/secure-chat-backend --summary-only \
-  --output results/proyectoPrueba --format json,html
+vulnminer scan ../proyectoPrueba/productos-categorias-espam --summary-only \
+  --output ../proyectoPrueba/productos-categorias-espam/reportes/vulnminer --format json,html
 ```
 
 ## Cobertura OWASP

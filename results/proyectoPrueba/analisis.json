@@ -4,7 +4,7 @@
     "tool_version": "1.0.0",
     "project": "secure-chat-backend",
     "root": "/Users/josecito/Desktop/SOFTWARE SEGURO/proyectoPrueba/secure-chat-backend",
-    "timestamp": "2026-12-01 08:03:30",
+    "timestamp": "2026-12-01 08:37:06",
     "standards": [
       "api2023",
       "owasp2025"
@@ -12,7 +12,7 @@
     "services_count": 2,
     "files_count": 82,
     "blocks_count": 211,
-    "duration_seconds": 1.2,
+    "duration_seconds": 1.19,
     "thresholds": {
       "min_confidence": 0.55,
       "review_threshold": 0.75
