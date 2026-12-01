@@ -1,0 +1,23 @@
+server:
+  port: 8081
+  error:
+    include-stacktrace: always
+    include-message: always
+
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/products
+    username: products
+    password: ${PRODUCTS_DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always

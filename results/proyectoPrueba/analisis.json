@@ -1,0 +1,2532 @@
+{
+  "metadata": {
+    "tool": "VulnMiner",
+    "tool_version": "1.0.0",
+    "project": "secure-chat-backend",
+    "root": "/Users/josecito/Desktop/SOFTWARE SEGURO/proyectoPrueba/secure-chat-backend",
+    "timestamp": "2026-12-01 08:03:30",
+    "standards": [
+      "api2023",
+      "owasp2025"
+    ],
+    "services_count": 2,
+    "files_count": 82,
+    "blocks_count": 211,
+    "duration_seconds": 1.2,
+    "thresholds": {
+      "min_confidence": 0.55,
+      "review_threshold": 0.75
+    },
+    "model": {
+      "name": "Regresión Logística",
+      "validation_f1_macro": 0.4617,
+      "test_f1_macro": 0.6065,
+      "trained_at": "2026-12-01T07:53:50"
+    },
+    "disclaimer": "Hallazgos potenciales generados por un modelo de aprendizaje supervisado; requieren verificación. La confianza del modelo no equivale a la severidad."
+  },
+  "services": [
+    {
+      "name": "auth-service",
+      "path": "auth-service",
+      "languages": [
+        "typescript"
+      ],
+      "technologies": [
+        "Docker",
+        "NestJS",
+        "Node.js",
+        "TypeScript"
+      ],
+      "files_analyzed": 57
+    },
+    {
+      "name": "stego-service",
+      "path": "stego-service",
+      "languages": [
+        "python"
+      ],
+      "technologies": [
+        "Docker",
+        "FastAPI",
+        "Python"
+      ],
+      "files_analyzed": 23
+    },
+    {
+      "name": "(infraestructura)",
+      "path": ".",
+      "languages": [],
+      "technologies": [
+        "Docker Compose"
+      ],
+      "files_analyzed": 2
+    }
+  ],
+  "summary": {
+    "total_findings": 46,
+    "classified": 32,
+    "pending_review": 14,
+    "by_severity": {
+      "Crítica": 1,
+      "Alta": 17,
+      "Media": 14,
+      "Por determinar": 14
+    },
+    "by_service": {
+      "auth-service": {
+        "Crítica": 1,
+        "total": 31,
+        "Alta": 12,
+        "Media": 7,
+        "Por determinar": 11
+      },
+      "stego-service": {
+        "Alta": 5,
+        "total": 14,
+        "Media": 7,
+        "Por determinar": 2
+      },
+      "(infraestructura)": {
+        "Por determinar": 1,
+        "total": 1
+      }
+    },
+    "by_cwe": {
+      "CWE-78": 1,
+      "CWE-22": 1,
+      "CWE-285": 4,
+      "CWE-798": 10,
+      "CWE-287": 2,
+      "CWE-639": 1,
+      "CWE-755": 5,
+      "CWE-532": 1,
+      "CWE-1395": 3,
+      "CWE-770": 4,
+      "Pendiente de revisión": 14
+    },
+    "by_owasp_2025": {
+      "A01:2025": 6,
+      "A02:2025": 0,
+      "A03:2025": 3,
+      "A04:2025": 0,
+      "A05:2025": 1,
+      "A06:2025": 4,
+      "A07:2025": 12,
+      "A08:2025": 0,
+      "A09:2025": 1,
+      "A10:2025": 5
+    },
+    "by_owasp_api_2023": {
+      "API1:2023": 1,
+      "API2:2023": 12,
+      "API3:2023": 0,
+      "API4:2023": 4,
+      "API5:2023": 4,
+      "API6:2023": 0,
+      "API7:2023": 0,
+      "API8:2023": 5,
+      "API9:2023": 0,
+      "API10:2023": 0
+    }
+  },
+  "owasp_coverage": [
+    {
+      "standard": "OWASP Top 10:2025",
+      "code": "A01:2025",
+      "name": "Pérdida de control de acceso (Broken Access Control)",
+      "cwes": [
+        "CWE-22",
+        "CWE-285",
+        "CWE-639",
+        "CWE-918"
+      ],
+      "status": "Evaluada",
+      "note": ""
+    },
+    {
+      "standard": "OWASP Top 10:2025",
+      "code": "A02:2025",
+      "name": "Configuración de seguridad incorrecta (Security Misconfiguration)",
+      "cwes": [
+        "CWE-16"
+      ],
+      "status": "Evaluada",
+      "note": ""
+    },
+    {
+      "standard": "OWASP Top 10:2025",
+      "code": "A03:2025",
+      "name": "Fallas en la cadena de suministro de software (Software Supply Chain Failures)",
+      "cwes": [
+        "CWE-1395"
+      ],
+      "status": "Evaluada",
+      "note": ""
+    },
+    {
+      "standard": "OWASP Top 10:2025",
+      "code": "A04:2025",
+      "name": "Fallas criptográficas (Cryptographic Failures)",
+      "cwes": [
+        "CWE-295",
+        "CWE-327"
+      ],
+      "status": "Evaluada",
+      "note": ""
+    },
+    {
+      "standard": "OWASP Top 10:2025",
+      "code": "A05:2025",
+      "name": "Inyección (Injection)",
+      "cwes": [
+        "CWE-78",
+        "CWE-89"
+      ],
+      "status": "Evaluada",
+      "note": ""
+    },
+    {
+      "standard": "OWASP Top 10:2025",
+      "code": "A06:2025",
+      "name": "Diseño inseguro (Insecure Design)",
+      "cwes": [
+        "CWE-770"
+      ],
+      "status": "Evaluada parcialmente",
+      "note": "Solo se evalúa la ausencia de límites de recursos (CWE-770); el diseño inseguro en general requiere modelado de amenazas."
+    },
+    {
+      "standard": "OWASP Top 10:2025",
+      "code": "A07:2025",
+      "name": "Fallas de autenticación (Authentication Failures)",
+      "cwes": [
+        "CWE-287",
+        "CWE-798"
+      ],
+      "status": "Evaluada",
+      "note": ""
+    },
+    {
+      "standard": "OWASP Top 10:2025",
+      "code": "A08:2025",
+      "name": "Fallas en la integridad del software o de los datos (Software or Data Integrity Failures)",
+      "cwes": [
+        "CWE-502",
+        "CWE-915"
+      ],
+      "status": "Evaluada",
+      "note": ""
+    },
+    {
+      "standard": "OWASP Top 10:2025",
+      "code": "A09:2025",
+      "name": "Fallas en el registro, alerta y monitoreo de seguridad (Security Logging and Alerting Failures)",
+      "cwes": [
+        "CWE-532"
+      ],
+      "status": "Evaluada",
+      "note": ""
+    },
+    {
+      "standard": "OWASP Top 10:2025",
+      "code": "A10:2025",
+      "name": "Manejo inadecuado de condiciones excepcionales (Mishandling of Exceptional Conditions)",
+      "cwes": [
+        "CWE-755"
+      ],
+      "status": "Evaluada",
+      "note": ""
+    },
+    {
+      "standard": "OWASP API Security Top 10:2023",
+      "code": "API1:2023",
+      "name": "Autorización incorrecta a nivel de objeto (Broken Object Level Authorization)",
+      "cwes": [
+        "CWE-639"
+      ],
+      "status": "Evaluada",
+      "note": ""
+    },
+    {
+      "standard": "OWASP API Security Top 10:2023",
+      "code": "API2:2023",
+      "name": "Autenticación incorrecta (Broken Authentication)",
+      "cwes": [
+        "CWE-287",
+        "CWE-798"
+      ],
+      "status": "Evaluada",
+      "note": ""
+    },
+    {
+      "standard": "OWASP API Security Top 10:2023",
+      "code": "API3:2023",
+      "name": "Autorización incorrecta a nivel de propiedades del objeto (Broken Object Property Level Authorization)",
+      "cwes": [
+        "CWE-915"
+      ],
+      "status": "Evaluada",
+      "note": ""
+    },
+    {
+      "standard": "OWASP API Security Top 10:2023",
+      "code": "API4:2023",
+      "name": "Consumo ilimitado de recursos (Unrestricted Resource Consumption)",
+      "cwes": [
+        "CWE-770"
+      ],
+      "status": "Evaluada",
+      "note": ""
+    },
+    {
+      "standard": "OWASP API Security Top 10:2023",
+      "code": "API5:2023",
+      "name": "Autorización incorrecta a nivel de función (Broken Function Level Authorization)",
+      "cwes": [
+        "CWE-285"
+      ],
+      "status": "Evaluada",
+      "note": ""
+    },
+    {
+      "standard": "OWASP API Security Top 10:2023",
+      "code": "API6:2023",
+      "name": "Acceso ilimitado a flujos de negocio sensibles (Unrestricted Access to Sensitive Business Flows)",
+      "cwes": [],
+      "status": "No evaluada",
+      "note": "Requiere conocer la lógica de negocio (flujos sensibles como compras o registros masivos); no es inferible de fragmentos de código aislados."
+    },
+    {
+      "standard": "OWASP API Security Top 10:2023",
+      "code": "API7:2023",
+      "name": "Falsificación de solicitudes del lado del servidor (Server Side Request Forgery)",
+      "cwes": [
+        "CWE-918"
+      ],
+      "status": "Evaluada",
+      "note": ""
+    },
+    {
+      "standard": "OWASP API Security Top 10:2023",
+      "code": "API8:2023",
+      "name": "Configuración de seguridad incorrecta (Security Misconfiguration)",
+      "cwes": [
+        "CWE-16",
+        "CWE-755"
+      ],
+      "status": "Evaluada",
+      "note": ""
+    },
+    {
+      "standard": "OWASP API Security Top 10:2023",
+      "code": "API9:2023",
+      "name": "Gestión inadecuada del inventario de API (Improper Inventory Management)",
+      "cwes": [],
+      "status": "No evaluada",
+      "note": "La gestión de inventario (versiones obsoletas, hosts no documentados) depende de la infraestructura desplegada y no del código fuente."
+    },
+    {
+      "standard": "OWASP API Security Top 10:2023",
+      "code": "API10:2023",
+      "name": "Consumo inseguro de API (Unsafe Consumption of APIs)",
+      "cwes": [
+        "CWE-295"
+      ],
+      "status": "Evaluada",
+      "note": ""
+    }
+  ],
+  "findings": [
+    {
+      "id": "VM-001",
+      "service": "auth-service",
+      "file": "auth-service/src/database/migrations/1793836800000-InitIdentitySchema.ts",
+      "line": 11,
+      "block_start_line": 7,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": "CWE-78",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A05:2025"
+      ],
+      "owasp_2025_names": [
+        "Inyección (Injection)"
+      ],
+      "owasp_api_2023": [],
+      "owasp_api_2023_names": [],
+      "problem": "Inyección de comandos del sistema operativo",
+      "evidence": {
+        "line": 11,
+        "line_text": "await q.query(`",
+        "snippet": "export class InitIdentitySchema1793836800000 implements MigrationInterface\n  public async up(q: QueryRunner): Promise<void> {\n    await q.query(`\n      CREATE TABLE users (\n        id            uuid        PRIMARY KEY DEFAULT gen_random_uuid(),\n        username      varchar(50)  NOT NULL,\n        email         varchar(254) NOT NULL,\n        password_hash text         NOT NULL,\n        status        varchar(16)  NOT NULL DEFAULT 'active',\n        created_at    timestamptz  NOT NULL DEFAULT now(),\n        updated_at    timestamptz  NOT NULL DEFAULT now(),\n        CONSTRAINT uq_users_username UNIQUE (username),\n        CONSTRAINT uq_users_email    UNIQUE (email),\n        CONSTRAINT ck_users_status   CHECK (status IN ('active', 'inactive'))\n      )`);\n    await q.query(`\n      CREATE TABLE roles (\n        id          uuid        PRIMARY KEY DEFAULT gen_random_uuid(),\n        name        varchar(50) NOT NULL,\n        description text,\n        status      varchar(16) NOT NULL DEFAULT 'active',\n        created_at  timestamptz NOT NULL DEFAULT now(),\n        updated_at  timestamptz NOT NULL DEFAULT now(),\n        CONSTRAINT uq_roles_name   UNIQUE (name),\n        CONSTRAINT ck_roles_status CHECK (status IN ('active', 'inactive'))\n      )`);",
+        "snippet_start_line": 7,
+        "occlusion_drop": 0.568,
+        "model_top_terms": [
+          "static__string_literal_ratio",
+          "static__path_param",
+          "static__symbol_density",
+          "tok__name",
+          "tok__uuid",
+          "tok__random uuid"
+        ],
+        "static_indicators": []
+      },
+      "confidence": 0.572,
+      "probability_vulnerable": 0.766,
+      "severity": "Crítica",
+      "severity_justification": "La ejecución de comandos con datos del usuario puede comprometer por completo el contenedor o el host.",
+      "remediation": "Evitar shell=True / exec con cadenas; usar listas de argumentos, librerías nativas en vez de comandos y validar contra listas blancas.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-002",
+      "service": "stego-service",
+      "file": "stego-service/app/files/storage.py",
+      "line": 15,
+      "block_start_line": 12,
+      "language": "python",
+      "artifact_type": "source",
+      "cwe_id": "CWE-22",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A01:2025"
+      ],
+      "owasp_2025_names": [
+        "Pérdida de control de acceso (Broken Access Control)"
+      ],
+      "owasp_api_2023": [],
+      "owasp_api_2023_names": [],
+      "problem": "Recorrido de rutas (Path Traversal)",
+      "evidence": {
+        "line": 15,
+        "line_text": "fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)",
+        "snippet": "def quarantine(quarantine_dir: Path, analysis_id: str, data: bytes) -> Path:\n    name = uuid.UUID(analysis_id).hex  # valida y normaliza: solo [0-9a-f]{32}\n    path = quarantine_dir / name\n    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)\n    with os.fdopen(fd, \"wb\") as fh:\n        fh.write(data)\n    return path",
+        "snippet_start_line": 12,
+        "occlusion_drop": 0.799,
+        "model_top_terms": [
+          "static__file_access",
+          "tok__path",
+          "tok__os",
+          "tok__name",
+          "static__log_line_count",
+          "tok__fh"
+        ],
+        "static_indicators": [
+          "file_access"
+        ]
+      },
+      "confidence": 0.979,
+      "probability_vulnerable": 0.985,
+      "severity": "Alta",
+      "severity_justification": "Un nombre de archivo controlado por el usuario puede leer o sobrescribir archivos fuera del directorio previsto.",
+      "remediation": "Normalizar la ruta (realpath / Path.resolve / normalize), verificar que permanece dentro del directorio base y usar identificadores en lugar de nombres de archivo del cliente.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": true
+    },
+    {
+      "id": "VM-003",
+      "service": "auth-service",
+      "file": "auth-service/src/user-roles/user-roles.controller.ts",
+      "line": 68,
+      "block_start_line": 40,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": "CWE-285",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A01:2025"
+      ],
+      "owasp_2025_names": [
+        "Pérdida de control de acceso (Broken Access Control)"
+      ],
+      "owasp_api_2023": [
+        "API5:2023"
+      ],
+      "owasp_api_2023_names": [
+        "Autorización incorrecta a nivel de función (Broken Function Level Authorization)"
+      ],
+      "problem": "Autorización incorrecta a nivel de función",
+      "evidence": {
+        "line": 68,
+        "line_text": "@Delete(':id')",
+        "snippet": "@Controller('api/user-roles')\n@UseGuards(JwtAuthGuard, PermissionsGuard)\n@RequirePermission('user_roles.manage')\nexport class UserRolesController\n  @Delete(':id')\n  @ApiOperation({ summary: 'Revoca una asignación' })\n  @ApiNoContentResponse({ description: 'Asignación eliminada' })\n  @ApiResponse({ status: 400, description: 'id inválido', type: ErrorResponse })\n  @ApiResponse({\n    status: 404,\n    description: 'Asignación no encontrada',\n    type: ErrorResponse,\n  })\n  @HttpCode(204)\n  revoke(\n    @Param('id', ParseUUIDPipe) id: string,\n    @Req() req: AuthenticatedRequest,\n  ) {\n    return this.userRoles.revoke(id, req.user.id);\n  }",
+        "snippet_start_line": 40,
+        "occlusion_drop": 0.208,
+        "model_top_terms": [
+          "static__privileged_action",
+          "static__auth_dependency",
+          "static__route_definition",
+          "static__symbol_density",
+          "static__string_literal_ratio",
+          "tok__response"
+        ],
+        "static_indicators": [
+          "privileged_action",
+          "route_definition"
+        ]
+      },
+      "confidence": 0.9,
+      "probability_vulnerable": 0.943,
+      "severity": "Alta",
+      "severity_justification": "Funciones administrativas o sensibles quedan accesibles sin verificar el rol del usuario.",
+      "remediation": "Aplicar control de acceso basado en roles en cada endpoint privilegiado (@Roles/@PreAuthorize/Depends(require_role)) con política de denegación por defecto.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación manual / prueba dinámica",
+      "corroborated_by_static_indicator": true
+    },
+    {
+      "id": "VM-004",
+      "service": "auth-service",
+      "file": "auth-service/src/common/swagger.ts",
+      "line": 9,
+      "block_start_line": 5,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": "CWE-798",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A07:2025"
+      ],
+      "owasp_2025_names": [
+        "Fallas de autenticación (Authentication Failures)"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "owasp_api_2023_names": [
+        "Autenticación incorrecta (Broken Authentication)"
+      ],
+      "problem": "Credenciales o secretos embebidos en el código",
+      "evidence": {
+        "line": 9,
+        "line_text": "'Usuarios, roles N:M, JWT RS256 y autorización RBAC desde BD. Errores: { statusCode, message }.',",
+        "snippet": "export function setupSwagger(app: INestApplication): void {\n  const config = new DocumentBuilder()\n    .setTitle('AUTH service')\n    .setDescription(\n      'Usuarios, roles N:M, JWT RS256 y autorización RBAC desde BD. Errores: { statusCode, message }.',\n    )\n    .setVersion('1.0')\n    .addBearerAuth({ type: 'http', scheme: 'bearer', bearerFormat: 'JWT' })\n    .addApiKey(\n      { type: 'apiKey', in: 'header', name: 'X-Service-Token' },\n      'service-token',\n    )\n    .build();\n  SwaggerModule.setup(\n    'api/docs',\n    app,\n    SwaggerModule.createDocument(app, config),\n  );\n}",
+        "snippet_start_line": 5,
+        "occlusion_drop": 0.743,
+        "model_top_terms": [
+          "static__sql_parameterized",
+          "static__string_literal_ratio",
+          "static__jwt_usage",
+          "static__log_line_count",
+          "tok__set",
+          "tok__module"
+        ],
+        "static_indicators": []
+      },
+      "confidence": 0.889,
+      "probability_vulnerable": 0.891,
+      "severity": "Alta",
+      "severity_justification": "Un secreto en el repositorio queda expuesto a cualquiera con acceso al código o a la imagen y permite falsificar tokens o acceder a servicios.",
+      "remediation": "Mover los secretos a variables de entorno o a un gestor de secretos (Vault, AWS/GCP Secret Manager), rotar los secretos expuestos y añadir detección de secretos en CI.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-005",
+      "service": "stego-service",
+      "file": "stego-service/app/detection/classifier.py",
+      "line": 15,
+      "block_start_line": 9,
+      "language": "python",
+      "artifact_type": "source",
+      "cwe_id": "CWE-798",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A07:2025"
+      ],
+      "owasp_2025_names": [
+        "Fallas de autenticación (Authentication Failures)"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "owasp_api_2023_names": [
+        "Autenticación incorrecta (Broken Authentication)"
+      ],
+      "problem": "Credenciales o secretos embebidos en el código",
+      "evidence": {
+        "line": 15,
+        "line_text": "\"técnicas en frecuencia ni datos en metadatos; imágenes planas, con paleta o pequeñas pueden \"",
+        "snippet": "TECHNIQUE = \"lsb_chi_square\"\nLIMITATIONS = (\n    \"Resultado indicativo, no concluyente: 'sospechoso' es un indicio estadístico, no una prueba. \"\n    \"El ataque chi-cuadrado detecta reemplazo LSB secuencial con tasas medias o altas; \"\n    \"pierde sensibilidad con incrustación dispersa o de baja tasa, no detecta LSB matching (±1), \"\n    \"técnicas en frecuencia ni datos en metadatos; imágenes planas, con paleta o pequeñas pueden \"\n    \"dar falsos positivos o resultados no concluyentes. 'sin_indicios' no garantiza ausencia de datos ocultos.\"\n)",
+        "snippet_start_line": 9,
+        "occlusion_drop": 0.018,
+        "model_top_terms": [
+          "static__string_literal_ratio",
+          "static__log_line_count",
+          "tok__t",
+          "tok__no",
+          "tok__as"
+        ],
+        "static_indicators": []
+      },
+      "confidence": 0.799,
+      "probability_vulnerable": 0.965,
+      "severity": "Alta",
+      "severity_justification": "Un secreto en el repositorio queda expuesto a cualquiera con acceso al código o a la imagen y permite falsificar tokens o acceder a servicios.",
+      "remediation": "Mover los secretos a variables de entorno o a un gestor de secretos (Vault, AWS/GCP Secret Manager), rotar los secretos expuestos y añadir detección de secretos en CI.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-006",
+      "service": "auth-service",
+      "file": "auth-service/src/database/seeds/seed-data.ts",
+      "line": 8,
+      "block_start_line": 5,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": "CWE-798",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A07:2025"
+      ],
+      "owasp_2025_names": [
+        "Fallas de autenticación (Authentication Failures)"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "owasp_api_2023_names": [
+        "Autenticación incorrecta (Broken Authentication)"
+      ],
+      "problem": "Credenciales o secretos embebidos en el código",
+      "evidence": {
+        "line": 8,
+        "line_text": "description: 'Administración de usuarios, roles y asignaciones',",
+        "snippet": "export const SEED_ROLES = [\n  {\n    name: 'ADMIN',\n    description: 'Administración de usuarios, roles y asignaciones',\n  },\n  { name: 'ANALYST', description: 'Análisis esteganográfico de imágenes' },\n  { name: 'USER', description: 'Usuario básico del chat' },\n] as const;",
+        "snippet_start_line": 5,
+        "occlusion_drop": 0.117,
+        "model_top_terms": [
+          "static__privileged_action",
+          "static__string_literal_ratio",
+          "static__log_line_count",
+          "tok__b",
+          "tok__as",
+          "tok__admin"
+        ],
+        "static_indicators": []
+      },
+      "confidence": 0.79,
+      "probability_vulnerable": 0.953,
+      "severity": "Alta",
+      "severity_justification": "Un secreto en el repositorio queda expuesto a cualquiera con acceso al código o a la imagen y permite falsificar tokens o acceder a servicios.",
+      "remediation": "Mover los secretos a variables de entorno o a un gestor de secretos (Vault, AWS/GCP Secret Manager), rotar los secretos expuestos y añadir detección de secretos en CI.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-007",
+      "service": "stego-service",
+      "file": "stego-service/app/security/authz_client.py",
+      "line": 14,
+      "block_start_line": 14,
+      "language": "python",
+      "artifact_type": "source",
+      "cwe_id": "CWE-798",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A07:2025"
+      ],
+      "owasp_2025_names": [
+        "Fallas de autenticación (Authentication Failures)"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "owasp_api_2023_names": [
+        "Autenticación incorrecta (Broken Authentication)"
+      ],
+      "problem": "Credenciales o secretos embebidos en el código",
+      "evidence": {
+        "line": 14,
+        "line_text": "CHECK_PATH = \"/internal/authorization/check\"",
+        "snippet": "CHECK_PATH = \"/internal/authorization/check\"",
+        "snippet_start_line": 14,
+        "occlusion_drop": 0.765,
+        "model_top_terms": [
+          "static__string_literal_ratio",
+          "static__privileged_action",
+          "static__log_line_count",
+          "tok__internal"
+        ],
+        "static_indicators": []
+      },
+      "confidence": 0.765,
+      "probability_vulnerable": 0.983,
+      "severity": "Alta",
+      "severity_justification": "Un secreto en el repositorio queda expuesto a cualquiera con acceso al código o a la imagen y permite falsificar tokens o acceder a servicios.",
+      "remediation": "Mover los secretos a variables de entorno o a un gestor de secretos (Vault, AWS/GCP Secret Manager), rotar los secretos expuestos y añadir detección de secretos en CI.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-008",
+      "service": "auth-service",
+      "file": "auth-service/src/users/users.controller.ts",
+      "line": 40,
+      "block_start_line": 31,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": "CWE-285",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A01:2025"
+      ],
+      "owasp_2025_names": [
+        "Pérdida de control de acceso (Broken Access Control)"
+      ],
+      "owasp_api_2023": [
+        "API5:2023"
+      ],
+      "owasp_api_2023_names": [
+        "Autorización incorrecta a nivel de función (Broken Function Level Authorization)"
+      ],
+      "problem": "Autorización incorrecta a nivel de función",
+      "evidence": {
+        "line": 40,
+        "line_text": "description: 'Sin permiso (solo ADMIN)',",
+        "snippet": "@ApiTags('users')\n@ApiBearerAuth()\n@ApiResponse({\n  status: 401,\n  description: 'Token ausente, inválido o revocado',\n  type: ErrorResponse,\n})\n@ApiResponse({\n  status: 403,\n  description: 'Sin permiso (solo ADMIN)',\n  type: ErrorResponse,\n})\n@Controller('api/users')\n@UseGuards(JwtAuthGuard, PermissionsGuard)\n@RequirePermission('users.manage')\nexport class UsersController {",
+        "snippet_start_line": 31,
+        "occlusion_drop": 0.719,
+        "model_top_terms": [
+          "static__privileged_action",
+          "static__jwt_usage",
+          "static__auth_dependency",
+          "static__symbol_density",
+          "static__string_literal_ratio",
+          "tok__users"
+        ],
+        "static_indicators": [
+          "privileged_action"
+        ]
+      },
+      "confidence": 0.753,
+      "probability_vulnerable": 0.785,
+      "severity": "Alta",
+      "severity_justification": "Funciones administrativas o sensibles quedan accesibles sin verificar el rol del usuario.",
+      "remediation": "Aplicar control de acceso basado en roles en cada endpoint privilegiado (@Roles/@PreAuthorize/Depends(require_role)) con política de denegación por defecto.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación manual / prueba dinámica",
+      "corroborated_by_static_indicator": true
+    },
+    {
+      "id": "VM-009",
+      "service": "auth-service",
+      "file": "auth-service/src/common/swagger-models.ts",
+      "line": 76,
+      "block_start_line": 67,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": "CWE-798",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A07:2025"
+      ],
+      "owasp_2025_names": [
+        "Fallas de autenticación (Authentication Failures)"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "owasp_api_2023_names": [
+        "Autenticación incorrecta (Broken Authentication)"
+      ],
+      "problem": "Credenciales o secretos embebidos en el código",
+      "evidence": {
+        "line": 76,
+        "line_text": "'no_active_role_grants_permission',",
+        "snippet": "  @ApiProperty({ nullable: true, type: String, format: 'uuid' })\n  subject_id: string | null;\n  @ApiProperty({ example: 'steganography.analyze' }) action: string;\n  @ApiProperty() allowed: boolean;\n  @ApiProperty({\n    enum: [\n      'active_role_grants_permission',\n      'no_active_role_grants_permission',\n      'user_inactive',\n      'token_revoked',\n      'invalid_subject_token',\n      'unknown_action',\n    ],\n  })\n  reason: string;",
+        "snippet_start_line": 67,
+        "occlusion_drop": 0.066,
+        "model_top_terms": [
+          "static__privileged_action",
+          "static__string_literal_ratio",
+          "static__log_line_count",
+          "tok__subject",
+          "tok__active",
+          "tok__type"
+        ],
+        "static_indicators": []
+      },
+      "confidence": 0.74,
+      "probability_vulnerable": 0.906,
+      "severity": "Alta",
+      "severity_justification": "Un secreto en el repositorio queda expuesto a cualquiera con acceso al código o a la imagen y permite falsificar tokens o acceder a servicios.",
+      "remediation": "Mover los secretos a variables de entorno o a un gestor de secretos (Vault, AWS/GCP Secret Manager), rotar los secretos expuestos y añadir detección de secretos en CI.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-010",
+      "service": "stego-service",
+      "file": "stego-service/app/security/jwt_verifier.py",
+      "line": 47,
+      "block_start_line": 36,
+      "language": "python",
+      "artifact_type": "source",
+      "cwe_id": "CWE-287",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A07:2025"
+      ],
+      "owasp_2025_names": [
+        "Fallas de autenticación (Authentication Failures)"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "owasp_api_2023_names": [
+        "Autenticación incorrecta (Broken Authentication)"
+      ],
+      "problem": "Autenticación incorrecta (verificación de tokens/credenciales débil)",
+      "evidence": {
+        "line": 47,
+        "line_text": "claims = jwt.decode(",
+        "snippet": "class JwtVerifier:\n    def verify(self, token: str) -> VerifiedToken:\n        try:\n            claims = jwt.decode(\n                token,\n                self._key,\n                algorithms=[ALGORITHM],  # lista cerrada: rechaza none/HS*/otros\n                audience=self._audience,\n                issuer=self._issuer,\n                options={\"require\": REQUIRED_CLAIMS},\n            )\n        except jwt.InvalidTokenError as exc:\n            raise TokenError(type(exc).__name__) from None\n        if not _is_uuid(claims[\"sub\"]) or not _is_uuid(claims[\"jti\"]):\n            raise TokenError(\"sub/jti no UUID\")\n        if not isinstance(claims[\"exp\"], int):\n            raise TokenError(\"exp no entero\")\n        return VerifiedToken(sub=claims[\"sub\"], jti=claims[\"jti\"], exp=claims[\"exp\"], raw=token)",
+        "snippet_start_line": 36,
+        "occlusion_drop": 0.68,
+        "model_top_terms": [
+          "static__auth_weak_verification",
+          "static__safe_error_handling",
+          "static__jwt_usage",
+          "static__log_line_count",
+          "static__config_line_ratio",
+          "tok__token"
+        ],
+        "static_indicators": [
+          "auth_weak_verification"
+        ]
+      },
+      "confidence": 0.681,
+      "probability_vulnerable": 0.681,
+      "severity": "Alta",
+      "severity_justification": "Tokens aceptados sin verificar firma/expiración o credenciales comparadas en claro permiten suplantar usuarios.",
+      "remediation": "Verificar firma, algoritmo permitido, expiración y audiencia de los JWT; almacenar contraseñas con bcrypt/argon2 y comparar con funciones de tiempo constante.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": true
+    },
+    {
+      "id": "VM-011",
+      "service": "auth-service",
+      "file": "auth-service/src/database/seeds/seed.ts",
+      "line": 58,
+      "block_start_line": 15,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": "CWE-798",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A07:2025"
+      ],
+      "owasp_2025_names": [
+        "Fallas de autenticación (Authentication Failures)"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "owasp_api_2023_names": [
+        "Autenticación incorrecta (Broken Authentication)"
+      ],
+      "problem": "Credenciales o secretos embebidos en el código",
+      "evidence": {
+        "line": 58,
+        "line_text": "WHERE u.username = $1 AND r.name = 'ADMIN'",
+        "snippet": "export async function runSeed(ds: DataSource, env: Env): Promise<void> {\n      `INSERT INTO user_roles (user_id, role_id)\n       SELECT u.id, r.id FROM users u, roles r\n       WHERE u.username = $1 AND r.name = 'ADMIN'\n       ON CONFLICT (user_id, role_id) DO NOTHING`,\n      [env.ADMIN_USERNAME],\n    );\n  });\n}",
+        "snippet_start_line": 15,
+        "occlusion_drop": 0.603,
+        "model_top_terms": [
+          "static__sql_parameterized",
+          "static__string_literal_ratio",
+          "static__privileged_action",
+          "static__log_line_count",
+          "tok__username",
+          "tok__datasource"
+        ],
+        "static_indicators": []
+      },
+      "confidence": 0.627,
+      "probability_vulnerable": 0.673,
+      "severity": "Alta",
+      "severity_justification": "Un secreto en el repositorio queda expuesto a cualquiera con acceso al código o a la imagen y permite falsificar tokens o acceder a servicios.",
+      "remediation": "Mover los secretos a variables de entorno o a un gestor de secretos (Vault, AWS/GCP Secret Manager), rotar los secretos expuestos y añadir detección de secretos en CI.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-012",
+      "service": "auth-service",
+      "file": "auth-service/src/database/typeorm-options.ts",
+      "line": 18,
+      "block_start_line": 12,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": "CWE-798",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A07:2025"
+      ],
+      "owasp_2025_names": [
+        "Fallas de autenticación (Authentication Failures)"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "owasp_api_2023_names": [
+        "Autenticación incorrecta (Broken Authentication)"
+      ],
+      "problem": "Credenciales o secretos embebidos en el código",
+      "evidence": {
+        "line": 18,
+        "line_text": "password: env.DB_PASSWORD,",
+        "snippet": "export function buildDataSourceOptions(env: DbEnv): DataSourceOptions {\n  return {\n    type: 'postgres',\n    host: env.DB_HOST,\n    port: env.DB_PORT,\n    username: env.DB_USER,\n    password: env.DB_PASSWORD,\n    database: env.DB_NAME,\n    entities: ENTITIES,\n    migrations: MIGRATIONS,\n    synchronize: false,\n    migrationsRun: false,\n    logging: ['error'],\n  };\n}",
+        "snippet_start_line": 12,
+        "occlusion_drop": 0.511,
+        "model_top_terms": [
+          "static__config_secret_literal",
+          "static__log_line_count",
+          "static__string_literal_ratio",
+          "tok__env db",
+          "tok__postgres",
+          "tok__data source"
+        ],
+        "static_indicators": [
+          "config_secret_literal"
+        ]
+      },
+      "confidence": 0.622,
+      "probability_vulnerable": 0.651,
+      "severity": "Alta",
+      "severity_justification": "Un secreto en el repositorio queda expuesto a cualquiera con acceso al código o a la imagen y permite falsificar tokens o acceder a servicios.",
+      "remediation": "Mover los secretos a variables de entorno o a un gestor de secretos (Vault, AWS/GCP Secret Manager), rotar los secretos expuestos y añadir detección de secretos en CI.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": true
+    },
+    {
+      "id": "VM-013",
+      "service": "auth-service",
+      "file": "auth-service/src/database/seeds/seed-data.ts",
+      "line": 34,
+      "block_start_line": 33,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": "CWE-798",
+      "label_rank": "principal",
+      "secondary_cwes": [
+        "CWE-285"
+      ],
+      "owasp_2025": [
+        "A07:2025"
+      ],
+      "owasp_2025_names": [
+        "Fallas de autenticación (Authentication Failures)"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "owasp_api_2023_names": [
+        "Autenticación incorrecta (Broken Authentication)"
+      ],
+      "problem": "Credenciales o secretos embebidos en el código",
+      "evidence": {
+        "line": 34,
+        "line_text": "ADMIN: SEED_PERMISSIONS.map((p) => p.name),",
+        "snippet": "export const SEED_ROLE_PERMISSIONS: Record<RoleName, PermissionName[]> = {\n  ADMIN: SEED_PERMISSIONS.map((p) => p.name),\n  ANALYST: [\n    'profile.read',\n    'steganography.analyze',\n    'steganography.results.read_own',\n  ],\n  USER: ['profile.read'],\n};",
+        "snippet_start_line": 33,
+        "occlusion_drop": 0.195,
+        "model_top_terms": [
+          "static__privileged_action",
+          "static__string_literal_ratio",
+          "static__log_line_count",
+          "tok__p",
+          "tok__= admin",
+          "tok__admin"
+        ],
+        "static_indicators": []
+      },
+      "confidence": 0.598,
+      "probability_vulnerable": 0.918,
+      "severity": "Alta",
+      "severity_justification": "Un secreto en el repositorio queda expuesto a cualquiera con acceso al código o a la imagen y permite falsificar tokens o acceder a servicios.",
+      "remediation": "Mover los secretos a variables de entorno o a un gestor de secretos (Vault, AWS/GCP Secret Manager), rotar los secretos expuestos y añadir detección de secretos en CI.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-014",
+      "service": "auth-service",
+      "file": "auth-service/src/auth/decorators/require-permission.decorator.ts",
+      "line": 7,
+      "block_start_line": 7,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": "CWE-639",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A01:2025"
+      ],
+      "owasp_2025_names": [
+        "Pérdida de control de acceso (Broken Access Control)"
+      ],
+      "owasp_api_2023": [
+        "API1:2023"
+      ],
+      "owasp_api_2023_names": [
+        "Autorización incorrecta a nivel de objeto (Broken Object Level Authorization)"
+      ],
+      "problem": "Autorización insuficiente sobre objetos (BOLA / IDOR)",
+      "evidence": {
+        "line": 7,
+        "line_text": "export const RequirePermission = Reflector.createDecorator<string>();",
+        "snippet": "export const RequirePermission = Reflector.createDecorator<string>();",
+        "snippet_start_line": 7,
+        "occlusion_drop": 0.595,
+        "model_top_terms": [
+          "static__path_param",
+          "static__symbol_density"
+        ],
+        "static_indicators": [
+          "path_param"
+        ]
+      },
+      "confidence": 0.595,
+      "probability_vulnerable": 0.988,
+      "severity": "Alta",
+      "severity_justification": "Un usuario autenticado podría leer o modificar recursos de otros usuarios cambiando el identificador en la petición.",
+      "remediation": "Comprobar en cada operación que el recurso pertenece al usuario autenticado (owner_id == current_user.id) o que tiene un rol que lo autoriza; filtrar consultas por propietario.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación manual / prueba dinámica",
+      "corroborated_by_static_indicator": true
+    },
+    {
+      "id": "VM-015",
+      "service": "stego-service",
+      "file": "stego-service/app/main.py",
+      "line": 32,
+      "block_start_line": 28,
+      "language": "python",
+      "artifact_type": "source",
+      "cwe_id": "CWE-798",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A07:2025"
+      ],
+      "owasp_2025_names": [
+        "Fallas de autenticación (Authentication Failures)"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "owasp_api_2023_names": [
+        "Autenticación incorrecta (Broken Authentication)"
+      ],
+      "problem": "Credenciales o secretos embebidos en el código",
+      "evidence": {
+        "line": 32,
+        "line_text": "\"protegida exige JWT RS256 válido y una decisión afirmativa de AUTH. Errores: `{\\\"detail\\\": \\\"...\\\"}`. \"",
+        "snippet": "app = FastAPI(\n    title=\"STEGO · Secure Chat\",\n    version=\"1.0.0\",\n    description=\"Análisis estadístico LSB (chi-cuadrado) de imágenes PNG/BMP. Deny by default: cada petición \"\n    \"protegida exige JWT RS256 válido y una decisión afirmativa de AUTH. Errores: `{\\\"detail\\\": \\\"...\\\"}`. \"\n    \"El resultado `sospechoso` es un indicio, no una prueba.\",\n    lifespan=lifespan,\n)",
+        "snippet_start_line": 28,
+        "occlusion_drop": 0.216,
+        "model_top_terms": [
+          "static__string_literal_ratio",
+          "static__jwt_usage",
+          "static__log_line_count",
+          "tok__auth",
+          "tok__app",
+          "tok__v"
+        ],
+        "static_indicators": []
+      },
+      "confidence": 0.574,
+      "probability_vulnerable": 0.709,
+      "severity": "Alta",
+      "severity_justification": "Un secreto en el repositorio queda expuesto a cualquiera con acceso al código o a la imagen y permite falsificar tokens o acceder a servicios.",
+      "remediation": "Mover los secretos a variables de entorno o a un gestor de secretos (Vault, AWS/GCP Secret Manager), rotar los secretos expuestos y añadir detección de secretos en CI.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-016",
+      "service": "auth-service",
+      "file": "auth-service/src/auth/auth.service.ts",
+      "line": 27,
+      "block_start_line": 27,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": "CWE-798",
+      "label_rank": "principal",
+      "secondary_cwes": [
+        "CWE-78"
+      ],
+      "owasp_2025": [
+        "A07:2025"
+      ],
+      "owasp_2025_names": [
+        "Fallas de autenticación (Authentication Failures)"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "owasp_api_2023_names": [
+        "Autenticación incorrecta (Broken Authentication)"
+      ],
+      "problem": "Credenciales o secretos embebidos en el código",
+      "evidence": {
+        "line": 27,
+        "line_text": "const INVALID = 'Credenciales inválidas';",
+        "snippet": "const INVALID = 'Credenciales inválidas';",
+        "snippet_start_line": 27,
+        "occlusion_drop": 0.573,
+        "model_top_terms": [
+          "static__string_literal_ratio",
+          "static__log_line_count"
+        ],
+        "static_indicators": []
+      },
+      "confidence": 0.573,
+      "probability_vulnerable": 0.952,
+      "severity": "Alta",
+      "severity_justification": "Un secreto en el repositorio queda expuesto a cualquiera con acceso al código o a la imagen y permite falsificar tokens o acceder a servicios.",
+      "remediation": "Mover los secretos a variables de entorno o a un gestor de secretos (Vault, AWS/GCP Secret Manager), rotar los secretos expuestos y añadir detección de secretos en CI.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-017",
+      "service": "auth-service",
+      "file": "auth-service/src/auth/guards/jwt-auth.guard.ts",
+      "line": 22,
+      "block_start_line": 21,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": "CWE-285",
+      "label_rank": "principal",
+      "secondary_cwes": [
+        "CWE-287"
+      ],
+      "owasp_2025": [
+        "A01:2025"
+      ],
+      "owasp_2025_names": [
+        "Pérdida de control de acceso (Broken Access Control)"
+      ],
+      "owasp_api_2023": [
+        "API5:2023"
+      ],
+      "owasp_api_2023_names": [
+        "Autorización incorrecta a nivel de función (Broken Function Level Authorization)"
+      ],
+      "problem": "Autorización incorrecta a nivel de función",
+      "evidence": {
+        "line": 22,
+        "line_text": "export class JwtAuthGuard implements CanActivate",
+        "snippet": "@Injectable()\nexport class JwtAuthGuard implements CanActivate\n  constructor(\n    private readonly tokens: TokenService,\n    @InjectRepository(User) private readonly users: Repository<User>,\n    @InjectRepository(RevokedToken)\n    private readonly revoked: Repository<RevokedToken>,\n  ) {}",
+        "snippet_start_line": 21,
+        "occlusion_drop": 0.194,
+        "model_top_terms": [
+          "static__privileged_action",
+          "static__auth_dependency",
+          "static__symbol_density",
+          "tok__users",
+          "tok__auth guard",
+          "tok__jwtauthguard"
+        ],
+        "static_indicators": [
+          "privileged_action"
+        ]
+      },
+      "confidence": 0.554,
+      "probability_vulnerable": 0.961,
+      "severity": "Alta",
+      "severity_justification": "Funciones administrativas o sensibles quedan accesibles sin verificar el rol del usuario.",
+      "remediation": "Aplicar control de acceso basado en roles en cada endpoint privilegiado (@Roles/@PreAuthorize/Depends(require_role)) con política de denegación por defecto.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación manual / prueba dinámica",
+      "corroborated_by_static_indicator": true
+    },
+    {
+      "id": "VM-018",
+      "service": "auth-service",
+      "file": "auth-service/src/database/seeds/seed-data.ts",
+      "line": 34,
+      "block_start_line": 33,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": "CWE-285",
+      "label_rank": "secundaria",
+      "secondary_cwes": [
+        "CWE-798"
+      ],
+      "owasp_2025": [
+        "A01:2025"
+      ],
+      "owasp_2025_names": [
+        "Pérdida de control de acceso (Broken Access Control)"
+      ],
+      "owasp_api_2023": [
+        "API5:2023"
+      ],
+      "owasp_api_2023_names": [
+        "Autorización incorrecta a nivel de función (Broken Function Level Authorization)"
+      ],
+      "problem": "Autorización incorrecta a nivel de función",
+      "evidence": {
+        "line": 34,
+        "line_text": "ADMIN: SEED_PERMISSIONS.map((p) => p.name),",
+        "snippet": "export const SEED_ROLE_PERMISSIONS: Record<RoleName, PermissionName[]> = {\n  ADMIN: SEED_PERMISSIONS.map((p) => p.name),\n  ANALYST: [\n    'profile.read',\n    'steganography.analyze',\n    'steganography.results.read_own',\n  ],\n  USER: ['profile.read'],\n};",
+        "snippet_start_line": 33,
+        "occlusion_drop": 0.218,
+        "model_top_terms": [
+          "static__privileged_action",
+          "static__symbol_density",
+          "static__string_literal_ratio",
+          "tok__role",
+          "tok__user",
+          "tok__export"
+        ],
+        "static_indicators": [
+          "privileged_action"
+        ]
+      },
+      "confidence": 0.232,
+      "probability_vulnerable": 0.918,
+      "severity": "Alta",
+      "severity_justification": "Funciones administrativas o sensibles quedan accesibles sin verificar el rol del usuario.",
+      "remediation": "Aplicar control de acceso basado en roles en cada endpoint privilegiado (@Roles/@PreAuthorize/Depends(require_role)) con política de denegación por defecto.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación manual / prueba dinámica",
+      "corroborated_by_static_indicator": true
+    },
+    {
+      "id": "VM-019",
+      "service": "auth-service",
+      "file": "auth-service/src/main.ts",
+      "line": 20,
+      "block_start_line": 18,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": "CWE-755",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A10:2025"
+      ],
+      "owasp_2025_names": [
+        "Manejo inadecuado de condiciones excepcionales (Mishandling of Exceptional Conditions)"
+      ],
+      "owasp_api_2023": [
+        "API8:2023"
+      ],
+      "owasp_api_2023_names": [
+        "Configuración de seguridad incorrecta (Security Misconfiguration)"
+      ],
+      "problem": "Manejo inadecuado de excepciones (fail-open, errores silenciados o expuestos)",
+      "evidence": {
+        "line": 20,
+        "line_text": "const msg = err instanceof Error ? err.message : 'error desconocido';",
+        "snippet": "bootstrap().catch((err: unknown) => {\n  // Solo el mensaje: sin valores de configuración.\n  const msg = err instanceof Error ? err.message : 'error desconocido';\n  new Logger('Bootstrap').error(`AUTH no pudo arrancar: ${msg}`);\n  process.exit(1);\n});",
+        "snippet_start_line": 18,
+        "occlusion_drop": 0.79,
+        "model_top_terms": [
+          "static__error_details_exposed",
+          "static__try_catch",
+          "static__env_secret_lookup",
+          "static__path_param",
+          "tok__error",
+          "tok__logger"
+        ],
+        "static_indicators": [
+          "error_details_exposed"
+        ]
+      },
+      "confidence": 0.999,
+      "probability_vulnerable": 0.999,
+      "severity": "Media",
+      "severity_justification": "Silenciar excepciones, continuar en estado inseguro (fail-open) o devolver trazas al cliente filtra información interna y puede saltarse controles.",
+      "remediation": "Capturar excepciones específicas, fallar de forma segura (deny by default), registrar el error en servidor y devolver al cliente mensajes genéricos sin trazas.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": true
+    },
+    {
+      "id": "VM-020",
+      "service": "auth-service",
+      "file": "auth-service/src/auth/auth.service.ts",
+      "line": 97,
+      "block_start_line": 29,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": "CWE-532",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A09:2025"
+      ],
+      "owasp_2025_names": [
+        "Fallas en el registro, alerta y monitoreo de seguridad (Security Logging and Alerting Failures)"
+      ],
+      "owasp_api_2023": [],
+      "owasp_api_2023_names": [],
+      "problem": "Información sensible en registros (logs)",
+      "evidence": {
+        "line": 97,
+        "line_text": "this.logger.log(`token_revoked user_id=${user.id} jti=${user.jti}`);",
+        "snippet": "@Injectable()\nexport class AuthService\n  async logout(user: AuthUser): Promise<void> {\n    await this.revoked\n      .createQueryBuilder()\n      .insert()\n      .values({\n        jti: user.jti,\n        userId: user.id,\n        expiresAt: new Date(user.exp * 1000),\n      })\n      .orIgnore()\n      .execute();\n    this.logger.log(`token_revoked user_id=${user.id} jti=${user.jti}`);\n  }",
+        "snippet_start_line": 29,
+        "occlusion_drop": 0.918,
+        "model_top_terms": [
+          "static__sensitive_in_log",
+          "static__logging_call",
+          "static__log_line_count",
+          "static__path_param",
+          "static__config_line_ratio",
+          "static__string_literal_ratio"
+        ],
+        "static_indicators": [
+          "sensitive_in_log"
+        ]
+      },
+      "confidence": 0.918,
+      "probability_vulnerable": 0.969,
+      "severity": "Media",
+      "severity_justification": "Registrar contraseñas, tokens o datos personales expone credenciales a quien acceda a los logs o al sistema de monitoreo.",
+      "remediation": "Enmascarar o excluir datos sensibles de los logs, usar logging estructurado con filtros de redacción y ajustar niveles DEBUG/TRACE en producción.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": true
+    },
+    {
+      "id": "VM-021",
+      "service": "stego-service",
+      "file": "stego-service/app/security/jwt_verifier.py",
+      "line": 33,
+      "block_start_line": 26,
+      "language": "python",
+      "artifact_type": "source",
+      "cwe_id": "CWE-755",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A10:2025"
+      ],
+      "owasp_2025_names": [
+        "Manejo inadecuado de condiciones excepcionales (Mishandling of Exceptional Conditions)"
+      ],
+      "owasp_api_2023": [
+        "API8:2023"
+      ],
+      "owasp_api_2023_names": [
+        "Configuración de seguridad incorrecta (Security Misconfiguration)"
+      ],
+      "problem": "Manejo inadecuado de excepciones (fail-open, errores silenciados o expuestos)",
+      "evidence": {
+        "line": 33,
+        "line_text": "return True",
+        "snippet": "def _is_uuid(value: object) -> bool:\n    if not isinstance(value, str):\n        return False\n    try:\n        uuid.UUID(value)\n    except ValueError:\n        return False\n    return True",
+        "snippet_start_line": 26,
+        "occlusion_drop": 0.02,
+        "model_top_terms": [
+          "static__try_catch",
+          "tok__error",
+          "tok__is",
+          "tok__except",
+          "tok__return true",
+          "tok__return"
+        ],
+        "static_indicators": []
+      },
+      "confidence": 0.908,
+      "probability_vulnerable": 0.917,
+      "severity": "Media",
+      "severity_justification": "Silenciar excepciones, continuar en estado inseguro (fail-open) o devolver trazas al cliente filtra información interna y puede saltarse controles.",
+      "remediation": "Capturar excepciones específicas, fallar de forma segura (deny by default), registrar el error en servidor y devolver al cliente mensajes genéricos sin trazas.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-022",
+      "service": "stego-service",
+      "file": "stego-service/requirements-dev.txt",
+      "line": 3,
+      "block_start_line": 1,
+      "language": "text",
+      "artifact_type": "dependency",
+      "cwe_id": "CWE-1395",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A03:2025"
+      ],
+      "owasp_2025_names": [
+        "Fallas en la cadena de suministro de software (Software Supply Chain Failures)"
+      ],
+      "owasp_api_2023": [],
+      "owasp_api_2023_names": [],
+      "problem": "Dependencia vulnerable, sin fijar o de origen no confiable",
+      "evidence": {
+        "line": 3,
+        "line_text": "pytest==9.2.0",
+        "snippet": "# STEGO · tests (no entran en la imagen Docker)\n-r requirements.txt\npytest==9.2.0\nrespx==0.23.1",
+        "snippet_start_line": 1,
+        "occlusion_drop": 0.226,
+        "model_top_terms": [
+          "static__dependency_manifest",
+          "static__config_line_ratio",
+          "static__log_line_count",
+          "static__symbol_density",
+          "tok__2 0",
+          "static__dependency_pinned"
+        ],
+        "static_indicators": []
+      },
+      "confidence": 0.794,
+      "probability_vulnerable": 0.819,
+      "severity": "Media",
+      "severity_justification": "Versiones con CVE conocidos, rangos abiertos (*, latest) o instalación desde orígenes no verificados exponen el servicio a la cadena de suministro.",
+      "remediation": "Fijar versiones exactas con lockfiles y hashes, actualizar componentes con CVE (npm audit, pip-audit, OWASP Dependency-Check), usar imágenes base con digest y evitar curl | sh.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-023",
+      "service": "stego-service",
+      "file": "stego-service/requirements.txt",
+      "line": 4,
+      "block_start_line": 1,
+      "language": "text",
+      "artifact_type": "dependency",
+      "cwe_id": "CWE-1395",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A03:2025"
+      ],
+      "owasp_2025_names": [
+        "Fallas en la cadena de suministro de software (Software Supply Chain Failures)"
+      ],
+      "owasp_api_2023": [],
+      "owasp_api_2023_names": [],
+      "problem": "Dependencia vulnerable, sin fijar o de origen no confiable",
+      "evidence": {
+        "line": 4,
+        "line_text": "python-multipart==0.0.33",
+        "snippet": "# STEGO · dependencias de ejecución (versiones fijadas en S1; no cambiarlas)\nfastapi==0.162.0\nuvicorn[standard]==0.54.0\npython-multipart==0.0.33\npydantic==2.14.2\npydantic-settings==2.16.2\nPyJWT[crypto]==2.15.1\ncryptography==50.0.2\nhttpx==0.28.1\npillow==13.0.0\nnumpy==2.5.4\nscipy==1.18.1",
+        "snippet_start_line": 1,
+        "occlusion_drop": 0.037,
+        "model_top_terms": [
+          "static__dependency_manifest",
+          "static__config_line_ratio",
+          "static__log_line_count",
+          "static__symbol_density",
+          "static__dependency_pinned",
+          "tok__2"
+        ],
+        "static_indicators": []
+      },
+      "confidence": 0.758,
+      "probability_vulnerable": 0.769,
+      "severity": "Media",
+      "severity_justification": "Versiones con CVE conocidos, rangos abiertos (*, latest) o instalación desde orígenes no verificados exponen el servicio a la cadena de suministro.",
+      "remediation": "Fijar versiones exactas con lockfiles y hashes, actualizar componentes con CVE (npm audit, pip-audit, OWASP Dependency-Check), usar imágenes base con digest y evitar curl | sh.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-024",
+      "service": "auth-service",
+      "file": "auth-service/src/auth/guards/login-rate-limit.guard.ts",
+      "line": 35,
+      "block_start_line": 25,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": "CWE-770",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A06:2025"
+      ],
+      "owasp_2025_names": [
+        "Diseño inseguro (Insecure Design)"
+      ],
+      "owasp_api_2023": [
+        "API4:2023"
+      ],
+      "owasp_api_2023_names": [
+        "Consumo ilimitado de recursos (Unrestricted Resource Consumption)"
+      ],
+      "problem": "Consumo de recursos sin límites (paginación, tamaño, frecuencia)",
+      "evidence": {
+        "line": 35,
+        "line_text": "this.opts = { limit: 10, windowMs: 60_000, now: Date.now, ...opts };",
+        "snippet": "@Injectable()\nexport class LoginRateLimitGuard implements CanActivate\n  constructor(\n    @Optional()\n    @Inject(LOGIN_RATE_LIMIT_OPTIONS)\n    opts?: Partial<RateLimitOptions>,\n  ) {\n    this.opts = { limit: 10, windowMs: 60_000, now: Date.now, ...opts };\n  }",
+        "snippet_start_line": 25,
+        "occlusion_drop": 0.653,
+        "model_top_terms": [
+          "static__pagination_param",
+          "static__rate_limiting",
+          "static__symbol_density",
+          "static__path_param",
+          "static__config_line_ratio",
+          "tok__limit"
+        ],
+        "static_indicators": [
+          "pagination_param"
+        ]
+      },
+      "confidence": 0.731,
+      "probability_vulnerable": 0.832,
+      "severity": "Media",
+      "severity_justification": "Sin límites de tamaño, paginación o frecuencia un cliente puede agotar memoria, CPU o la base de datos (denegación de servicio).",
+      "remediation": "Imponer límites máximos (page size, tamaño de archivo/body, timeouts), rate limiting por usuario/IP y cuotas en el gateway.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": true
+    },
+    {
+      "id": "VM-025",
+      "service": "stego-service",
+      "file": "stego-service/app/files/validation.py",
+      "line": 48,
+      "block_start_line": 47,
+      "language": "python",
+      "artifact_type": "source",
+      "cwe_id": "CWE-770",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A06:2025"
+      ],
+      "owasp_2025_names": [
+        "Diseño inseguro (Insecure Design)"
+      ],
+      "owasp_api_2023": [
+        "API4:2023"
+      ],
+      "owasp_api_2023_names": [
+        "Consumo ilimitado de recursos (Unrestricted Resource Consumption)"
+      ],
+      "problem": "Consumo de recursos sin límites (paginación, tamaño, frecuencia)",
+      "evidence": {
+        "line": 48,
+        "line_text": "async def read(self, size: int = -1) -> bytes: ...",
+        "snippet": "class _Readable(Protocol):\n    async def read(self, size: int = -1) -> bytes: ...",
+        "snippet_start_line": 47,
+        "occlusion_drop": 0.637,
+        "model_top_terms": [
+          "static__pagination_param",
+          "static__symbol_density",
+          "tok__int",
+          "tok__1",
+          "tok__= 1",
+          "tok__bytes"
+        ],
+        "static_indicators": [
+          "pagination_param"
+        ]
+      },
+      "confidence": 0.69,
+      "probability_vulnerable": 0.917,
+      "severity": "Media",
+      "severity_justification": "Sin límites de tamaño, paginación o frecuencia un cliente puede agotar memoria, CPU o la base de datos (denegación de servicio).",
+      "remediation": "Imponer límites máximos (page size, tamaño de archivo/body, timeouts), rate limiting por usuario/IP y cuotas en el gateway.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": true
+    },
+    {
+      "id": "VM-026",
+      "service": "stego-service",
+      "file": "stego-service/app/routes/analysis.py",
+      "line": 70,
+      "block_start_line": 67,
+      "language": "python",
+      "artifact_type": "source",
+      "cwe_id": "CWE-755",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A10:2025"
+      ],
+      "owasp_2025_names": [
+        "Manejo inadecuado de condiciones excepcionales (Mishandling of Exceptional Conditions)"
+      ],
+      "owasp_api_2023": [
+        "API8:2023"
+      ],
+      "owasp_api_2023_names": [
+        "Configuración de seguridad incorrecta (Security Misconfiguration)"
+      ],
+      "problem": "Manejo inadecuado de excepciones (fail-open, errores silenciados o expuestos)",
+      "evidence": {
+        "line": 70,
+        "line_text": "return raw is not None and int(raw) > max_bytes + _MULTIPART_OVERHEAD",
+        "snippet": "def _declared_too_large(request: Request, max_bytes: int) -> bool:\n    raw = request.headers.get(\"content-length\")\n    try:\n        return raw is not None and int(raw) > max_bytes + _MULTIPART_OVERHEAD\n    except ValueError:\n        return False  # la lectura acotada sigue siendo la barrera real",
+        "snippet_start_line": 67,
+        "occlusion_drop": 0.029,
+        "model_top_terms": [
+          "static__try_catch",
+          "static__limit_enforced",
+          "tok__error",
+          "tok__is",
+          "tok__request request",
+          "tok__except"
+        ],
+        "static_indicators": []
+      },
+      "confidence": 0.677,
+      "probability_vulnerable": 0.69,
+      "severity": "Media",
+      "severity_justification": "Silenciar excepciones, continuar en estado inseguro (fail-open) o devolver trazas al cliente filtra información interna y puede saltarse controles.",
+      "remediation": "Capturar excepciones específicas, fallar de forma segura (deny by default), registrar el error en servidor y devolver al cliente mensajes genéricos sin trazas.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-027",
+      "service": "auth-service",
+      "file": "auth-service/src/internal/authorization-check.service.ts",
+      "line": 65,
+      "block_start_line": 35,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": "CWE-755",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A10:2025"
+      ],
+      "owasp_2025_names": [
+        "Manejo inadecuado de condiciones excepcionales (Mishandling of Exceptional Conditions)"
+      ],
+      "owasp_api_2023": [
+        "API8:2023"
+      ],
+      "owasp_api_2023_names": [
+        "Configuración de seguridad incorrecta (Security Misconfiguration)"
+      ],
+      "problem": "Manejo inadecuado de excepciones (fail-open, errores silenciados o expuestos)",
+      "evidence": {
+        "line": 65,
+        "line_text": "try {",
+        "snippet": "@Injectable()\nexport class AuthorizationCheckService\n  private async decide(token: string, action: string): Promise<CheckResult> {\n    const deny = (subject: string | null, reason: CheckReason) => ({\n      subject_id: subject,\n      action,\n      allowed: false,\n      reason,\n      can_read_any: false,\n    });\n    let claims;\n    try {\n      claims = await this.tokens.verify(token);\n    } catch {\n      return deny(null, 'invalid_subject_token');\n    }\n    const { sub, jti } = claims;\n    const user = await this.users.findOne({\n      where: { id: sub },\n      select: { id: true, status: true },\n    });\n    if (!user) return deny(null, 'invalid_subject_token');\n    if (await this.revoked.existsBy({ jti })) return deny(sub, 'token_revoked');\n    if (user.status !== 'active') return deny(sub, 'user_inactive');\n    let allowed: boolean;\n    let canReadAny = false;\n    if (action === ANALYZE) {",
+        "snippet_start_line": 35,
+        "occlusion_drop": 0.665,
+        "model_top_terms": [
+          "static__try_catch",
+          "static__privileged_action",
+          "static__path_param",
+          "tok__jti",
+          "tok__revoked",
+          "tok__check"
+        ],
+        "static_indicators": []
+      },
+      "confidence": 0.666,
+      "probability_vulnerable": 0.735,
+      "severity": "Media",
+      "severity_justification": "Silenciar excepciones, continuar en estado inseguro (fail-open) o devolver trazas al cliente filtra información interna y puede saltarse controles.",
+      "remediation": "Capturar excepciones específicas, fallar de forma segura (deny by default), registrar el error en servidor y devolver al cliente mensajes genéricos sin trazas.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-028",
+      "service": "stego-service",
+      "file": "stego-service/app/main.py",
+      "line": 25,
+      "block_start_line": 18,
+      "language": "python",
+      "artifact_type": "source",
+      "cwe_id": "CWE-1395",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A03:2025"
+      ],
+      "owasp_2025_names": [
+        "Fallas en la cadena de suministro de software (Software Supply Chain Failures)"
+      ],
+      "owasp_api_2023": [],
+      "owasp_api_2023_names": [],
+      "problem": "Dependencia vulnerable, sin fijar o de origen no confiable",
+      "evidence": {
+        "line": 25,
+        "line_text": "yield",
+        "snippet": "@asynccontextmanager\nasync def lifespan(app: FastAPI):\n    settings = get_settings()\n    configure_logging(settings.log_level)\n    settings.quarantine_dir.mkdir(parents=True, exist_ok=True)\n    init_db(settings.db_path)\n    logger.info(\"stego listo data_dir=%s\", settings.data_dir)\n    yield",
+        "snippet_start_line": 18,
+        "occlusion_drop": 0.62,
+        "model_top_terms": [
+          "static__dependency_manifest",
+          "static__log_line_count",
+          "static__dependency_unpinned",
+          "static__string_literal_ratio",
+          "static__symbol_density",
+          "static__config_line_ratio"
+        ],
+        "static_indicators": [
+          "dependency_unpinned"
+        ]
+      },
+      "confidence": 0.631,
+      "probability_vulnerable": 0.654,
+      "severity": "Media",
+      "severity_justification": "Versiones con CVE conocidos, rangos abiertos (*, latest) o instalación desde orígenes no verificados exponen el servicio a la cadena de suministro.",
+      "remediation": "Fijar versiones exactas con lockfiles y hashes, actualizar componentes con CVE (npm audit, pip-audit, OWASP Dependency-Check), usar imágenes base con digest y evitar curl | sh.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": true
+    },
+    {
+      "id": "VM-029",
+      "service": "auth-service",
+      "file": "auth-service/.env.example",
+      "line": 27,
+      "block_start_line": 26,
+      "language": "properties",
+      "artifact_type": "config",
+      "cwe_id": "CWE-287",
+      "label_rank": "principal",
+      "secondary_cwes": [
+        "CWE-798"
+      ],
+      "owasp_2025": [
+        "A07:2025"
+      ],
+      "owasp_2025_names": [
+        "Fallas de autenticación (Authentication Failures)"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "owasp_api_2023_names": [
+        "Autenticación incorrecta (Broken Authentication)"
+      ],
+      "problem": "Autenticación incorrecta (verificación de tokens/credenciales débil)",
+      "evidence": {
+        "line": 27,
+        "line_text": "ADMIN_USERNAME=admin",
+        "snippet": "ADMIN_EMAIL=admin@example.com\nADMIN_USERNAME=admin\nADMIN_PASSWORD=",
+        "snippet_start_line": 26,
+        "occlusion_drop": 0.013,
+        "model_top_terms": [
+          "static__privileged_action",
+          "static__config_line_ratio",
+          "tok__= admin",
+          "static__log_line_count",
+          "static__symbol_density",
+          "tok__admin"
+        ],
+        "static_indicators": []
+      },
+      "confidence": 0.63,
+      "probability_vulnerable": 0.963,
+      "severity": "Media",
+      "severity_justification": "Tokens aceptados sin verificar firma/expiración o credenciales comparadas en claro permiten suplantar usuarios. Se reduce un nivel: el archivo es una plantilla/ejemplo, no configuración desplegada.",
+      "remediation": "Verificar firma, algoritmo permitido, expiración y audiencia de los JWT; almacenar contraseñas con bcrypt/argon2 y comparar con funciones de tiempo constante.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-030",
+      "service": "auth-service",
+      "file": "auth-service/src/database/seeds/run-seed.ts",
+      "line": 18,
+      "block_start_line": 8,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": "CWE-755",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A10:2025"
+      ],
+      "owasp_2025_names": [
+        "Manejo inadecuado de condiciones excepcionales (Mishandling of Exceptional Conditions)"
+      ],
+      "owasp_api_2023": [
+        "API8:2023"
+      ],
+      "owasp_api_2023_names": [
+        "Configuración de seguridad incorrecta (Security Misconfiguration)"
+      ],
+      "problem": "Manejo inadecuado de excepciones (fail-open, errores silenciados o expuestos)",
+      "evidence": {
+        "line": 18,
+        "line_text": "`seed fallido: ${err instanceof Error ? err.message : 'error desconocido'}`,",
+        "snippet": "const logger = new Logger('Seed');\nconst env = validateEnv(process.env);\nconst ds = new DataSource(buildDataSourceOptions(env));\ntry {\n  await ds.initialize();\n  await runSeed(ds, env);\n  logger.log('seed aplicado (roles, permisos y admin inicial)');\n} catch (err: unknown) {\n  logger.error(\n    `seed fallido: ${err instanceof Error ? err.message : 'error desconocido'}`,\n  );\n  process.exitCode = 1;\n} finally {\n  if (ds.isInitialized) await ds.destroy();\n}",
+        "snippet_start_line": 8,
+        "occlusion_drop": 0.621,
+        "model_top_terms": [
+          "static__error_details_exposed",
+          "static__try_catch",
+          "static__privileged_action",
+          "static__env_secret_lookup",
+          "tok__error",
+          "tok__is"
+        ],
+        "static_indicators": [
+          "error_details_exposed"
+        ]
+      },
+      "confidence": 0.623,
+      "probability_vulnerable": 0.623,
+      "severity": "Media",
+      "severity_justification": "Silenciar excepciones, continuar en estado inseguro (fail-open) o devolver trazas al cliente filtra información interna y puede saltarse controles.",
+      "remediation": "Capturar excepciones específicas, fallar de forma segura (deny by default), registrar el error en servidor y devolver al cliente mensajes genéricos sin trazas.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": true
+    },
+    {
+      "id": "VM-031",
+      "service": "stego-service",
+      "file": "stego-service/app/routes/health.py",
+      "line": 3,
+      "block_start_line": 3,
+      "language": "python",
+      "artifact_type": "source",
+      "cwe_id": "CWE-770",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A06:2025"
+      ],
+      "owasp_2025_names": [
+        "Diseño inseguro (Insecure Design)"
+      ],
+      "owasp_api_2023": [
+        "API4:2023"
+      ],
+      "owasp_api_2023_names": [
+        "Consumo ilimitado de recursos (Unrestricted Resource Consumption)"
+      ],
+      "problem": "Consumo de recursos sin límites (paginación, tamaño, frecuencia)",
+      "evidence": {
+        "line": 3,
+        "line_text": "router = APIRouter(tags=[\"health\"])",
+        "snippet": "router = APIRouter(tags=[\"health\"])",
+        "snippet_start_line": 3,
+        "occlusion_drop": 0.592,
+        "model_top_terms": [
+          "static__symbol_density",
+          "static__config_line_ratio",
+          "tok__= api",
+          "tok__router",
+          "tok__api",
+          "static__string_literal_ratio"
+        ],
+        "static_indicators": []
+      },
+      "confidence": 0.592,
+      "probability_vulnerable": 0.82,
+      "severity": "Media",
+      "severity_justification": "Sin límites de tamaño, paginación o frecuencia un cliente puede agotar memoria, CPU o la base de datos (denegación de servicio).",
+      "remediation": "Imponer límites máximos (page size, tamaño de archivo/body, timeouts), rate limiting por usuario/IP y cuotas en el gateway.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-032",
+      "service": "auth-service",
+      "file": "auth-service/src/auth/guards/login-rate-limit.guard.ts",
+      "line": 60,
+      "block_start_line": 25,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": "CWE-770",
+      "label_rank": "principal",
+      "secondary_cwes": [],
+      "owasp_2025": [
+        "A06:2025"
+      ],
+      "owasp_2025_names": [
+        "Diseño inseguro (Insecure Design)"
+      ],
+      "owasp_api_2023": [
+        "API4:2023"
+      ],
+      "owasp_api_2023_names": [
+        "Consumo ilimitado de recursos (Unrestricted Resource Consumption)"
+      ],
+      "problem": "Consumo de recursos sin límites (paginación, tamaño, frecuencia)",
+      "evidence": {
+        "line": 60,
+        "line_text": "if (this.hits.size < 1000) return;",
+        "snippet": "@Injectable()\nexport class LoginRateLimitGuard implements CanActivate\n  private prune(now: number): void {\n    if (this.hits.size < 1000) return;\n    for (const [ip, e] of this.hits) if (now >= e.resetAt) this.hits.delete(ip);\n  }",
+        "snippet_start_line": 25,
+        "occlusion_drop": 0.472,
+        "model_top_terms": [
+          "static__pagination_param",
+          "static__symbol_density",
+          "static__rate_limiting",
+          "tok__limit",
+          "tok__size",
+          "tok__const"
+        ],
+        "static_indicators": [
+          "pagination_param"
+        ]
+      },
+      "confidence": 0.556,
+      "probability_vulnerable": 0.662,
+      "severity": "Media",
+      "severity_justification": "Sin límites de tamaño, paginación o frecuencia un cliente puede agotar memoria, CPU o la base de datos (denegación de servicio).",
+      "remediation": "Imponer límites máximos (page size, tamaño de archivo/body, timeouts), rate limiting por usuario/IP y cuotas en el gateway.",
+      "finding_type": "Potencial",
+      "status": "Requiere verificación",
+      "corroborated_by_static_indicator": true
+    },
+    {
+      "id": "VM-033",
+      "service": "auth-service",
+      "file": "auth-service/src/database/entities/index.ts",
+      "line": 10,
+      "block_start_line": 10,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": null,
+      "secondary_cwes": [],
+      "owasp_2025": [],
+      "owasp_2025_names": [],
+      "owasp_api_2023": [],
+      "owasp_api_2023_names": [],
+      "problem": "Patrón sospechoso sin evidencia suficiente para asignar una categoría",
+      "evidence": {
+        "line": 10,
+        "line_text": "export const ENTITIES = [",
+        "snippet": "export const ENTITIES = [\n  User,\n  Role,\n  UserRole,\n  Permission,\n  RolePermission,\n  RevokedToken,\n];",
+        "snippet_start_line": 10,
+        "candidates": [
+          {
+            "cwe": "CWE-285",
+            "name": "Autorización incorrecta a nivel de función",
+            "probability": 0.418
+          },
+          {
+            "cwe": "CWE-798",
+            "name": "Credenciales o secretos embebidos en el código",
+            "probability": 0.297
+          },
+          {
+            "cwe": "CWE-755",
+            "name": "Manejo inadecuado de excepciones (fail-open, errores silenciados o expuestos)",
+            "probability": 0.122
+          }
+        ],
+        "model_top_terms": [],
+        "static_indicators": []
+      },
+      "confidence": 0.979,
+      "probability_vulnerable": 0.979,
+      "severity": "Por determinar",
+      "severity_justification": "No se asigna severidad hasta que un analista confirme la categoría.",
+      "remediation": "Revisar manualmente el fragmento; candidatos del modelo: CWE-285 (0.418), CWE-798 (0.297), CWE-755 (0.122)",
+      "finding_type": "Potencial",
+      "status": "Pendiente de revisión",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-034",
+      "service": "stego-service",
+      "file": "stego-service/app/main.py",
+      "line": 15,
+      "block_start_line": 15,
+      "language": "python",
+      "artifact_type": "source",
+      "cwe_id": null,
+      "secondary_cwes": [],
+      "owasp_2025": [],
+      "owasp_2025_names": [],
+      "owasp_api_2023": [],
+      "owasp_api_2023_names": [],
+      "problem": "Patrón sospechoso sin evidencia suficiente para asignar una categoría",
+      "evidence": {
+        "line": 15,
+        "line_text": "logger = logging.getLogger(\"stego\")",
+        "snippet": "logger = logging.getLogger(\"stego\")",
+        "snippet_start_line": 15,
+        "candidates": [
+          {
+            "cwe": "CWE-532",
+            "name": "Información sensible en registros (logs)",
+            "probability": 0.539
+          },
+          {
+            "cwe": "CWE-770",
+            "name": "Consumo de recursos sin límites (paginación, tamaño, frecuencia)",
+            "probability": 0.137
+          },
+          {
+            "cwe": "CWE-639",
+            "name": "Autorización insuficiente sobre objetos (BOLA / IDOR)",
+            "probability": 0.125
+          }
+        ],
+        "model_top_terms": [],
+        "static_indicators": []
+      },
+      "confidence": 0.942,
+      "probability_vulnerable": 0.942,
+      "severity": "Por determinar",
+      "severity_justification": "No se asigna severidad hasta que un analista confirme la categoría.",
+      "remediation": "Revisar manualmente el fragmento; candidatos del modelo: CWE-532 (0.539), CWE-770 (0.137), CWE-639 (0.125)",
+      "finding_type": "Potencial",
+      "status": "Pendiente de revisión",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-035",
+      "service": "auth-service",
+      "file": "auth-service/src/users/users.service.ts",
+      "line": 37,
+      "block_start_line": 37,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": null,
+      "secondary_cwes": [],
+      "owasp_2025": [],
+      "owasp_2025_names": [],
+      "owasp_api_2023": [],
+      "owasp_api_2023_names": [],
+      "problem": "Patrón sospechoso sin evidencia suficiente para asignar una categoría",
+      "evidence": {
+        "line": 37,
+        "line_text": "@Injectable()",
+        "snippet": "@Injectable()\nexport class UsersService\n  constructor(\n    @InjectRepository(User) private readonly users: Repository<User>,\n  ) {}",
+        "snippet_start_line": 37,
+        "candidates": [
+          {
+            "cwe": "CWE-639",
+            "name": "Autorización insuficiente sobre objetos (BOLA / IDOR)",
+            "probability": 0.548
+          },
+          {
+            "cwe": "CWE-22",
+            "name": "Recorrido de rutas (Path Traversal)",
+            "probability": 0.136
+          }
+        ],
+        "model_top_terms": [],
+        "static_indicators": []
+      },
+      "confidence": 0.93,
+      "probability_vulnerable": 0.93,
+      "severity": "Por determinar",
+      "severity_justification": "No se asigna severidad hasta que un analista confirme la categoría.",
+      "remediation": "Revisar manualmente el fragmento; candidatos del modelo: CWE-639 (0.548), CWE-22 (0.136)",
+      "finding_type": "Potencial",
+      "status": "Pendiente de revisión",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-036",
+      "service": "auth-service",
+      "file": "auth-service/src/database/migrations/1793836800000-InitIdentitySchema.ts",
+      "line": 8,
+      "block_start_line": 8,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": null,
+      "secondary_cwes": [],
+      "owasp_2025": [],
+      "owasp_2025_names": [],
+      "owasp_api_2023": [],
+      "owasp_api_2023_names": [],
+      "problem": "Patrón sospechoso sin evidencia suficiente para asignar una categoría",
+      "evidence": {
+        "line": 8,
+        "line_text": "name = 'InitIdentitySchema1793836800000';",
+        "snippet": "  name = 'InitIdentitySchema1793836800000';",
+        "snippet_start_line": 8,
+        "candidates": [
+          {
+            "cwe": "CWE-798",
+            "name": "Credenciales o secretos embebidos en el código",
+            "probability": 0.492
+          },
+          {
+            "cwe": "CWE-1395",
+            "name": "Dependencia vulnerable, sin fijar o de origen no confiable",
+            "probability": 0.241
+          }
+        ],
+        "model_top_terms": [],
+        "static_indicators": []
+      },
+      "confidence": 0.929,
+      "probability_vulnerable": 0.929,
+      "severity": "Por determinar",
+      "severity_justification": "No se asigna severidad hasta que un analista confirme la categoría.",
+      "remediation": "Revisar manualmente el fragmento; candidatos del modelo: CWE-798 (0.492), CWE-1395 (0.241)",
+      "finding_type": "Potencial",
+      "status": "Pendiente de revisión",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-037",
+      "service": "auth-service",
+      "file": "auth-service/src/roles/roles.service.ts",
+      "line": 28,
+      "block_start_line": 28,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": null,
+      "secondary_cwes": [],
+      "owasp_2025": [],
+      "owasp_2025_names": [],
+      "owasp_api_2023": [],
+      "owasp_api_2023_names": [],
+      "problem": "Patrón sospechoso sin evidencia suficiente para asignar una categoría",
+      "evidence": {
+        "line": 28,
+        "line_text": "@Injectable()",
+        "snippet": "@Injectable()\nexport class RolesService\n  constructor(\n    @InjectRepository(Role) private readonly roles: Repository<Role>,\n  ) {}",
+        "snippet_start_line": 28,
+        "candidates": [
+          {
+            "cwe": "CWE-639",
+            "name": "Autorización insuficiente sobre objetos (BOLA / IDOR)",
+            "probability": 0.529
+          },
+          {
+            "cwe": "CWE-22",
+            "name": "Recorrido de rutas (Path Traversal)",
+            "probability": 0.142
+          }
+        ],
+        "model_top_terms": [],
+        "static_indicators": []
+      },
+      "confidence": 0.915,
+      "probability_vulnerable": 0.915,
+      "severity": "Por determinar",
+      "severity_justification": "No se asigna severidad hasta que un analista confirme la categoría.",
+      "remediation": "Revisar manualmente el fragmento; candidatos del modelo: CWE-639 (0.529), CWE-22 (0.142)",
+      "finding_type": "Potencial",
+      "status": "Pendiente de revisión",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-038",
+      "service": "auth-service",
+      "file": "auth-service/src/common/swagger-models.ts",
+      "line": 4,
+      "block_start_line": 4,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": null,
+      "secondary_cwes": [],
+      "owasp_2025": [],
+      "owasp_2025_names": [],
+      "owasp_api_2023": [],
+      "owasp_api_2023_names": [],
+      "problem": "Patrón sospechoso sin evidencia suficiente para asignar una categoría",
+      "evidence": {
+        "line": 4,
+        "line_text": "const STATUS = ['active', 'inactive'];",
+        "snippet": "const STATUS = ['active', 'inactive'];",
+        "snippet_start_line": 4,
+        "candidates": [
+          {
+            "cwe": "CWE-798",
+            "name": "Credenciales o secretos embebidos en el código",
+            "probability": 0.353
+          },
+          {
+            "cwe": "CWE-78",
+            "name": "Inyección de comandos del sistema operativo",
+            "probability": 0.353
+          }
+        ],
+        "model_top_terms": [],
+        "static_indicators": []
+      },
+      "confidence": 0.91,
+      "probability_vulnerable": 0.91,
+      "severity": "Por determinar",
+      "severity_justification": "No se asigna severidad hasta que un analista confirme la categoría.",
+      "remediation": "Revisar manualmente el fragmento; candidatos del modelo: CWE-798 (0.353), CWE-78 (0.353)",
+      "finding_type": "Potencial",
+      "status": "Pendiente de revisión",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-039",
+      "service": "auth-service",
+      "file": "auth-service/src/user-roles/user-roles.service.ts",
+      "line": 21,
+      "block_start_line": 21,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": null,
+      "secondary_cwes": [],
+      "owasp_2025": [],
+      "owasp_2025_names": [],
+      "owasp_api_2023": [],
+      "owasp_api_2023_names": [],
+      "problem": "Patrón sospechoso sin evidencia suficiente para asignar una categoría",
+      "evidence": {
+        "line": 21,
+        "line_text": "@Injectable()",
+        "snippet": "@Injectable()\nexport class UserRolesService\n  constructor(\n    @InjectRepository(UserRole)\n    private readonly assignments: Repository<UserRole>,\n    @InjectRepository(User) private readonly users: Repository<User>,\n    @InjectRepository(Role) private readonly roles: Repository<Role>,\n  ) {}",
+        "snippet_start_line": 21,
+        "candidates": [
+          {
+            "cwe": "CWE-639",
+            "name": "Autorización insuficiente sobre objetos (BOLA / IDOR)",
+            "probability": 0.388
+          },
+          {
+            "cwe": "CWE-22",
+            "name": "Recorrido de rutas (Path Traversal)",
+            "probability": 0.184
+          }
+        ],
+        "model_top_terms": [],
+        "static_indicators": []
+      },
+      "confidence": 0.895,
+      "probability_vulnerable": 0.895,
+      "severity": "Por determinar",
+      "severity_justification": "No se asigna severidad hasta que un analista confirme la categoría.",
+      "remediation": "Revisar manualmente el fragmento; candidatos del modelo: CWE-639 (0.388), CWE-22 (0.184)",
+      "finding_type": "Potencial",
+      "status": "Pendiente de revisión",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-040",
+      "service": "auth-service",
+      "file": "auth-service/src/database/migrations/1793836800000-InitIdentitySchema.ts",
+      "line": 7,
+      "block_start_line": 7,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": null,
+      "secondary_cwes": [],
+      "owasp_2025": [],
+      "owasp_2025_names": [],
+      "owasp_api_2023": [],
+      "owasp_api_2023_names": [],
+      "problem": "Patrón sospechoso sin evidencia suficiente para asignar una categoría",
+      "evidence": {
+        "line": 7,
+        "line_text": "export class InitIdentitySchema1793836800000 implements MigrationInterface",
+        "snippet": "export class InitIdentitySchema1793836800000 implements MigrationInterface\n  public async up(q: QueryRunner): Promise<void> {\n        expires_at timestamptz NOT NULL,\n        revoked_at timestamptz NOT NULL DEFAULT now(),\n        CONSTRAINT fk_revoked_tokens_user FOREIGN KEY (user_id)\n          REFERENCES users (id) ON DELETE CASCADE\n      )`);\n    await q.query(\n      `CREATE INDEX ix_revoked_tokens_expires_at ON revoked_tokens (expires_at)`,\n    );\n  }",
+        "snippet_start_line": 7,
+        "candidates": [
+          {
+            "cwe": "CWE-285",
+            "name": "Autorización incorrecta a nivel de función",
+            "probability": 0.39
+          },
+          {
+            "cwe": "CWE-755",
+            "name": "Manejo inadecuado de excepciones (fail-open, errores silenciados o expuestos)",
+            "probability": 0.194
+          },
+          {
+            "cwe": "CWE-16",
+            "name": "Configuración de seguridad incorrecta",
+            "probability": 0.103
+          }
+        ],
+        "model_top_terms": [],
+        "static_indicators": []
+      },
+      "confidence": 0.882,
+      "probability_vulnerable": 0.882,
+      "severity": "Por determinar",
+      "severity_justification": "No se asigna severidad hasta que un analista confirme la categoría.",
+      "remediation": "Revisar manualmente el fragmento; candidatos del modelo: CWE-285 (0.39), CWE-755 (0.194), CWE-16 (0.103)",
+      "finding_type": "Potencial",
+      "status": "Pendiente de revisión",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-041",
+      "service": "auth-service",
+      "file": "auth-service/src/internal/authorization-check.service.ts",
+      "line": 26,
+      "block_start_line": 26,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": null,
+      "secondary_cwes": [],
+      "owasp_2025": [],
+      "owasp_2025_names": [],
+      "owasp_api_2023": [],
+      "owasp_api_2023_names": [],
+      "problem": "Patrón sospechoso sin evidencia suficiente para asignar una categoría",
+      "evidence": {
+        "line": 26,
+        "line_text": "const ANALYZE = 'steganography.analyze';",
+        "snippet": "const ANALYZE = 'steganography.analyze';\nconst RESULTS_READ = 'steganography.results.read';\n/**\n * Decisión de autorización para STEGO (§6). Revalida el JWT como JwtAuthGuard\n * (firma/claims → jti no revocado → usuario activo) y resuelve el permiso con\n * AuthorizationService.can, la misma fuente que PermissionsGuard. La propiedad\n * del recurso la aplica STEGO con `can_read_any`; `resource_id` no se usa aquí.\n */",
+        "snippet_start_line": 26,
+        "candidates": [
+          {
+            "cwe": "CWE-798",
+            "name": "Credenciales o secretos embebidos en el código",
+            "probability": 0.461
+          }
+        ],
+        "model_top_terms": [],
+        "static_indicators": []
+      },
+      "confidence": 0.877,
+      "probability_vulnerable": 0.877,
+      "severity": "Por determinar",
+      "severity_justification": "No se asigna severidad hasta que un analista confirme la categoría.",
+      "remediation": "Revisar manualmente el fragmento; candidatos del modelo: CWE-798 (0.461)",
+      "finding_type": "Potencial",
+      "status": "Pendiente de revisión",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-042",
+      "service": "auth-service",
+      "file": "auth-service/src/auth/guards/login-rate-limit.guard.ts",
+      "line": 12,
+      "block_start_line": 12,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": null,
+      "secondary_cwes": [],
+      "owasp_2025": [],
+      "owasp_2025_names": [],
+      "owasp_api_2023": [],
+      "owasp_api_2023_names": [],
+      "problem": "Patrón sospechoso sin evidencia suficiente para asignar una categoría",
+      "evidence": {
+        "line": 12,
+        "line_text": "export const LOGIN_RATE_LIMIT_OPTIONS = Symbol('LOGIN_RATE_LIMIT_OPTIONS');",
+        "snippet": "export const LOGIN_RATE_LIMIT_OPTIONS = Symbol('LOGIN_RATE_LIMIT_OPTIONS');",
+        "snippet_start_line": 12,
+        "candidates": [
+          {
+            "cwe": "CWE-798",
+            "name": "Credenciales o secretos embebidos en el código",
+            "probability": 0.372
+          }
+        ],
+        "model_top_terms": [],
+        "static_indicators": []
+      },
+      "confidence": 0.863,
+      "probability_vulnerable": 0.863,
+      "severity": "Por determinar",
+      "severity_justification": "No se asigna severidad hasta que un analista confirme la categoría.",
+      "remediation": "Revisar manualmente el fragmento; candidatos del modelo: CWE-798 (0.372)",
+      "finding_type": "Potencial",
+      "status": "Pendiente de revisión",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-043",
+      "service": "stego-service",
+      "file": "stego-service/app/security/dependencies.py",
+      "line": 14,
+      "block_start_line": 14,
+      "language": "python",
+      "artifact_type": "source",
+      "cwe_id": null,
+      "secondary_cwes": [],
+      "owasp_2025": [],
+      "owasp_2025_names": [],
+      "owasp_api_2023": [],
+      "owasp_api_2023_names": [],
+      "problem": "Patrón sospechoso sin evidencia suficiente para asignar una categoría",
+      "evidence": {
+        "line": 14,
+        "line_text": "logger = logging.getLogger(\"stego.security\")",
+        "snippet": "logger = logging.getLogger(\"stego.security\")\n_bearer = HTTPBearer(auto_error=False)",
+        "snippet_start_line": 14,
+        "candidates": [
+          {
+            "cwe": "CWE-532",
+            "name": "Información sensible en registros (logs)",
+            "probability": 0.428
+          },
+          {
+            "cwe": "CWE-287",
+            "name": "Autenticación incorrecta (verificación de tokens/credenciales débil)",
+            "probability": 0.257
+          }
+        ],
+        "model_top_terms": [],
+        "static_indicators": []
+      },
+      "confidence": 0.855,
+      "probability_vulnerable": 0.855,
+      "severity": "Por determinar",
+      "severity_justification": "No se asigna severidad hasta que un analista confirme la categoría.",
+      "remediation": "Revisar manualmente el fragmento; candidatos del modelo: CWE-532 (0.428), CWE-287 (0.257)",
+      "finding_type": "Potencial",
+      "status": "Pendiente de revisión",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-044",
+      "service": "auth-service",
+      "file": "auth-service/src/database/data-source.ts",
+      "line": 6,
+      "block_start_line": 6,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": null,
+      "secondary_cwes": [],
+      "owasp_2025": [],
+      "owasp_2025_names": [],
+      "owasp_api_2023": [],
+      "owasp_api_2023_names": [],
+      "problem": "Patrón sospechoso sin evidencia suficiente para asignar una categoría",
+      "evidence": {
+        "line": 6,
+        "line_text": "export default new DataSource(buildDataSourceOptions(validateEnv(process.env)));",
+        "snippet": "export default new DataSource(buildDataSourceOptions(validateEnv(process.env)));",
+        "snippet_start_line": 6,
+        "candidates": [
+          {
+            "cwe": "CWE-22",
+            "name": "Recorrido de rutas (Path Traversal)",
+            "probability": 0.357
+          },
+          {
+            "cwe": "CWE-918",
+            "name": "Falsificación de solicitudes del lado del servidor (SSRF)",
+            "probability": 0.132
+          }
+        ],
+        "model_top_terms": [],
+        "static_indicators": []
+      },
+      "confidence": 0.814,
+      "probability_vulnerable": 0.814,
+      "severity": "Por determinar",
+      "severity_justification": "No se asigna severidad hasta que un analista confirme la categoría.",
+      "remediation": "Revisar manualmente el fragmento; candidatos del modelo: CWE-22 (0.357), CWE-918 (0.132)",
+      "finding_type": "Potencial",
+      "status": "Pendiente de revisión",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-045",
+      "service": "(infraestructura)",
+      "file": "docker-compose.yml",
+      "line": 83,
+      "block_start_line": 83,
+      "language": "yaml",
+      "artifact_type": "config",
+      "cwe_id": null,
+      "secondary_cwes": [],
+      "owasp_2025": [],
+      "owasp_2025_names": [],
+      "owasp_api_2023": [],
+      "owasp_api_2023_names": [],
+      "problem": "Patrón sospechoso sin evidencia suficiente para asignar una categoría",
+      "evidence": {
+        "line": 83,
+        "line_text": "volumes:",
+        "snippet": "volumes:\n  pgdata: {}\n  stego_data: {}",
+        "snippet_start_line": 83,
+        "candidates": [
+          {
+            "cwe": "CWE-770",
+            "name": "Consumo de recursos sin límites (paginación, tamaño, frecuencia)",
+            "probability": 0.475
+          },
+          {
+            "cwe": "CWE-639",
+            "name": "Autorización insuficiente sobre objetos (BOLA / IDOR)",
+            "probability": 0.158
+          }
+        ],
+        "model_top_terms": [],
+        "static_indicators": []
+      },
+      "confidence": 0.799,
+      "probability_vulnerable": 0.799,
+      "severity": "Por determinar",
+      "severity_justification": "No se asigna severidad hasta que un analista confirme la categoría.",
+      "remediation": "Revisar manualmente el fragmento; candidatos del modelo: CWE-770 (0.475), CWE-639 (0.158)",
+      "finding_type": "Potencial",
+      "status": "Pendiente de revisión",
+      "corroborated_by_static_indicator": false
+    },
+    {
+      "id": "VM-046",
+      "service": "auth-service",
+      "file": "auth-service/src/common/swagger-models.ts",
+      "line": 85,
+      "block_start_line": 85,
+      "language": "typescript",
+      "artifact_type": "source",
+      "cwe_id": null,
+      "secondary_cwes": [],
+      "owasp_2025": [],
+      "owasp_2025_names": [],
+      "owasp_api_2023": [],
+      "owasp_api_2023_names": [],
+      "problem": "Patrón sospechoso sin evidencia suficiente para asignar una categoría",
+      "evidence": {
+        "line": 85,
+        "line_text": "@ApiProperty({",
+        "snippet": "  @ApiProperty({\n    description: 'true solo en steganography.results.read con results.read_any',\n  })\n  can_read_any: boolean;\n}",
+        "snippet_start_line": 85,
+        "candidates": [
+          {
+            "cwe": "CWE-798",
+            "name": "Credenciales o secretos embebidos en el código",
+            "probability": 0.515
+          }
+        ],
+        "model_top_terms": [],
+        "static_indicators": []
+      },
+      "confidence": 0.794,
+      "probability_vulnerable": 0.794,
+      "severity": "Por determinar",
+      "severity_justification": "No se asigna severidad hasta que un analista confirme la categoría.",
+      "remediation": "Revisar manualmente el fragmento; candidatos del modelo: CWE-798 (0.515)",
+      "finding_type": "Potencial",
+      "status": "Pendiente de revisión",
+      "corroborated_by_static_indicator": false
+    }
+  ]
+}

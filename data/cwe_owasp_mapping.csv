@@ -1,0 +1,18 @@
+cwe_id,cwe_name,owasp_2025,owasp_2025_name,owasp_api_2023,owasp_api_2023_name,tipo_relacion
+CWE-89,Inyección SQL,A05:2025,Inyección (Injection),No aplica,,oficial
+CWE-78,Inyección de comandos del sistema operativo,A05:2025,Inyección (Injection),No aplica,,oficial
+CWE-22,Recorrido de rutas (Path Traversal),A01:2025,Pérdida de control de acceso (Broken Access Control),No aplica,,oficial
+CWE-639,Autorización insuficiente sobre objetos (BOLA / IDOR),A01:2025,Pérdida de control de acceso (Broken Access Control),API1:2023,Autorización incorrecta a nivel de objeto (Broken Object Level Authorization),oficial
+CWE-285,Autorización incorrecta a nivel de función,A01:2025,Pérdida de control de acceso (Broken Access Control),API5:2023,Autorización incorrecta a nivel de función (Broken Function Level Authorization),oficial
+CWE-915,Asignación masiva de propiedades (Mass Assignment),A08:2025,Fallas en la integridad del software o de los datos (Software or Data Integrity Failures),API3:2023,Autorización incorrecta a nivel de propiedades del objeto (Broken Object Property Level Authorization),oficial
+CWE-798,Credenciales o secretos embebidos en el código,A07:2025,Fallas de autenticación (Authentication Failures),API2:2023,Autenticación incorrecta (Broken Authentication),oficial
+CWE-287,Autenticación incorrecta (verificación de tokens/credenciales débil),A07:2025,Fallas de autenticación (Authentication Failures),API2:2023,Autenticación incorrecta (Broken Authentication),oficial
+CWE-16,Configuración de seguridad incorrecta,A02:2025,Configuración de seguridad incorrecta (Security Misconfiguration),API8:2023,Configuración de seguridad incorrecta (Security Misconfiguration),oficial
+CWE-918,Falsificación de solicitudes del lado del servidor (SSRF),A01:2025,Pérdida de control de acceso (Broken Access Control),API7:2023,Falsificación de solicitudes del lado del servidor (Server Side Request Forgery),oficial
+CWE-327,Algoritmo criptográfico débil o roto,A04:2025,Fallas criptográficas (Cryptographic Failures),No aplica,,oficial
+CWE-295,Validación de certificados TLS deshabilitada / canal inseguro con terceros,A04:2025,Fallas criptográficas (Cryptographic Failures),API10:2023,Consumo inseguro de API (Unsafe Consumption of APIs),propuesta
+CWE-502,Deserialización insegura / evaluación de datos no confiables,A08:2025,Fallas en la integridad del software o de los datos (Software or Data Integrity Failures),No aplica,,oficial
+CWE-1395,"Dependencia vulnerable, sin fijar o de origen no confiable",A03:2025,Fallas en la cadena de suministro de software (Software Supply Chain Failures),No aplica,,oficial
+CWE-532,Información sensible en registros (logs),A09:2025,"Fallas en el registro, alerta y monitoreo de seguridad (Security Logging and Alerting Failures)",No aplica,,oficial
+CWE-755,"Manejo inadecuado de excepciones (fail-open, errores silenciados o expuestos)",A10:2025,Manejo inadecuado de condiciones excepcionales (Mishandling of Exceptional Conditions),API8:2023,Configuración de seguridad incorrecta (Security Misconfiguration),propuesta
+CWE-770,"Consumo de recursos sin límites (paginación, tamaño, frecuencia)",A06:2025,Diseño inseguro (Insecure Design),API4:2023,Consumo ilimitado de recursos (Unrestricted Resource Consumption),propuesta

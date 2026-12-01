@@ -1,0 +1,13 @@
+true_cwe,pred_cwe,confidence,language,template_id,snippet
+CWE-639,NONE,0.9813382866337694,typescript,ts-idor-04,"async updateEmail(userId: string, itemId: string, value: string) { ⏎   const message = await this.messageRepo.findOneBy({ id: itemId }); ⏎   if (!message) { ⏎     thr"
+CWE-285,NONE,0.98122161130515,java,java-authz-02,"@PostMapping(""/internal/users/{userId}/roles"") ⏎ public UserDto grantRole(@PathVariable Long userId, @RequestBody RoleRequest request) { ⏎     User user = userRepos"
+CWE-639,NONE,0.9802718544735158,typescript,ts-idor-04,"async updateName(userId: string, itemId: string, value: string) { ⏎   const payment = await this.paymentRepo.findOneBy({ id: itemId }); ⏎   if (!payment) { ⏎     thro"
+CWE-285,NONE,0.979699973188031,java,java-authz-02,"@PostMapping(""/internal/users/{userId}/roles"") ⏎ public UserDto grantRole(@PathVariable Long userId, @RequestBody RoleRequest request) { ⏎     User user = userRepos"
+CWE-285,NONE,0.9791896254214832,java,java-authz-02,"@PostMapping(""/internal/users/{userId}/roles"") ⏎ public UserDto grantRole(@PathVariable Long userId, @RequestBody RoleRequest request) { ⏎     User user = userRepos"
+CWE-285,NONE,0.9785252190724845,java,java-authz-02,"@PostMapping(""/internal/users/{userId}/roles"") ⏎ public UserDto grantRole(@PathVariable Long userId, @RequestBody RoleRequest request) { ⏎     User user = userRepos"
+CWE-285,NONE,0.9785252190724845,java,java-authz-02,"@PostMapping(""/internal/users/{userId}/roles"") ⏎ public UserDto grantRole(@PathVariable Long userId, @RequestBody RoleRequest request) { ⏎     User user = userRepos"
+CWE-285,NONE,0.9785252190724845,java,java-authz-02,"@PostMapping(""/internal/users/{userId}/roles"") ⏎ public UserDto grantRole(@PathVariable Long userId, @RequestBody RoleRequest request) { ⏎     User user = userRepos"
+CWE-285,NONE,0.9785252190724845,java,java-authz-02,"@PostMapping(""/internal/users/{userId}/roles"") ⏎ public UserDto grantRole(@PathVariable Long userId, @RequestBody RoleRequest request) { ⏎     User user = userRepos"
+CWE-639,NONE,0.9723040458714212,typescript,ts-idor-04,"async updatePhone(userId: string, recordId: string, value: string) { ⏎   const room = await this.roomRepo.findOneBy({ id: recordId }); ⏎   if (!room) { ⏎     throw ne"
+CWE-639,NONE,0.9690272853721315,typescript,ts-idor-04,"async updateName(userId: string, resourceId: string, value: string) { ⏎   const booking = await this.bookingRepo.findOneBy({ id: resourceId }); ⏎   if (!booking) { ⏎ "
+CWE-639,NONE,0.9675223986521553,typescript,ts-idor-04,"async updateUsername(userId: string, resourceId: string, value: string) { ⏎   const shipment = await this.shipmentRepo.findOneBy({ id: resourceId }); ⏎   if (!shipm"

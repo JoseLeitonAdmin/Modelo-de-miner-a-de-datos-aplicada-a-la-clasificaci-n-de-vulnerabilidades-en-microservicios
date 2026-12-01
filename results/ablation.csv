@@ -1,0 +1,4 @@
+variante,accuracy,precision_macro,recall_macro,f1_macro,f1_weighted,bin_precision,bin_recall,bin_f1
+Solo TF-IDF (léxico),0.4724,0.4726,0.5228,0.48,0.4619,0.537,0.607,0.5699
+Solo características estructurales,0.5377,0.5235,0.666,0.5722,0.5358,0.6183,0.8814,0.7267
+TF-IDF + estructurales (propuesto),0.5917,0.5599,0.6249,0.5822,0.5859,0.655,0.7372,0.6937

@@ -1,0 +1,43 @@
+file,line,pred,confidence,resultado
+order-service/app/routers/orders.py,47,CWE-502,0.997,TP (CWE exacto)
+order-service/app/routers/orders.py,53,CWE-78,0.996,TP (CWE exacto)
+product-service/src/main/java/ec/espe/products/ProductController.java,35,CWE-639,0.98,TP (categoría OWASP)
+order-service/app/routers/orders.py,40,CWE-502,0.978,TP (CWE exacto)
+product-service/src/main/java/ec/espe/products/ProductController.java,38,CWE-285,0.927,FP
+order-service/app/security.py,20,CWE-287,0.998,TP (CWE exacto)
+user-service/src/app.module.ts,18,CWE-798,0.998,TP (CWE exacto)
+api-gateway/src/server.js,18,CWE-918,0.993,TP (CWE exacto)
+user-service/src/users/users.controller.ts,17,CWE-639,0.99,TP (CWE exacto)
+user-service/src/users/users.service.ts,23,CWE-89,0.986,TP (CWE exacto)
+order-service/app/security.py,13,CWE-287,0.978,FP
+order-service/app/routers/orders.py,33,CWE-89,0.96,TP (CWE exacto)
+product-service/src/main/java/ec/espe/products/ProductController.java,23,CWE-770,0.911,TP (CWE exacto)
+product-service/src/main/java/ec/espe/products/ImageService.java,25,CWE-918,0.867,TP (CWE exacto)
+user-service/src/users/users.controller.ts,27,CWE-639,0.825,TP (categoría OWASP)
+user-service/src/users/users.service.ts,14,CWE-639,0.812,FP
+user-service/src/users/users.service.ts,12,CWE-639,0.686,FP
+user-service/src/users/users.controller.ts,13,CWE-639,0.664,FP
+product-service/src/main/java/ec/espe/products/ImageService.java,13,CWE-22,0.602,FP
+user-service/src/users/users.service.ts,37,CWE-327,0.997,TP (CWE exacto)
+api-gateway/package.json,5,CWE-1395,0.994,TP (CWE exacto)
+product-service/src/main/java/ec/espe/products/PriceSigner.java,16,CWE-327,0.993,TP (CWE exacto)
+product-service/src/main/resources/application.yml,4,CWE-755,0.99,TP (CWE exacto)
+product-service/src/main/resources/application.yml,23,CWE-16,0.982,TP (CWE exacto)
+docker-compose.yml,23,CWE-16,0.971,TP (CWE exacto)
+order-service/app/routers/orders.py,28,CWE-770,0.971,FP
+api-gateway/src/server.js,9,CWE-770,0.907,TP (CWE exacto)
+api-gateway/src/server.js,13,CWE-16,0.899,TP (CWE exacto)
+product-service/pom.xml,21,CWE-1395,0.896,TP (CWE exacto)
+user-service/src/auth/jwt-auth.guard.ts,15,CWE-755,0.883,TP (CWE exacto)
+api-gateway/src/server.js,14,CWE-16,0.814,FP
+order-service/app/routers/payments.py,18,CWE-295,0.814,TP (CWE exacto)
+docker-compose.yml,37,CWE-16,0.8,TP (CWE exacto)
+order-service/requirements.txt,3,CWE-1395,0.779,TP (CWE exacto)
+user-service/Dockerfile,1,CWE-16,0.692,TP (CWE exacto)
+docker-compose.yml,18,,,FN (CWE-798)
+user-service/package.json,12,,,FN (CWE-1395)
+user-service/src/auth/auth.service.ts,13,,,FN (CWE-532)
+product-service/Dockerfile,1,,,FN (CWE-16)
+product-service/src/main/java/ec/espe/products/ProductController.java,29,,,FN (CWE-89)
+order-service/app/routers/orders.py,19,,,FN (CWE-639)
+order-service/app/routers/payments.py,16,,,FN (CWE-532)

@@ -1,8 +1,0 @@
-# Vulnerable: Hardcoded Secrets / Broken Auth (A07:2025 + API2:2023)
-spring:
-  datasource:
-    url: jdbc:postgresql://db:5432/payments_prod
-    username: postgres
-    password: "super_secret_jwt_2026"
-jwt:
-  secret: "AdminPass123!"

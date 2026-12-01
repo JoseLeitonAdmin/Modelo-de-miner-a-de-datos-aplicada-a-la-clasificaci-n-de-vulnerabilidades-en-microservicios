@@ -4,26 +4,33 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vulnminer"
-version = "0.1.0"
-description = "Herramienta CLI de minería de datos para clasificación de vulnerabilidades OWASP en microservicios"
+version = "1.0.0"
+description = "CLI de minería de datos (SEMMA, aprendizaje supervisado, sin LLM) para clasificar vulnerabilidades OWASP Top 10:2025 y OWASP API Security Top 10:2023 en microservicios"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "pandas>=2.0.0",
-    "numpy>=1.24.0",
-    "scikit-learn>=1.3.0",
-    "joblib>=1.3.0",
-    "typer>=0.9.0",
-    "rich>=13.0.0",
-    "jinja2>=3.1.0",
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "scikit-learn>=1.3",
+    "scipy>=1.10",
+    "joblib>=1.3",
+    "typer>=0.9",
+    "rich>=13.0",
+    "jinja2>=3.1",
     "pyyaml>=6.0",
-    "matplotlib>=3.7.0",
-    "seaborn>=0.12.0",
-    "ipykernel>=6.25.0"
+    "matplotlib>=3.7",
 ]
+
+[project.optional-dependencies]
+notebooks = ["ipykernel>=6.25", "nbformat>=5.9", "nbclient>=0.10", "seaborn>=0.12"]
+dev = ["pytest>=8.0"]
 
 [project.scripts]
 vulnminer = "vulnminer.cli:app"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

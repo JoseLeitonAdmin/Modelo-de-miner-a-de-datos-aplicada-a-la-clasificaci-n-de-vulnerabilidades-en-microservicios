@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      USERS_URL: http://user-service:3000
+      PRODUCTS_URL: http://product-service:8081
+      ORDERS_URL: http://order-service:8000
+    depends_on: [user-service, product-service, order-service]
+
+  user-service:
+    build: ./user-service
+    environment:
+      DB_HOST: postgres
+      DB_PASSWORD: SuperSecreta2026!
+      JWT_SECRET: ${JWT_SECRET}
+
+  product-service:
+    build: ./product-service
+    privileged: true
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+
+  order-service:
+    build: ./order-service
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      DATABASE_URL: ${ORDERS_DATABASE_URL}
+
+  postgres:
+    image: postgres:16-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}

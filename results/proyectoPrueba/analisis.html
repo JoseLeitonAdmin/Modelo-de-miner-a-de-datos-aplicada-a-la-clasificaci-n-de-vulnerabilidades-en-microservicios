@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VulnMiner · secure-chat-backend</title>
+<style>
+  :root { --green:#1b6b3a; --green2:#2e8b57; --bg:#f5f7f6; --ink:#1d2b24; --muted:#5f6f66; --line:#dfe6e2;
+          --crit:#7f1d1d; --alta:#b42318; --media:#b54708; --baja:#2f6f4e; --rev:#475467; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background:var(--bg); color:var(--ink); }
+  header { background: linear-gradient(90deg, var(--green), var(--green2)); color:#fff; padding:22px 32px; }
+  header h1 { margin:0 0 4px; font-size:22px; }
+  header p { margin:2px 0; opacity:.92; font-size:13px; }
+  main { padding:24px 32px; max-width:1400px; margin:auto; }
+  h2 { font-size:17px; margin:28px 0 10px; color:var(--green); border-bottom:2px solid var(--line); padding-bottom:4px; }
+  .cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); gap:12px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .card .k { font-size:12px; color:var(--muted); }
+  .card .v { font-size:26px; font-weight:700; margin-top:4px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; font-size:13px; }
+  th, td { padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  th { background:#eef3f0; font-weight:600; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11.5px; font-weight:600; margin:1px 2px 1px 0; }
+  .sev-Crítica { background:#fde2e2; color:var(--crit); } .sev-Alta { background:#fee4e2; color:var(--alta); }
+  .sev-Media { background:#fef0c7; color:var(--media); } .sev-Baja { background:#dcf1e4; color:var(--baja); }
+  .sev-Por { background:#eaecf0; color:var(--rev); }
+  .owasp { background:#e3efe8; color:var(--green); } .api { background:#e6edf7; color:#1f4e8c; } .cwe { background:#f2f4f7; color:#344054; }
+  .st-ok { color:var(--baja); font-weight:600; } .st-partial { color:var(--media); font-weight:600; } .st-no { color:var(--rev); font-weight:600; }
+  .filters { display:flex; flex-wrap:wrap; gap:10px; margin:6px 0 14px; }
+  select, input { padding:7px 9px; border:1px solid #c9d3cd; border-radius:7px; font-size:13px; background:#fff; }
+  .finding { background:#fff; border:1px solid var(--line); border-left:5px solid var(--rev); border-radius:10px; padding:14px 18px; margin-bottom:12px; }
+  .finding.s-Crítica { border-left-color:var(--crit);} .finding.s-Alta { border-left-color:var(--alta);} .finding.s-Media { border-left-color:var(--media);} .finding.s-Baja { border-left-color:var(--baja);}
+  .finding h3 { margin:0 0 6px; font-size:15px; }
+  .meta { font-size:12.5px; color:var(--muted); margin-bottom:8px; }
+  .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap:14px; }
+  @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+  pre { background:#0f1f17; color:#d7e4dc; padding:10px; border-radius:8px; font-size:12px; overflow-x:auto; margin:6px 0; line-height:1.45; }
+  pre .hl { background:#5b3a00; color:#ffe7b3; display:block; }
+  .label { font-size:12px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.3px; margin-top:8px; }
+  .status { display:inline-block; margin-top:8px; padding:4px 10px; border-radius:6px; background:#fff4e5; color:#93370d; font-weight:600; font-size:12.5px; }
+  .muted { color:var(--muted); font-size:12px; }
+  footer { text-align:center; color:var(--muted); font-size:12px; padding:24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>VulnMiner · Reporte de seguridad de microservicios</h1>
+  <p>Proyecto: <strong>secure-chat-backend</strong> · Fecha: 2026-12-01 08:03:30 · Estándares: api2023, owasp2025</p>
+  <p>Modelo: Regresión Logística (F1 macro validación 0.4617) · Aprendizaje supervisado · Sin LLM</p>
+</header>
+<main>
+  <div class="cards">
+    <div class="card"><div class="k">Microservicios identificados</div><div class="v">2</div></div>
+    <div class="card"><div class="k">Archivos analizados</div><div class="v">82</div></div>
+    <div class="card"><div class="k">Fragmentos clasificados</div><div class="v">211</div></div>
+    <div class="card"><div class="k">Hallazgos potenciales</div><div class="v">46</div></div>
+    <div class="card"><div class="k">Pendientes de revisión</div><div class="v">14</div></div>
+    <div class="card"><div class="k">Severidad Crítica</div><div class="v"><span class="badge sev-Crítica">1</span></div></div><div class="card"><div class="k">Severidad Alta</div><div class="v"><span class="badge sev-Alta">17</span></div></div><div class="card"><div class="k">Severidad Media</div><div class="v"><span class="badge sev-Media">14</span></div></div><div class="card"><div class="k">Severidad Baja</div><div class="v"><span class="badge sev-Baja">0</span></div></div>
+  </div>
+
+  <h2>Resultados por microservicio</h2>
+  <table>
+    <tr><th>Microservicio</th><th>Ruta</th><th>Lenguajes</th><th>Tecnologías</th><th>Archivos</th><th>Hallazgos</th><th>Crítica</th><th>Alta</th><th>Media</th><th>Baja</th><th>Pendientes</th></tr>
+    
+    <tr><td><strong>auth-service</strong></td><td><code>auth-service</code></td><td>typescript</td><td>Docker, NestJS, Node.js, TypeScript</td>
+      <td>57</td><td><strong>31</strong></td><td>1</td><td>12</td><td>7</td><td>0</td><td>11</td></tr>
+    
+    <tr><td><strong>stego-service</strong></td><td><code>stego-service</code></td><td>python</td><td>Docker, FastAPI, Python</td>
+      <td>23</td><td><strong>14</strong></td><td>0</td><td>5</td><td>7</td><td>0</td><td>2</td></tr>
+    
+    <tr><td><strong>(infraestructura)</strong></td><td><code>.</code></td><td>—</td><td>Docker Compose</td>
+      <td>2</td><td><strong>1</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+    
+  </table>
+
+  <h2>Resultados por categoría OWASP (catálogo completo de 20 categorías)</h2>
+  <table>
+    <tr><th>Estándar</th><th>Código</th><th>Categoría</th><th>CWE cubiertos por el modelo</th><th>Estado de evaluación</th><th>Hallazgos</th></tr>
+    
+    <tr><td>Top 10:2025</td><td><span class="badge owasp">A01:2025</span></td><td>Pérdida de control de acceso (Broken Access Control)</td>
+      <td>CWE-22, CWE-285, CWE-639, CWE-918</td>
+      <td><span class="st-ok">Evaluada</span></td>
+      <td><strong>6</strong></td></tr>
+    
+    <tr><td>Top 10:2025</td><td><span class="badge owasp">A02:2025</span></td><td>Configuración de seguridad incorrecta (Security Misconfiguration)</td>
+      <td>CWE-16</td>
+      <td><span class="st-ok">Evaluada</span></td>
+      <td><strong>0</strong></td></tr>
+    
+    <tr><td>Top 10:2025</td><td><span class="badge owasp">A03:2025</span></td><td>Fallas en la cadena de suministro de software (Software Supply Chain Failures)</td>
+      <td>CWE-1395</td>
+      <td><span class="st-ok">Evaluada</span></td>
+      <td><strong>3</strong></td></tr>
+    
+    <tr><td>Top 10:2025</td><td><span class="badge owasp">A04:2025</span></td><td>Fallas criptográficas (Cryptographic Failures)</td>
+      <td>CWE-295, CWE-327</td>
+      <td><span class="st-ok">Evaluada</span></td>
+      <td><strong>0</strong></td></tr>
+    
+    <tr><td>Top 10:2025</td><td><span class="badge owasp">A05:2025</span></td><td>Inyección (Injection)</td>
+      <td>CWE-78, CWE-89</td>
+      <td><span class="st-ok">Evaluada</span></td>
+      <td><strong>1</strong></td></tr>
+    
+    <tr><td>Top 10:2025</td><td><span class="badge owasp">A06:2025</span></td><td>Diseño inseguro (Insecure Design)</td>
+      <td>CWE-770</td>
+      <td><span class="st-partial">Evaluada parcialmente</span><div class="muted">Solo se evalúa la ausencia de límites de recursos (CWE-770); el diseño inseguro en general requiere modelado de amenazas.</div></td>
+      <td><strong>4</strong></td></tr>
+    
+    <tr><td>Top 10:2025</td><td><span class="badge owasp">A07:2025</span></td><td>Fallas de autenticación (Authentication Failures)</td>
+      <td>CWE-287, CWE-798</td>
+      <td><span class="st-ok">Evaluada</span></td>
+      <td><strong>12</strong></td></tr>
+    
+    <tr><td>Top 10:2025</td><td><span class="badge owasp">A08:2025</span></td><td>Fallas en la integridad del software o de los datos (Software or Data Integrity Failures)</td>
+      <td>CWE-502, CWE-915</td>
+      <td><span class="st-ok">Evaluada</span></td>
+      <td><strong>0</strong></td></tr>
+    
+    <tr><td>Top 10:2025</td><td><span class="badge owasp">A09:2025</span></td><td>Fallas en el registro, alerta y monitoreo de seguridad (Security Logging and Alerting Failures)</td>
+      <td>CWE-532</td>
+      <td><span class="st-ok">Evaluada</span></td>
+      <td><strong>1</strong></td></tr>
+    
+    <tr><td>Top 10:2025</td><td><span class="badge owasp">A10:2025</span></td><td>Manejo inadecuado de condiciones excepcionales (Mishandling of Exceptional Conditions)</td>
+      <td>CWE-755</td>
+      <td><span class="st-ok">Evaluada</span></td>
+      <td><strong>5</strong></td></tr>
+    
+    <tr><td>Top 10:2025</td><td><span class="badge owasp">API1:2023</span></td><td>Autorización incorrecta a nivel de objeto (Broken Object Level Authorization)</td>
+      <td>CWE-639</td>
+      <td><span class="st-ok">Evaluada</span></td>
+      <td><strong>1</strong></td></tr>
+    
+    <tr><td>Top 10:2025</td><td><span class="badge owasp">API2:2023</span></td><td>Autenticación incorrecta (Broken Authentication)</td>
+      <td>CWE-287, CWE-798</td>
+      <td><span class="st-ok">Evaluada</span></td>
+      <td><strong>12</strong></td></tr>
+    
+    <tr><td>Top 10:2025</td><td><span class="badge owasp">API3:2023</span></td><td>Autorización incorrecta a nivel de propiedades del objeto (Broken Object Property Level Authorization)</td>
+      <td>CWE-915</td>
+      <td><span class="st-ok">Evaluada</span></td>
+      <td><strong>0</strong></td></tr>
+    
+    <tr><td>Top 10:2025</td><td><span class="badge owasp">API4:2023</span></td><td>Consumo ilimitado de recursos (Unrestricted Resource Consumption)</td>
+      <td>CWE-770</td>
+      <td><span class="st-ok">Evaluada</span></td>
+      <td><strong>4</strong></td></tr>
+    
+    <tr><td>Top 10:2025</td><td><span class="badge owasp">API5:2023</span></td><td>Autorización incorrecta a nivel de función (Broken Function Level Authorization)</td>
+      <td>CWE-285</td>
+      <td><span class="st-ok">Evaluada</span></td>
+      <td><strong>4</strong></td></tr>
+    
+    <tr><td>Top 10:2025</td><td><span class="badge owasp">API6:2023</span></td><td>Acceso ilimitado a flujos de negocio sensibles (Unrestricted Access to Sensitive Business Flows)</td>
+      <td>—</td>
+      <td><span class="st-no">No evaluada</span><div class="muted">Requiere conocer la lógica de negocio (flujos sensibles como compras o registros masivos); no es inferible de fragmentos de código aislados.</div></td>
+      <td><strong>0</strong></td></tr>
+    
+    <tr><td>Top 10:2025</td><td><span class="badge owasp">API7:2023</span></td><td>Falsificación de solicitudes del lado del servidor (Server Side Request Forgery)</td>
+      <td>CWE-918</td>
+      <td><span class="st-ok">Evaluada</span></td>
+      <td><strong>0</strong></td></tr>
+    
+    <tr><td>Top 10:2025</td><td><span class="badge owasp">API8:2023</span></td><td>Configuración de seguridad incorrecta (Security Misconfiguration)</td>
+      <td>CWE-16, CWE-755</td>
+      <td><span class="st-ok">Evaluada</span></td>
+      <td><strong>5</strong></td></tr>
+    
+    <tr><td>Top 10:2025</td><td><span class="badge owasp">API9:2023</span></td><td>Gestión inadecuada del inventario de API (Improper Inventory Management)</td>
+      <td>—</td>
+      <td><span class="st-no">No evaluada</span><div class="muted">La gestión de inventario (versiones obsoletas, hosts no documentados) depende de la infraestructura desplegada y no del código fuente.</div></td>
+      <td><strong>0</strong></td></tr>
+    
+    <tr><td>Top 10:2025</td><td><span class="badge owasp">API10:2023</span></td><td>Consumo inseguro de API (Unsafe Consumption of APIs)</td>
+      <td>CWE-295</td>
+      <td><span class="st-ok">Evaluada</span></td>
+      <td><strong>0</strong></td></tr>
+    
+  </table>
+
+  <h2>Hallazgos</h2>
+  <div class="filters">
+    <select id="fService"><option value="">Todos los microservicios</option><option>auth-service</option><option>stego-service</option><option>(infraestructura)</option></select>
+    <select id="fCat"><option value="">Todas las categorías</option><option>A01:2025</option><option>A02:2025</option><option>A03:2025</option><option>A04:2025</option><option>A05:2025</option><option>A06:2025</option><option>A07:2025</option><option>A08:2025</option><option>A09:2025</option><option>A10:2025</option><option>API1:2023</option><option>API2:2023</option><option>API3:2023</option><option>API4:2023</option><option>API5:2023</option><option>API6:2023</option><option>API7:2023</option><option>API8:2023</option><option>API9:2023</option><option>API10:2023</option><option value="REVIEW">Pendiente de revisión</option></select>
+    <select id="fSev"><option value="">Todas las severidades</option><option>Crítica</option><option>Alta</option><option>Media</option><option>Baja</option><option>Por determinar</option></select>
+    <input id="fText" placeholder="Buscar archivo o texto…">
+    <span class="muted" id="fCount"></span>
+  </div>
+  
+  <div class="finding s-Crítica" data-service="auth-service" data-severity="Crítica"
+       data-cats="A05:2025">
+    <h3>VM-001 · Inyección de comandos del sistema operativo</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/database/migrations/1793836800000-InitIdentitySchema.ts</code> · línea 11 · typescript</div>
+    <div>
+      <span class="badge owasp" title="Inyección (Injection)">A05:2025</span>
+      
+      <span class="badge cwe">CWE-78</span>
+      <span class="badge sev-Crítica">Severidad: Crítica</span>
+      <span class="badge cwe">Confianza del modelo: 0.57</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="">export class InitIdentitySchema1793836800000 implements MigrationInterface</span>
+<span class="">  public async up(q: QueryRunner): Promise&lt;void&gt; {</span>
+<span class="hl">    await q.query(`</span>
+<span class="">      CREATE TABLE users (</span>
+<span class="">        id            uuid        PRIMARY KEY DEFAULT gen_random_uuid(),</span>
+<span class="">        username      varchar(50)  NOT NULL,</span>
+<span class="">        email         varchar(254) NOT NULL,</span>
+<span class="">        password_hash text         NOT NULL,</span>
+<span class="">        status        varchar(16)  NOT NULL DEFAULT &#39;active&#39;,</span>
+<span class="">        created_at    timestamptz  NOT NULL DEFAULT now(),</span>
+<span class="">        updated_at    timestamptz  NOT NULL DEFAULT now(),</span>
+<span class="">        CONSTRAINT uq_users_username UNIQUE (username),</span>
+<span class="">        CONSTRAINT uq_users_email    UNIQUE (email),</span>
+<span class="">        CONSTRAINT ck_users_status   CHECK (status IN (&#39;active&#39;, &#39;inactive&#39;))</span>
+<span class="">      )`);</span>
+<span class="hl">    await q.query(`</span>
+<span class="">      CREATE TABLE roles (</span>
+<span class="">        id          uuid        PRIMARY KEY DEFAULT gen_random_uuid(),</span>
+<span class="">        name        varchar(50) NOT NULL,</span>
+<span class="">        description text,</span>
+<span class="">        status      varchar(16) NOT NULL DEFAULT &#39;active&#39;,</span>
+<span class="">        created_at  timestamptz NOT NULL DEFAULT now(),</span>
+<span class="">        updated_at  timestamptz NOT NULL DEFAULT now(),</span>
+<span class="">        CONSTRAINT uq_roles_name   UNIQUE (name),</span>
+<span class="">        CONSTRAINT ck_roles_status CHECK (status IN (&#39;active&#39;, &#39;inactive&#39;))</span>
+<span class="">      )`);</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__string_literal_ratio, static__path_param, static__symbol_density, tok__name, tok__uuid, tok__random uuid</div>
+        
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>La ejecución de comandos con datos del usuario puede comprometer por completo el contenedor o el host.</div>
+        <div class="label">Recomendación de remediación</div><div>Evitar shell=True / exec con cadenas; usar listas de argumentos, librerías nativas en vez de comandos y validar contra listas blancas.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Alta" data-service="stego-service" data-severity="Alta"
+       data-cats="A01:2025">
+    <h3>VM-002 · Recorrido de rutas (Path Traversal)</h3>
+    <div class="meta">Servicio <strong>stego-service</strong> · <code>stego-service/app/files/storage.py</code> · línea 15 · python</div>
+    <div>
+      <span class="badge owasp" title="Pérdida de control de acceso (Broken Access Control)">A01:2025</span>
+      
+      <span class="badge cwe">CWE-22</span>
+      <span class="badge sev-Alta">Severidad: Alta</span>
+      <span class="badge cwe">Confianza del modelo: 0.98</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="">def quarantine(quarantine_dir: Path, analysis_id: str, data: bytes) -&gt; Path:</span>
+<span class="">    name = uuid.UUID(analysis_id).hex  # valida y normaliza: solo [0-9a-f]{32}</span>
+<span class="">    path = quarantine_dir / name</span>
+<span class="hl">    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)</span>
+<span class="">    with os.fdopen(fd, &#34;wb&#34;) as fh:</span>
+<span class="">        fh.write(data)</span>
+<span class="">    return path</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__file_access, tok__path, tok__os, tok__name, static__log_line_count, tok__fh</div>
+        <div class="muted">Indicadores estáticos que corroboran: file_access</div>
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Un nombre de archivo controlado por el usuario puede leer o sobrescribir archivos fuera del directorio previsto.</div>
+        <div class="label">Recomendación de remediación</div><div>Normalizar la ruta (realpath / Path.resolve / normalize), verificar que permanece dentro del directorio base y usar identificadores en lugar de nombres de archivo del cliente.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Alta" data-service="auth-service" data-severity="Alta"
+       data-cats="A01:2025 API5:2023">
+    <h3>VM-003 · Autorización incorrecta a nivel de función</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/user-roles/user-roles.controller.ts</code> · línea 68 · typescript</div>
+    <div>
+      <span class="badge owasp" title="Pérdida de control de acceso (Broken Access Control)">A01:2025</span>
+      <span class="badge api" title="Autorización incorrecta a nivel de función (Broken Function Level Authorization)">API5:2023</span>
+      <span class="badge cwe">CWE-285</span>
+      <span class="badge sev-Alta">Severidad: Alta</span>
+      <span class="badge cwe">Confianza del modelo: 0.90</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="">@Controller(&#39;api/user-roles&#39;)</span>
+<span class="">@UseGuards(JwtAuthGuard, PermissionsGuard)</span>
+<span class="">@RequirePermission(&#39;user_roles.manage&#39;)</span>
+<span class="">export class UserRolesController</span>
+<span class="hl">  @Delete(&#39;:id&#39;)</span>
+<span class="">  @ApiOperation({ summary: &#39;Revoca una asignación&#39; })</span>
+<span class="">  @ApiNoContentResponse({ description: &#39;Asignación eliminada&#39; })</span>
+<span class="">  @ApiResponse({ status: 400, description: &#39;id inválido&#39;, type: ErrorResponse })</span>
+<span class="">  @ApiResponse({</span>
+<span class="">    status: 404,</span>
+<span class="">    description: &#39;Asignación no encontrada&#39;,</span>
+<span class="">    type: ErrorResponse,</span>
+<span class="">  })</span>
+<span class="">  @HttpCode(204)</span>
+<span class="">  revoke(</span>
+<span class="">    @Param(&#39;id&#39;, ParseUUIDPipe) id: string,</span>
+<span class="">    @Req() req: AuthenticatedRequest,</span>
+<span class="">  ) {</span>
+<span class="">    return this.userRoles.revoke(id, req.user.id);</span>
+<span class="">  }</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__privileged_action, static__auth_dependency, static__route_definition, static__symbol_density, static__string_literal_ratio, tok__response</div>
+        <div class="muted">Indicadores estáticos que corroboran: privileged_action, route_definition</div>
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Funciones administrativas o sensibles quedan accesibles sin verificar el rol del usuario.</div>
+        <div class="label">Recomendación de remediación</div><div>Aplicar control de acceso basado en roles en cada endpoint privilegiado (@Roles/@PreAuthorize/Depends(require_role)) con política de denegación por defecto.</div>
+        <div class="status">Estado: Requiere verificación manual / prueba dinámica</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Alta" data-service="auth-service" data-severity="Alta"
+       data-cats="A07:2025 API2:2023">
+    <h3>VM-004 · Credenciales o secretos embebidos en el código</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/common/swagger.ts</code> · línea 9 · typescript</div>
+    <div>
+      <span class="badge owasp" title="Fallas de autenticación (Authentication Failures)">A07:2025</span>
+      <span class="badge api" title="Autenticación incorrecta (Broken Authentication)">API2:2023</span>
+      <span class="badge cwe">CWE-798</span>
+      <span class="badge sev-Alta">Severidad: Alta</span>
+      <span class="badge cwe">Confianza del modelo: 0.89</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="">export function setupSwagger(app: INestApplication): void {</span>
+<span class="">  const config = new DocumentBuilder()</span>
+<span class="">    .setTitle(&#39;AUTH service&#39;)</span>
+<span class="">    .setDescription(</span>
+<span class="hl">      &#39;Usuarios, roles N:M, JWT RS256 y autorización RBAC desde BD. Errores: { statusCode, message }.&#39;,</span>
+<span class="">    )</span>
+<span class="">    .setVersion(&#39;1.0&#39;)</span>
+<span class="">    .addBearerAuth({ type: &#39;http&#39;, scheme: &#39;bearer&#39;, bearerFormat: &#39;JWT&#39; })</span>
+<span class="">    .addApiKey(</span>
+<span class="">      { type: &#39;apiKey&#39;, in: &#39;header&#39;, name: &#39;X-Service-Token&#39; },</span>
+<span class="">      &#39;service-token&#39;,</span>
+<span class="">    )</span>
+<span class="">    .build();</span>
+<span class="">  SwaggerModule.setup(</span>
+<span class="">    &#39;api/docs&#39;,</span>
+<span class="">    app,</span>
+<span class="">    SwaggerModule.createDocument(app, config),</span>
+<span class="">  );</span>
+<span class="">}</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__sql_parameterized, static__string_literal_ratio, static__jwt_usage, static__log_line_count, tok__set, tok__module</div>
+        
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Un secreto en el repositorio queda expuesto a cualquiera con acceso al código o a la imagen y permite falsificar tokens o acceder a servicios.</div>
+        <div class="label">Recomendación de remediación</div><div>Mover los secretos a variables de entorno o a un gestor de secretos (Vault, AWS/GCP Secret Manager), rotar los secretos expuestos y añadir detección de secretos en CI.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Alta" data-service="stego-service" data-severity="Alta"
+       data-cats="A07:2025 API2:2023">
+    <h3>VM-005 · Credenciales o secretos embebidos en el código</h3>
+    <div class="meta">Servicio <strong>stego-service</strong> · <code>stego-service/app/detection/classifier.py</code> · línea 15 · python</div>
+    <div>
+      <span class="badge owasp" title="Fallas de autenticación (Authentication Failures)">A07:2025</span>
+      <span class="badge api" title="Autenticación incorrecta (Broken Authentication)">API2:2023</span>
+      <span class="badge cwe">CWE-798</span>
+      <span class="badge sev-Alta">Severidad: Alta</span>
+      <span class="badge cwe">Confianza del modelo: 0.80</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="">TECHNIQUE = &#34;lsb_chi_square&#34;</span>
+<span class="">LIMITATIONS = (</span>
+<span class="">    &#34;Resultado indicativo, no concluyente: &#39;sospechoso&#39; es un indicio estadístico, no una prueba. &#34;</span>
+<span class="">    &#34;El ataque chi-cuadrado detecta reemplazo LSB secuencial con tasas medias o altas; &#34;</span>
+<span class="">    &#34;pierde sensibilidad con incrustación dispersa o de baja tasa, no detecta LSB matching (±1), &#34;</span>
+<span class="hl">    &#34;técnicas en frecuencia ni datos en metadatos; imágenes planas, con paleta o pequeñas pueden &#34;</span>
+<span class="">    &#34;dar falsos positivos o resultados no concluyentes. &#39;sin_indicios&#39; no garantiza ausencia de datos ocultos.&#34;</span>
+<span class="">)</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__string_literal_ratio, static__log_line_count, tok__t, tok__no, tok__as</div>
+        
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Un secreto en el repositorio queda expuesto a cualquiera con acceso al código o a la imagen y permite falsificar tokens o acceder a servicios.</div>
+        <div class="label">Recomendación de remediación</div><div>Mover los secretos a variables de entorno o a un gestor de secretos (Vault, AWS/GCP Secret Manager), rotar los secretos expuestos y añadir detección de secretos en CI.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Alta" data-service="auth-service" data-severity="Alta"
+       data-cats="A07:2025 API2:2023">
+    <h3>VM-006 · Credenciales o secretos embebidos en el código</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/database/seeds/seed-data.ts</code> · línea 8 · typescript</div>
+    <div>
+      <span class="badge owasp" title="Fallas de autenticación (Authentication Failures)">A07:2025</span>
+      <span class="badge api" title="Autenticación incorrecta (Broken Authentication)">API2:2023</span>
+      <span class="badge cwe">CWE-798</span>
+      <span class="badge sev-Alta">Severidad: Alta</span>
+      <span class="badge cwe">Confianza del modelo: 0.79</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="">export const SEED_ROLES = [</span>
+<span class="">  {</span>
+<span class="">    name: &#39;ADMIN&#39;,</span>
+<span class="hl">    description: &#39;Administración de usuarios, roles y asignaciones&#39;,</span>
+<span class="">  },</span>
+<span class="">  { name: &#39;ANALYST&#39;, description: &#39;Análisis esteganográfico de imágenes&#39; },</span>
+<span class="">  { name: &#39;USER&#39;, description: &#39;Usuario básico del chat&#39; },</span>
+<span class="">] as const;</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__privileged_action, static__string_literal_ratio, static__log_line_count, tok__b, tok__as, tok__admin</div>
+        
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Un secreto en el repositorio queda expuesto a cualquiera con acceso al código o a la imagen y permite falsificar tokens o acceder a servicios.</div>
+        <div class="label">Recomendación de remediación</div><div>Mover los secretos a variables de entorno o a un gestor de secretos (Vault, AWS/GCP Secret Manager), rotar los secretos expuestos y añadir detección de secretos en CI.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Alta" data-service="stego-service" data-severity="Alta"
+       data-cats="A07:2025 API2:2023">
+    <h3>VM-007 · Credenciales o secretos embebidos en el código</h3>
+    <div class="meta">Servicio <strong>stego-service</strong> · <code>stego-service/app/security/authz_client.py</code> · línea 14 · python</div>
+    <div>
+      <span class="badge owasp" title="Fallas de autenticación (Authentication Failures)">A07:2025</span>
+      <span class="badge api" title="Autenticación incorrecta (Broken Authentication)">API2:2023</span>
+      <span class="badge cwe">CWE-798</span>
+      <span class="badge sev-Alta">Severidad: Alta</span>
+      <span class="badge cwe">Confianza del modelo: 0.77</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="hl">CHECK_PATH = &#34;/internal/authorization/check&#34;</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__string_literal_ratio, static__privileged_action, static__log_line_count, tok__internal</div>
+        
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Un secreto en el repositorio queda expuesto a cualquiera con acceso al código o a la imagen y permite falsificar tokens o acceder a servicios.</div>
+        <div class="label">Recomendación de remediación</div><div>Mover los secretos a variables de entorno o a un gestor de secretos (Vault, AWS/GCP Secret Manager), rotar los secretos expuestos y añadir detección de secretos en CI.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Alta" data-service="auth-service" data-severity="Alta"
+       data-cats="A01:2025 API5:2023">
+    <h3>VM-008 · Autorización incorrecta a nivel de función</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/users/users.controller.ts</code> · línea 40 · typescript</div>
+    <div>
+      <span class="badge owasp" title="Pérdida de control de acceso (Broken Access Control)">A01:2025</span>
+      <span class="badge api" title="Autorización incorrecta a nivel de función (Broken Function Level Authorization)">API5:2023</span>
+      <span class="badge cwe">CWE-285</span>
+      <span class="badge sev-Alta">Severidad: Alta</span>
+      <span class="badge cwe">Confianza del modelo: 0.75</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="">@ApiTags(&#39;users&#39;)</span>
+<span class="">@ApiBearerAuth()</span>
+<span class="">@ApiResponse({</span>
+<span class="">  status: 401,</span>
+<span class="">  description: &#39;Token ausente, inválido o revocado&#39;,</span>
+<span class="">  type: ErrorResponse,</span>
+<span class="">})</span>
+<span class="">@ApiResponse({</span>
+<span class="">  status: 403,</span>
+<span class="hl">  description: &#39;Sin permiso (solo ADMIN)&#39;,</span>
+<span class="">  type: ErrorResponse,</span>
+<span class="">})</span>
+<span class="">@Controller(&#39;api/users&#39;)</span>
+<span class="">@UseGuards(JwtAuthGuard, PermissionsGuard)</span>
+<span class="">@RequirePermission(&#39;users.manage&#39;)</span>
+<span class="">export class UsersController {</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__privileged_action, static__jwt_usage, static__auth_dependency, static__symbol_density, static__string_literal_ratio, tok__users</div>
+        <div class="muted">Indicadores estáticos que corroboran: privileged_action</div>
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Funciones administrativas o sensibles quedan accesibles sin verificar el rol del usuario.</div>
+        <div class="label">Recomendación de remediación</div><div>Aplicar control de acceso basado en roles en cada endpoint privilegiado (@Roles/@PreAuthorize/Depends(require_role)) con política de denegación por defecto.</div>
+        <div class="status">Estado: Requiere verificación manual / prueba dinámica</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Alta" data-service="auth-service" data-severity="Alta"
+       data-cats="A07:2025 API2:2023">
+    <h3>VM-009 · Credenciales o secretos embebidos en el código</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/common/swagger-models.ts</code> · línea 76 · typescript</div>
+    <div>
+      <span class="badge owasp" title="Fallas de autenticación (Authentication Failures)">A07:2025</span>
+      <span class="badge api" title="Autenticación incorrecta (Broken Authentication)">API2:2023</span>
+      <span class="badge cwe">CWE-798</span>
+      <span class="badge sev-Alta">Severidad: Alta</span>
+      <span class="badge cwe">Confianza del modelo: 0.74</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="">  @ApiProperty({ nullable: true, type: String, format: &#39;uuid&#39; })</span>
+<span class="">  subject_id: string | null;</span>
+<span class="">  @ApiProperty({ example: &#39;steganography.analyze&#39; }) action: string;</span>
+<span class="">  @ApiProperty() allowed: boolean;</span>
+<span class="">  @ApiProperty({</span>
+<span class="">    enum: [</span>
+<span class="">      &#39;active_role_grants_permission&#39;,</span>
+<span class="hl">      &#39;no_active_role_grants_permission&#39;,</span>
+<span class="">      &#39;user_inactive&#39;,</span>
+<span class="">      &#39;token_revoked&#39;,</span>
+<span class="">      &#39;invalid_subject_token&#39;,</span>
+<span class="">      &#39;unknown_action&#39;,</span>
+<span class="">    ],</span>
+<span class="">  })</span>
+<span class="">  reason: string;</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__privileged_action, static__string_literal_ratio, static__log_line_count, tok__subject, tok__active, tok__type</div>
+        
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Un secreto en el repositorio queda expuesto a cualquiera con acceso al código o a la imagen y permite falsificar tokens o acceder a servicios.</div>
+        <div class="label">Recomendación de remediación</div><div>Mover los secretos a variables de entorno o a un gestor de secretos (Vault, AWS/GCP Secret Manager), rotar los secretos expuestos y añadir detección de secretos en CI.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Alta" data-service="stego-service" data-severity="Alta"
+       data-cats="A07:2025 API2:2023">
+    <h3>VM-010 · Autenticación incorrecta (verificación de tokens/credenciales débil)</h3>
+    <div class="meta">Servicio <strong>stego-service</strong> · <code>stego-service/app/security/jwt_verifier.py</code> · línea 47 · python</div>
+    <div>
+      <span class="badge owasp" title="Fallas de autenticación (Authentication Failures)">A07:2025</span>
+      <span class="badge api" title="Autenticación incorrecta (Broken Authentication)">API2:2023</span>
+      <span class="badge cwe">CWE-287</span>
+      <span class="badge sev-Alta">Severidad: Alta</span>
+      <span class="badge cwe">Confianza del modelo: 0.68</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="">class JwtVerifier:</span>
+<span class="">    def verify(self, token: str) -&gt; VerifiedToken:</span>
+<span class="">        try:</span>
+<span class="hl">            claims = jwt.decode(</span>
+<span class="">                token,</span>
+<span class="">                self._key,</span>
+<span class="">                algorithms=[ALGORITHM],  # lista cerrada: rechaza none/HS*/otros</span>
+<span class="">                audience=self._audience,</span>
+<span class="">                issuer=self._issuer,</span>
+<span class="">                options={&#34;require&#34;: REQUIRED_CLAIMS},</span>
+<span class="">            )</span>
+<span class="">        except jwt.InvalidTokenError as exc:</span>
+<span class="">            raise TokenError(type(exc).__name__) from None</span>
+<span class="">        if not _is_uuid(claims[&#34;sub&#34;]) or not _is_uuid(claims[&#34;jti&#34;]):</span>
+<span class="">            raise TokenError(&#34;sub/jti no UUID&#34;)</span>
+<span class="">        if not isinstance(claims[&#34;exp&#34;], int):</span>
+<span class="">            raise TokenError(&#34;exp no entero&#34;)</span>
+<span class="">        return VerifiedToken(sub=claims[&#34;sub&#34;], jti=claims[&#34;jti&#34;], exp=claims[&#34;exp&#34;], raw=token)</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__auth_weak_verification, static__safe_error_handling, static__jwt_usage, static__log_line_count, static__config_line_ratio, tok__token</div>
+        <div class="muted">Indicadores estáticos que corroboran: auth_weak_verification</div>
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Tokens aceptados sin verificar firma/expiración o credenciales comparadas en claro permiten suplantar usuarios.</div>
+        <div class="label">Recomendación de remediación</div><div>Verificar firma, algoritmo permitido, expiración y audiencia de los JWT; almacenar contraseñas con bcrypt/argon2 y comparar con funciones de tiempo constante.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Alta" data-service="auth-service" data-severity="Alta"
+       data-cats="A07:2025 API2:2023">
+    <h3>VM-011 · Credenciales o secretos embebidos en el código</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/database/seeds/seed.ts</code> · línea 58 · typescript</div>
+    <div>
+      <span class="badge owasp" title="Fallas de autenticación (Authentication Failures)">A07:2025</span>
+      <span class="badge api" title="Autenticación incorrecta (Broken Authentication)">API2:2023</span>
+      <span class="badge cwe">CWE-798</span>
+      <span class="badge sev-Alta">Severidad: Alta</span>
+      <span class="badge cwe">Confianza del modelo: 0.63</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="">export async function runSeed(ds: DataSource, env: Env): Promise&lt;void&gt; {</span>
+<span class="">      `INSERT INTO user_roles (user_id, role_id)</span>
+<span class="">       SELECT u.id, r.id FROM users u, roles r</span>
+<span class="hl">       WHERE u.username = $1 AND r.name = &#39;ADMIN&#39;</span>
+<span class="">       ON CONFLICT (user_id, role_id) DO NOTHING`,</span>
+<span class="">      [env.ADMIN_USERNAME],</span>
+<span class="">    );</span>
+<span class="">  });</span>
+<span class="">}</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__sql_parameterized, static__string_literal_ratio, static__privileged_action, static__log_line_count, tok__username, tok__datasource</div>
+        
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Un secreto en el repositorio queda expuesto a cualquiera con acceso al código o a la imagen y permite falsificar tokens o acceder a servicios.</div>
+        <div class="label">Recomendación de remediación</div><div>Mover los secretos a variables de entorno o a un gestor de secretos (Vault, AWS/GCP Secret Manager), rotar los secretos expuestos y añadir detección de secretos en CI.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Alta" data-service="auth-service" data-severity="Alta"
+       data-cats="A07:2025 API2:2023">
+    <h3>VM-012 · Credenciales o secretos embebidos en el código</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/database/typeorm-options.ts</code> · línea 18 · typescript</div>
+    <div>
+      <span class="badge owasp" title="Fallas de autenticación (Authentication Failures)">A07:2025</span>
+      <span class="badge api" title="Autenticación incorrecta (Broken Authentication)">API2:2023</span>
+      <span class="badge cwe">CWE-798</span>
+      <span class="badge sev-Alta">Severidad: Alta</span>
+      <span class="badge cwe">Confianza del modelo: 0.62</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="">export function buildDataSourceOptions(env: DbEnv): DataSourceOptions {</span>
+<span class="">  return {</span>
+<span class="">    type: &#39;postgres&#39;,</span>
+<span class="">    host: env.DB_HOST,</span>
+<span class="">    port: env.DB_PORT,</span>
+<span class="">    username: env.DB_USER,</span>
+<span class="hl">    password: env.DB_PASSWORD,</span>
+<span class="">    database: env.DB_NAME,</span>
+<span class="">    entities: ENTITIES,</span>
+<span class="">    migrations: MIGRATIONS,</span>
+<span class="">    synchronize: false,</span>
+<span class="">    migrationsRun: false,</span>
+<span class="">    logging: [&#39;error&#39;],</span>
+<span class="">  };</span>
+<span class="">}</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__config_secret_literal, static__log_line_count, static__string_literal_ratio, tok__env db, tok__postgres, tok__data source</div>
+        <div class="muted">Indicadores estáticos que corroboran: config_secret_literal</div>
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Un secreto en el repositorio queda expuesto a cualquiera con acceso al código o a la imagen y permite falsificar tokens o acceder a servicios.</div>
+        <div class="label">Recomendación de remediación</div><div>Mover los secretos a variables de entorno o a un gestor de secretos (Vault, AWS/GCP Secret Manager), rotar los secretos expuestos y añadir detección de secretos en CI.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Alta" data-service="auth-service" data-severity="Alta"
+       data-cats="A07:2025 API2:2023">
+    <h3>VM-013 · Credenciales o secretos embebidos en el código</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/database/seeds/seed-data.ts</code> · línea 34 · typescript</div>
+    <div>
+      <span class="badge owasp" title="Fallas de autenticación (Authentication Failures)">A07:2025</span>
+      <span class="badge api" title="Autenticación incorrecta (Broken Authentication)">API2:2023</span>
+      <span class="badge cwe">CWE-798</span><span class="badge cwe">CWE-285 (secundario)</span>
+      <span class="badge sev-Alta">Severidad: Alta</span>
+      <span class="badge cwe">Confianza del modelo: 0.60</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="">export const SEED_ROLE_PERMISSIONS: Record&lt;RoleName, PermissionName[]&gt; = {</span>
+<span class="hl">  ADMIN: SEED_PERMISSIONS.map((p) =&gt; p.name),</span>
+<span class="">  ANALYST: [</span>
+<span class="">    &#39;profile.read&#39;,</span>
+<span class="">    &#39;steganography.analyze&#39;,</span>
+<span class="">    &#39;steganography.results.read_own&#39;,</span>
+<span class="">  ],</span>
+<span class="">  USER: [&#39;profile.read&#39;],</span>
+<span class="">};</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__privileged_action, static__string_literal_ratio, static__log_line_count, tok__p, tok__= admin, tok__admin</div>
+        
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Un secreto en el repositorio queda expuesto a cualquiera con acceso al código o a la imagen y permite falsificar tokens o acceder a servicios.</div>
+        <div class="label">Recomendación de remediación</div><div>Mover los secretos a variables de entorno o a un gestor de secretos (Vault, AWS/GCP Secret Manager), rotar los secretos expuestos y añadir detección de secretos en CI.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Alta" data-service="auth-service" data-severity="Alta"
+       data-cats="A01:2025 API1:2023">
+    <h3>VM-014 · Autorización insuficiente sobre objetos (BOLA / IDOR)</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/auth/decorators/require-permission.decorator.ts</code> · línea 7 · typescript</div>
+    <div>
+      <span class="badge owasp" title="Pérdida de control de acceso (Broken Access Control)">A01:2025</span>
+      <span class="badge api" title="Autorización incorrecta a nivel de objeto (Broken Object Level Authorization)">API1:2023</span>
+      <span class="badge cwe">CWE-639</span>
+      <span class="badge sev-Alta">Severidad: Alta</span>
+      <span class="badge cwe">Confianza del modelo: 0.59</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="hl">export const RequirePermission = Reflector.createDecorator&lt;string&gt;();</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__path_param, static__symbol_density</div>
+        <div class="muted">Indicadores estáticos que corroboran: path_param</div>
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Un usuario autenticado podría leer o modificar recursos de otros usuarios cambiando el identificador en la petición.</div>
+        <div class="label">Recomendación de remediación</div><div>Comprobar en cada operación que el recurso pertenece al usuario autenticado (owner_id == current_user.id) o que tiene un rol que lo autoriza; filtrar consultas por propietario.</div>
+        <div class="status">Estado: Requiere verificación manual / prueba dinámica</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Alta" data-service="stego-service" data-severity="Alta"
+       data-cats="A07:2025 API2:2023">
+    <h3>VM-015 · Credenciales o secretos embebidos en el código</h3>
+    <div class="meta">Servicio <strong>stego-service</strong> · <code>stego-service/app/main.py</code> · línea 32 · python</div>
+    <div>
+      <span class="badge owasp" title="Fallas de autenticación (Authentication Failures)">A07:2025</span>
+      <span class="badge api" title="Autenticación incorrecta (Broken Authentication)">API2:2023</span>
+      <span class="badge cwe">CWE-798</span>
+      <span class="badge sev-Alta">Severidad: Alta</span>
+      <span class="badge cwe">Confianza del modelo: 0.57</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="">app = FastAPI(</span>
+<span class="">    title=&#34;STEGO · Secure Chat&#34;,</span>
+<span class="">    version=&#34;1.0.0&#34;,</span>
+<span class="">    description=&#34;Análisis estadístico LSB (chi-cuadrado) de imágenes PNG/BMP. Deny by default: cada petición &#34;</span>
+<span class="hl">    &#34;protegida exige JWT RS256 válido y una decisión afirmativa de AUTH. Errores: `{\&#34;detail\&#34;: \&#34;...\&#34;}`. &#34;</span>
+<span class="">    &#34;El resultado `sospechoso` es un indicio, no una prueba.&#34;,</span>
+<span class="">    lifespan=lifespan,</span>
+<span class="">)</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__string_literal_ratio, static__jwt_usage, static__log_line_count, tok__auth, tok__app, tok__v</div>
+        
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Un secreto en el repositorio queda expuesto a cualquiera con acceso al código o a la imagen y permite falsificar tokens o acceder a servicios.</div>
+        <div class="label">Recomendación de remediación</div><div>Mover los secretos a variables de entorno o a un gestor de secretos (Vault, AWS/GCP Secret Manager), rotar los secretos expuestos y añadir detección de secretos en CI.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Alta" data-service="auth-service" data-severity="Alta"
+       data-cats="A07:2025 API2:2023">
+    <h3>VM-016 · Credenciales o secretos embebidos en el código</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/auth/auth.service.ts</code> · línea 27 · typescript</div>
+    <div>
+      <span class="badge owasp" title="Fallas de autenticación (Authentication Failures)">A07:2025</span>
+      <span class="badge api" title="Autenticación incorrecta (Broken Authentication)">API2:2023</span>
+      <span class="badge cwe">CWE-798</span><span class="badge cwe">CWE-78 (secundario)</span>
+      <span class="badge sev-Alta">Severidad: Alta</span>
+      <span class="badge cwe">Confianza del modelo: 0.57</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="hl">const INVALID = &#39;Credenciales inválidas&#39;;</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__string_literal_ratio, static__log_line_count</div>
+        
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Un secreto en el repositorio queda expuesto a cualquiera con acceso al código o a la imagen y permite falsificar tokens o acceder a servicios.</div>
+        <div class="label">Recomendación de remediación</div><div>Mover los secretos a variables de entorno o a un gestor de secretos (Vault, AWS/GCP Secret Manager), rotar los secretos expuestos y añadir detección de secretos en CI.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Alta" data-service="auth-service" data-severity="Alta"
+       data-cats="A01:2025 API5:2023">
+    <h3>VM-017 · Autorización incorrecta a nivel de función</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/auth/guards/jwt-auth.guard.ts</code> · línea 22 · typescript</div>
+    <div>
+      <span class="badge owasp" title="Pérdida de control de acceso (Broken Access Control)">A01:2025</span>
+      <span class="badge api" title="Autorización incorrecta a nivel de función (Broken Function Level Authorization)">API5:2023</span>
+      <span class="badge cwe">CWE-285</span><span class="badge cwe">CWE-287 (secundario)</span>
+      <span class="badge sev-Alta">Severidad: Alta</span>
+      <span class="badge cwe">Confianza del modelo: 0.55</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="">@Injectable()</span>
+<span class="hl">export class JwtAuthGuard implements CanActivate</span>
+<span class="">  constructor(</span>
+<span class="">    private readonly tokens: TokenService,</span>
+<span class="">    @InjectRepository(User) private readonly users: Repository&lt;User&gt;,</span>
+<span class="">    @InjectRepository(RevokedToken)</span>
+<span class="">    private readonly revoked: Repository&lt;RevokedToken&gt;,</span>
+<span class="">  ) {}</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__privileged_action, static__auth_dependency, static__symbol_density, tok__users, tok__auth guard, tok__jwtauthguard</div>
+        <div class="muted">Indicadores estáticos que corroboran: privileged_action</div>
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Funciones administrativas o sensibles quedan accesibles sin verificar el rol del usuario.</div>
+        <div class="label">Recomendación de remediación</div><div>Aplicar control de acceso basado en roles en cada endpoint privilegiado (@Roles/@PreAuthorize/Depends(require_role)) con política de denegación por defecto.</div>
+        <div class="status">Estado: Requiere verificación manual / prueba dinámica</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Alta" data-service="auth-service" data-severity="Alta"
+       data-cats="A01:2025 API5:2023">
+    <h3>VM-018 · Autorización incorrecta a nivel de función</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/database/seeds/seed-data.ts</code> · línea 34 · typescript</div>
+    <div>
+      <span class="badge owasp" title="Pérdida de control de acceso (Broken Access Control)">A01:2025</span>
+      <span class="badge api" title="Autorización incorrecta a nivel de función (Broken Function Level Authorization)">API5:2023</span>
+      <span class="badge cwe">CWE-285</span><span class="badge cwe">CWE-798 (secundario)</span>
+      <span class="badge sev-Alta">Severidad: Alta</span>
+      <span class="badge cwe">Confianza del modelo: 0.23</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="">export const SEED_ROLE_PERMISSIONS: Record&lt;RoleName, PermissionName[]&gt; = {</span>
+<span class="hl">  ADMIN: SEED_PERMISSIONS.map((p) =&gt; p.name),</span>
+<span class="">  ANALYST: [</span>
+<span class="">    &#39;profile.read&#39;,</span>
+<span class="">    &#39;steganography.analyze&#39;,</span>
+<span class="">    &#39;steganography.results.read_own&#39;,</span>
+<span class="">  ],</span>
+<span class="">  USER: [&#39;profile.read&#39;],</span>
+<span class="">};</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__privileged_action, static__symbol_density, static__string_literal_ratio, tok__role, tok__user, tok__export</div>
+        <div class="muted">Indicadores estáticos que corroboran: privileged_action</div>
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Funciones administrativas o sensibles quedan accesibles sin verificar el rol del usuario.</div>
+        <div class="label">Recomendación de remediación</div><div>Aplicar control de acceso basado en roles en cada endpoint privilegiado (@Roles/@PreAuthorize/Depends(require_role)) con política de denegación por defecto.</div>
+        <div class="status">Estado: Requiere verificación manual / prueba dinámica</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Media" data-service="auth-service" data-severity="Media"
+       data-cats="A10:2025 API8:2023">
+    <h3>VM-019 · Manejo inadecuado de excepciones (fail-open, errores silenciados o expuestos)</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/main.ts</code> · línea 20 · typescript</div>
+    <div>
+      <span class="badge owasp" title="Manejo inadecuado de condiciones excepcionales (Mishandling of Exceptional Conditions)">A10:2025</span>
+      <span class="badge api" title="Configuración de seguridad incorrecta (Security Misconfiguration)">API8:2023</span>
+      <span class="badge cwe">CWE-755</span>
+      <span class="badge sev-Media">Severidad: Media</span>
+      <span class="badge cwe">Confianza del modelo: 1.00</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="">bootstrap().catch((err: unknown) =&gt; {</span>
+<span class="">  // Solo el mensaje: sin valores de configuración.</span>
+<span class="hl">  const msg = err instanceof Error ? err.message : &#39;error desconocido&#39;;</span>
+<span class="">  new Logger(&#39;Bootstrap&#39;).error(`AUTH no pudo arrancar: ${msg}`);</span>
+<span class="">  process.exit(1);</span>
+<span class="">});</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__error_details_exposed, static__try_catch, static__env_secret_lookup, static__path_param, tok__error, tok__logger</div>
+        <div class="muted">Indicadores estáticos que corroboran: error_details_exposed</div>
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Silenciar excepciones, continuar en estado inseguro (fail-open) o devolver trazas al cliente filtra información interna y puede saltarse controles.</div>
+        <div class="label">Recomendación de remediación</div><div>Capturar excepciones específicas, fallar de forma segura (deny by default), registrar el error en servidor y devolver al cliente mensajes genéricos sin trazas.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Media" data-service="auth-service" data-severity="Media"
+       data-cats="A09:2025">
+    <h3>VM-020 · Información sensible en registros (logs)</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/auth/auth.service.ts</code> · línea 97 · typescript</div>
+    <div>
+      <span class="badge owasp" title="Fallas en el registro, alerta y monitoreo de seguridad (Security Logging and Alerting Failures)">A09:2025</span>
+      
+      <span class="badge cwe">CWE-532</span>
+      <span class="badge sev-Media">Severidad: Media</span>
+      <span class="badge cwe">Confianza del modelo: 0.92</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="">@Injectable()</span>
+<span class="">export class AuthService</span>
+<span class="">  async logout(user: AuthUser): Promise&lt;void&gt; {</span>
+<span class="">    await this.revoked</span>
+<span class="">      .createQueryBuilder()</span>
+<span class="">      .insert()</span>
+<span class="">      .values({</span>
+<span class="">        jti: user.jti,</span>
+<span class="">        userId: user.id,</span>
+<span class="">        expiresAt: new Date(user.exp * 1000),</span>
+<span class="">      })</span>
+<span class="">      .orIgnore()</span>
+<span class="">      .execute();</span>
+<span class="hl">    this.logger.log(`token_revoked user_id=${user.id} jti=${user.jti}`);</span>
+<span class="">  }</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__sensitive_in_log, static__logging_call, static__log_line_count, static__path_param, static__config_line_ratio, static__string_literal_ratio</div>
+        <div class="muted">Indicadores estáticos que corroboran: sensitive_in_log</div>
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Registrar contraseñas, tokens o datos personales expone credenciales a quien acceda a los logs o al sistema de monitoreo.</div>
+        <div class="label">Recomendación de remediación</div><div>Enmascarar o excluir datos sensibles de los logs, usar logging estructurado con filtros de redacción y ajustar niveles DEBUG/TRACE en producción.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Media" data-service="stego-service" data-severity="Media"
+       data-cats="A10:2025 API8:2023">
+    <h3>VM-021 · Manejo inadecuado de excepciones (fail-open, errores silenciados o expuestos)</h3>
+    <div class="meta">Servicio <strong>stego-service</strong> · <code>stego-service/app/security/jwt_verifier.py</code> · línea 33 · python</div>
+    <div>
+      <span class="badge owasp" title="Manejo inadecuado de condiciones excepcionales (Mishandling of Exceptional Conditions)">A10:2025</span>
+      <span class="badge api" title="Configuración de seguridad incorrecta (Security Misconfiguration)">API8:2023</span>
+      <span class="badge cwe">CWE-755</span>
+      <span class="badge sev-Media">Severidad: Media</span>
+      <span class="badge cwe">Confianza del modelo: 0.91</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="">def _is_uuid(value: object) -&gt; bool:</span>
+<span class="">    if not isinstance(value, str):</span>
+<span class="">        return False</span>
+<span class="">    try:</span>
+<span class="">        uuid.UUID(value)</span>
+<span class="">    except ValueError:</span>
+<span class="">        return False</span>
+<span class="hl">    return True</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__try_catch, tok__error, tok__is, tok__except, tok__return true, tok__return</div>
+        
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Silenciar excepciones, continuar en estado inseguro (fail-open) o devolver trazas al cliente filtra información interna y puede saltarse controles.</div>
+        <div class="label">Recomendación de remediación</div><div>Capturar excepciones específicas, fallar de forma segura (deny by default), registrar el error en servidor y devolver al cliente mensajes genéricos sin trazas.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Media" data-service="stego-service" data-severity="Media"
+       data-cats="A03:2025">
+    <h3>VM-022 · Dependencia vulnerable, sin fijar o de origen no confiable</h3>
+    <div class="meta">Servicio <strong>stego-service</strong> · <code>stego-service/requirements-dev.txt</code> · línea 3 · text</div>
+    <div>
+      <span class="badge owasp" title="Fallas en la cadena de suministro de software (Software Supply Chain Failures)">A03:2025</span>
+      
+      <span class="badge cwe">CWE-1395</span>
+      <span class="badge sev-Media">Severidad: Media</span>
+      <span class="badge cwe">Confianza del modelo: 0.79</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class=""># STEGO · tests (no entran en la imagen Docker)</span>
+<span class="">-r requirements.txt</span>
+<span class="hl">pytest==9.2.0</span>
+<span class="">respx==0.23.1</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__dependency_manifest, static__config_line_ratio, static__log_line_count, static__symbol_density, tok__2 0, static__dependency_pinned</div>
+        
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Versiones con CVE conocidos, rangos abiertos (*, latest) o instalación desde orígenes no verificados exponen el servicio a la cadena de suministro.</div>
+        <div class="label">Recomendación de remediación</div><div>Fijar versiones exactas con lockfiles y hashes, actualizar componentes con CVE (npm audit, pip-audit, OWASP Dependency-Check), usar imágenes base con digest y evitar curl | sh.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Media" data-service="stego-service" data-severity="Media"
+       data-cats="A03:2025">
+    <h3>VM-023 · Dependencia vulnerable, sin fijar o de origen no confiable</h3>
+    <div class="meta">Servicio <strong>stego-service</strong> · <code>stego-service/requirements.txt</code> · línea 4 · text</div>
+    <div>
+      <span class="badge owasp" title="Fallas en la cadena de suministro de software (Software Supply Chain Failures)">A03:2025</span>
+      
+      <span class="badge cwe">CWE-1395</span>
+      <span class="badge sev-Media">Severidad: Media</span>
+      <span class="badge cwe">Confianza del modelo: 0.76</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class=""># STEGO · dependencias de ejecución (versiones fijadas en S1; no cambiarlas)</span>
+<span class="">fastapi==0.162.0</span>
+<span class="">uvicorn[standard]==0.54.0</span>
+<span class="hl">python-multipart==0.0.33</span>
+<span class="">pydantic==2.14.2</span>
+<span class="">pydantic-settings==2.16.2</span>
+<span class="">PyJWT[crypto]==2.15.1</span>
+<span class="">cryptography==50.0.2</span>
+<span class="">httpx==0.28.1</span>
+<span class="">pillow==13.0.0</span>
+<span class="">numpy==2.5.4</span>
+<span class="">scipy==1.18.1</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__dependency_manifest, static__config_line_ratio, static__log_line_count, static__symbol_density, static__dependency_pinned, tok__2</div>
+        
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Versiones con CVE conocidos, rangos abiertos (*, latest) o instalación desde orígenes no verificados exponen el servicio a la cadena de suministro.</div>
+        <div class="label">Recomendación de remediación</div><div>Fijar versiones exactas con lockfiles y hashes, actualizar componentes con CVE (npm audit, pip-audit, OWASP Dependency-Check), usar imágenes base con digest y evitar curl | sh.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Media" data-service="auth-service" data-severity="Media"
+       data-cats="A06:2025 API4:2023">
+    <h3>VM-024 · Consumo de recursos sin límites (paginación, tamaño, frecuencia)</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/auth/guards/login-rate-limit.guard.ts</code> · línea 35 · typescript</div>
+    <div>
+      <span class="badge owasp" title="Diseño inseguro (Insecure Design)">A06:2025</span>
+      <span class="badge api" title="Consumo ilimitado de recursos (Unrestricted Resource Consumption)">API4:2023</span>
+      <span class="badge cwe">CWE-770</span>
+      <span class="badge sev-Media">Severidad: Media</span>
+      <span class="badge cwe">Confianza del modelo: 0.73</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="">@Injectable()</span>
+<span class="">export class LoginRateLimitGuard implements CanActivate</span>
+<span class="">  constructor(</span>
+<span class="">    @Optional()</span>
+<span class="">    @Inject(LOGIN_RATE_LIMIT_OPTIONS)</span>
+<span class="">    opts?: Partial&lt;RateLimitOptions&gt;,</span>
+<span class="">  ) {</span>
+<span class="hl">    this.opts = { limit: 10, windowMs: 60_000, now: Date.now, ...opts };</span>
+<span class="">  }</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__pagination_param, static__rate_limiting, static__symbol_density, static__path_param, static__config_line_ratio, tok__limit</div>
+        <div class="muted">Indicadores estáticos que corroboran: pagination_param</div>
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Sin límites de tamaño, paginación o frecuencia un cliente puede agotar memoria, CPU o la base de datos (denegación de servicio).</div>
+        <div class="label">Recomendación de remediación</div><div>Imponer límites máximos (page size, tamaño de archivo/body, timeouts), rate limiting por usuario/IP y cuotas en el gateway.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Media" data-service="stego-service" data-severity="Media"
+       data-cats="A06:2025 API4:2023">
+    <h3>VM-025 · Consumo de recursos sin límites (paginación, tamaño, frecuencia)</h3>
+    <div class="meta">Servicio <strong>stego-service</strong> · <code>stego-service/app/files/validation.py</code> · línea 48 · python</div>
+    <div>
+      <span class="badge owasp" title="Diseño inseguro (Insecure Design)">A06:2025</span>
+      <span class="badge api" title="Consumo ilimitado de recursos (Unrestricted Resource Consumption)">API4:2023</span>
+      <span class="badge cwe">CWE-770</span>
+      <span class="badge sev-Media">Severidad: Media</span>
+      <span class="badge cwe">Confianza del modelo: 0.69</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="">class _Readable(Protocol):</span>
+<span class="hl">    async def read(self, size: int = -1) -&gt; bytes: ...</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__pagination_param, static__symbol_density, tok__int, tok__1, tok__= 1, tok__bytes</div>
+        <div class="muted">Indicadores estáticos que corroboran: pagination_param</div>
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Sin límites de tamaño, paginación o frecuencia un cliente puede agotar memoria, CPU o la base de datos (denegación de servicio).</div>
+        <div class="label">Recomendación de remediación</div><div>Imponer límites máximos (page size, tamaño de archivo/body, timeouts), rate limiting por usuario/IP y cuotas en el gateway.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Media" data-service="stego-service" data-severity="Media"
+       data-cats="A10:2025 API8:2023">
+    <h3>VM-026 · Manejo inadecuado de excepciones (fail-open, errores silenciados o expuestos)</h3>
+    <div class="meta">Servicio <strong>stego-service</strong> · <code>stego-service/app/routes/analysis.py</code> · línea 70 · python</div>
+    <div>
+      <span class="badge owasp" title="Manejo inadecuado de condiciones excepcionales (Mishandling of Exceptional Conditions)">A10:2025</span>
+      <span class="badge api" title="Configuración de seguridad incorrecta (Security Misconfiguration)">API8:2023</span>
+      <span class="badge cwe">CWE-755</span>
+      <span class="badge sev-Media">Severidad: Media</span>
+      <span class="badge cwe">Confianza del modelo: 0.68</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="">def _declared_too_large(request: Request, max_bytes: int) -&gt; bool:</span>
+<span class="">    raw = request.headers.get(&#34;content-length&#34;)</span>
+<span class="">    try:</span>
+<span class="hl">        return raw is not None and int(raw) &gt; max_bytes + _MULTIPART_OVERHEAD</span>
+<span class="">    except ValueError:</span>
+<span class="">        return False  # la lectura acotada sigue siendo la barrera real</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__try_catch, static__limit_enforced, tok__error, tok__is, tok__request request, tok__except</div>
+        
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Silenciar excepciones, continuar en estado inseguro (fail-open) o devolver trazas al cliente filtra información interna y puede saltarse controles.</div>
+        <div class="label">Recomendación de remediación</div><div>Capturar excepciones específicas, fallar de forma segura (deny by default), registrar el error en servidor y devolver al cliente mensajes genéricos sin trazas.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Media" data-service="auth-service" data-severity="Media"
+       data-cats="A10:2025 API8:2023">
+    <h3>VM-027 · Manejo inadecuado de excepciones (fail-open, errores silenciados o expuestos)</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/internal/authorization-check.service.ts</code> · línea 65 · typescript</div>
+    <div>
+      <span class="badge owasp" title="Manejo inadecuado de condiciones excepcionales (Mishandling of Exceptional Conditions)">A10:2025</span>
+      <span class="badge api" title="Configuración de seguridad incorrecta (Security Misconfiguration)">API8:2023</span>
+      <span class="badge cwe">CWE-755</span>
+      <span class="badge sev-Media">Severidad: Media</span>
+      <span class="badge cwe">Confianza del modelo: 0.67</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="">@Injectable()</span>
+<span class="">export class AuthorizationCheckService</span>
+<span class="">  private async decide(token: string, action: string): Promise&lt;CheckResult&gt; {</span>
+<span class="">    const deny = (subject: string | null, reason: CheckReason) =&gt; ({</span>
+<span class="">      subject_id: subject,</span>
+<span class="">      action,</span>
+<span class="">      allowed: false,</span>
+<span class="">      reason,</span>
+<span class="">      can_read_any: false,</span>
+<span class="">    });</span>
+<span class="">    let claims;</span>
+<span class="hl">    try {</span>
+<span class="">      claims = await this.tokens.verify(token);</span>
+<span class="">    } catch {</span>
+<span class="">      return deny(null, &#39;invalid_subject_token&#39;);</span>
+<span class="">    }</span>
+<span class="">    const { sub, jti } = claims;</span>
+<span class="">    const user = await this.users.findOne({</span>
+<span class="">      where: { id: sub },</span>
+<span class="">      select: { id: true, status: true },</span>
+<span class="">    });</span>
+<span class="">    if (!user) return deny(null, &#39;invalid_subject_token&#39;);</span>
+<span class="">    if (await this.revoked.existsBy({ jti })) return deny(sub, &#39;token_revoked&#39;);</span>
+<span class="">    if (user.status !== &#39;active&#39;) return deny(sub, &#39;user_inactive&#39;);</span>
+<span class="">    let allowed: boolean;</span>
+<span class="">    let canReadAny = false;</span>
+<span class="">    if (action === ANALYZE) {</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__try_catch, static__privileged_action, static__path_param, tok__jti, tok__revoked, tok__check</div>
+        
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Silenciar excepciones, continuar en estado inseguro (fail-open) o devolver trazas al cliente filtra información interna y puede saltarse controles.</div>
+        <div class="label">Recomendación de remediación</div><div>Capturar excepciones específicas, fallar de forma segura (deny by default), registrar el error en servidor y devolver al cliente mensajes genéricos sin trazas.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Media" data-service="stego-service" data-severity="Media"
+       data-cats="A03:2025">
+    <h3>VM-028 · Dependencia vulnerable, sin fijar o de origen no confiable</h3>
+    <div class="meta">Servicio <strong>stego-service</strong> · <code>stego-service/app/main.py</code> · línea 25 · python</div>
+    <div>
+      <span class="badge owasp" title="Fallas en la cadena de suministro de software (Software Supply Chain Failures)">A03:2025</span>
+      
+      <span class="badge cwe">CWE-1395</span>
+      <span class="badge sev-Media">Severidad: Media</span>
+      <span class="badge cwe">Confianza del modelo: 0.63</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="">@asynccontextmanager</span>
+<span class="">async def lifespan(app: FastAPI):</span>
+<span class="">    settings = get_settings()</span>
+<span class="">    configure_logging(settings.log_level)</span>
+<span class="">    settings.quarantine_dir.mkdir(parents=True, exist_ok=True)</span>
+<span class="">    init_db(settings.db_path)</span>
+<span class="">    logger.info(&#34;stego listo data_dir=%s&#34;, settings.data_dir)</span>
+<span class="hl">    yield</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__dependency_manifest, static__log_line_count, static__dependency_unpinned, static__string_literal_ratio, static__symbol_density, static__config_line_ratio</div>
+        <div class="muted">Indicadores estáticos que corroboran: dependency_unpinned</div>
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Versiones con CVE conocidos, rangos abiertos (*, latest) o instalación desde orígenes no verificados exponen el servicio a la cadena de suministro.</div>
+        <div class="label">Recomendación de remediación</div><div>Fijar versiones exactas con lockfiles y hashes, actualizar componentes con CVE (npm audit, pip-audit, OWASP Dependency-Check), usar imágenes base con digest y evitar curl | sh.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Media" data-service="auth-service" data-severity="Media"
+       data-cats="A07:2025 API2:2023">
+    <h3>VM-029 · Autenticación incorrecta (verificación de tokens/credenciales débil)</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/.env.example</code> · línea 27 · properties</div>
+    <div>
+      <span class="badge owasp" title="Fallas de autenticación (Authentication Failures)">A07:2025</span>
+      <span class="badge api" title="Autenticación incorrecta (Broken Authentication)">API2:2023</span>
+      <span class="badge cwe">CWE-287</span><span class="badge cwe">CWE-798 (secundario)</span>
+      <span class="badge sev-Media">Severidad: Media</span>
+      <span class="badge cwe">Confianza del modelo: 0.63</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="">ADMIN_EMAIL=admin@example.com</span>
+<span class="hl">ADMIN_USERNAME=admin</span>
+<span class="">ADMIN_PASSWORD=</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__privileged_action, static__config_line_ratio, tok__= admin, static__log_line_count, static__symbol_density, tok__admin</div>
+        
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Tokens aceptados sin verificar firma/expiración o credenciales comparadas en claro permiten suplantar usuarios. Se reduce un nivel: el archivo es una plantilla/ejemplo, no configuración desplegada.</div>
+        <div class="label">Recomendación de remediación</div><div>Verificar firma, algoritmo permitido, expiración y audiencia de los JWT; almacenar contraseñas con bcrypt/argon2 y comparar con funciones de tiempo constante.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Media" data-service="auth-service" data-severity="Media"
+       data-cats="A10:2025 API8:2023">
+    <h3>VM-030 · Manejo inadecuado de excepciones (fail-open, errores silenciados o expuestos)</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/database/seeds/run-seed.ts</code> · línea 18 · typescript</div>
+    <div>
+      <span class="badge owasp" title="Manejo inadecuado de condiciones excepcionales (Mishandling of Exceptional Conditions)">A10:2025</span>
+      <span class="badge api" title="Configuración de seguridad incorrecta (Security Misconfiguration)">API8:2023</span>
+      <span class="badge cwe">CWE-755</span>
+      <span class="badge sev-Media">Severidad: Media</span>
+      <span class="badge cwe">Confianza del modelo: 0.62</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="">const logger = new Logger(&#39;Seed&#39;);</span>
+<span class="">const env = validateEnv(process.env);</span>
+<span class="">const ds = new DataSource(buildDataSourceOptions(env));</span>
+<span class="">try {</span>
+<span class="">  await ds.initialize();</span>
+<span class="">  await runSeed(ds, env);</span>
+<span class="">  logger.log(&#39;seed aplicado (roles, permisos y admin inicial)&#39;);</span>
+<span class="">} catch (err: unknown) {</span>
+<span class="">  logger.error(</span>
+<span class="hl">    `seed fallido: ${err instanceof Error ? err.message : &#39;error desconocido&#39;}`,</span>
+<span class="">  );</span>
+<span class="">  process.exitCode = 1;</span>
+<span class="">} finally {</span>
+<span class="">  if (ds.isInitialized) await ds.destroy();</span>
+<span class="">}</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__error_details_exposed, static__try_catch, static__privileged_action, static__env_secret_lookup, tok__error, tok__is</div>
+        <div class="muted">Indicadores estáticos que corroboran: error_details_exposed</div>
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Silenciar excepciones, continuar en estado inseguro (fail-open) o devolver trazas al cliente filtra información interna y puede saltarse controles.</div>
+        <div class="label">Recomendación de remediación</div><div>Capturar excepciones específicas, fallar de forma segura (deny by default), registrar el error en servidor y devolver al cliente mensajes genéricos sin trazas.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Media" data-service="stego-service" data-severity="Media"
+       data-cats="A06:2025 API4:2023">
+    <h3>VM-031 · Consumo de recursos sin límites (paginación, tamaño, frecuencia)</h3>
+    <div class="meta">Servicio <strong>stego-service</strong> · <code>stego-service/app/routes/health.py</code> · línea 3 · python</div>
+    <div>
+      <span class="badge owasp" title="Diseño inseguro (Insecure Design)">A06:2025</span>
+      <span class="badge api" title="Consumo ilimitado de recursos (Unrestricted Resource Consumption)">API4:2023</span>
+      <span class="badge cwe">CWE-770</span>
+      <span class="badge sev-Media">Severidad: Media</span>
+      <span class="badge cwe">Confianza del modelo: 0.59</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="hl">router = APIRouter(tags=[&#34;health&#34;])</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__symbol_density, static__config_line_ratio, tok__= api, tok__router, tok__api, static__string_literal_ratio</div>
+        
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Sin límites de tamaño, paginación o frecuencia un cliente puede agotar memoria, CPU o la base de datos (denegación de servicio).</div>
+        <div class="label">Recomendación de remediación</div><div>Imponer límites máximos (page size, tamaño de archivo/body, timeouts), rate limiting por usuario/IP y cuotas en el gateway.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Media" data-service="auth-service" data-severity="Media"
+       data-cats="A06:2025 API4:2023">
+    <h3>VM-032 · Consumo de recursos sin límites (paginación, tamaño, frecuencia)</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/auth/guards/login-rate-limit.guard.ts</code> · línea 60 · typescript</div>
+    <div>
+      <span class="badge owasp" title="Diseño inseguro (Insecure Design)">A06:2025</span>
+      <span class="badge api" title="Consumo ilimitado de recursos (Unrestricted Resource Consumption)">API4:2023</span>
+      <span class="badge cwe">CWE-770</span>
+      <span class="badge sev-Media">Severidad: Media</span>
+      <span class="badge cwe">Confianza del modelo: 0.56</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="">@Injectable()</span>
+<span class="">export class LoginRateLimitGuard implements CanActivate</span>
+<span class="">  private prune(now: number): void {</span>
+<span class="hl">    if (this.hits.size &lt; 1000) return;</span>
+<span class="">    for (const [ip, e] of this.hits) if (now &gt;= e.resetAt) this.hits.delete(ip);</span>
+<span class="">  }</span>
+</pre>
+        <div class="muted">Términos con mayor peso en la predicción: static__pagination_param, static__symbol_density, static__rate_limiting, tok__limit, tok__size, tok__const</div>
+        <div class="muted">Indicadores estáticos que corroboran: pagination_param</div>
+        
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>Sin límites de tamaño, paginación o frecuencia un cliente puede agotar memoria, CPU o la base de datos (denegación de servicio).</div>
+        <div class="label">Recomendación de remediación</div><div>Imponer límites máximos (page size, tamaño de archivo/body, timeouts), rate limiting por usuario/IP y cuotas en el gateway.</div>
+        <div class="status">Estado: Requiere verificación</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Por determinar" data-service="auth-service" data-severity="Por determinar"
+       data-cats="REVIEW">
+    <h3>VM-033 · Patrón sospechoso sin evidencia suficiente para asignar una categoría</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/database/entities/index.ts</code> · línea 10 · typescript</div>
+    <div>
+      
+      
+      <span class="badge sev-Por">Sin categoría asignada</span>
+      <span class="badge sev-Por">Severidad: Por determinar</span>
+      <span class="badge cwe">Confianza del modelo: 0.98</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="hl">export const ENTITIES = [</span>
+<span class="">  User,</span>
+<span class="">  Role,</span>
+<span class="">  UserRole,</span>
+<span class="">  Permission,</span>
+<span class="">  RolePermission,</span>
+<span class="">  RevokedToken,</span>
+<span class="">];</span>
+</pre>
+        
+        
+        <div class="muted">Candidatos del modelo: CWE-285 (0.418), CWE-798 (0.297), CWE-755 (0.122)</div>
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>No se asigna severidad hasta que un analista confirme la categoría.</div>
+        <div class="label">Recomendación de remediación</div><div>Revisar manualmente el fragmento; candidatos del modelo: CWE-285 (0.418), CWE-798 (0.297), CWE-755 (0.122)</div>
+        <div class="status">Estado: Pendiente de revisión</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Por determinar" data-service="stego-service" data-severity="Por determinar"
+       data-cats="REVIEW">
+    <h3>VM-034 · Patrón sospechoso sin evidencia suficiente para asignar una categoría</h3>
+    <div class="meta">Servicio <strong>stego-service</strong> · <code>stego-service/app/main.py</code> · línea 15 · python</div>
+    <div>
+      
+      
+      <span class="badge sev-Por">Sin categoría asignada</span>
+      <span class="badge sev-Por">Severidad: Por determinar</span>
+      <span class="badge cwe">Confianza del modelo: 0.94</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="hl">logger = logging.getLogger(&#34;stego&#34;)</span>
+</pre>
+        
+        
+        <div class="muted">Candidatos del modelo: CWE-532 (0.539), CWE-770 (0.137), CWE-639 (0.125)</div>
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>No se asigna severidad hasta que un analista confirme la categoría.</div>
+        <div class="label">Recomendación de remediación</div><div>Revisar manualmente el fragmento; candidatos del modelo: CWE-532 (0.539), CWE-770 (0.137), CWE-639 (0.125)</div>
+        <div class="status">Estado: Pendiente de revisión</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Por determinar" data-service="auth-service" data-severity="Por determinar"
+       data-cats="REVIEW">
+    <h3>VM-035 · Patrón sospechoso sin evidencia suficiente para asignar una categoría</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/users/users.service.ts</code> · línea 37 · typescript</div>
+    <div>
+      
+      
+      <span class="badge sev-Por">Sin categoría asignada</span>
+      <span class="badge sev-Por">Severidad: Por determinar</span>
+      <span class="badge cwe">Confianza del modelo: 0.93</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="hl">@Injectable()</span>
+<span class="">export class UsersService</span>
+<span class="">  constructor(</span>
+<span class="">    @InjectRepository(User) private readonly users: Repository&lt;User&gt;,</span>
+<span class="">  ) {}</span>
+</pre>
+        
+        
+        <div class="muted">Candidatos del modelo: CWE-639 (0.548), CWE-22 (0.136)</div>
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>No se asigna severidad hasta que un analista confirme la categoría.</div>
+        <div class="label">Recomendación de remediación</div><div>Revisar manualmente el fragmento; candidatos del modelo: CWE-639 (0.548), CWE-22 (0.136)</div>
+        <div class="status">Estado: Pendiente de revisión</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Por determinar" data-service="auth-service" data-severity="Por determinar"
+       data-cats="REVIEW">
+    <h3>VM-036 · Patrón sospechoso sin evidencia suficiente para asignar una categoría</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/database/migrations/1793836800000-InitIdentitySchema.ts</code> · línea 8 · typescript</div>
+    <div>
+      
+      
+      <span class="badge sev-Por">Sin categoría asignada</span>
+      <span class="badge sev-Por">Severidad: Por determinar</span>
+      <span class="badge cwe">Confianza del modelo: 0.93</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="hl">  name = &#39;InitIdentitySchema1793836800000&#39;;</span>
+</pre>
+        
+        
+        <div class="muted">Candidatos del modelo: CWE-798 (0.492), CWE-1395 (0.241)</div>
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>No se asigna severidad hasta que un analista confirme la categoría.</div>
+        <div class="label">Recomendación de remediación</div><div>Revisar manualmente el fragmento; candidatos del modelo: CWE-798 (0.492), CWE-1395 (0.241)</div>
+        <div class="status">Estado: Pendiente de revisión</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Por determinar" data-service="auth-service" data-severity="Por determinar"
+       data-cats="REVIEW">
+    <h3>VM-037 · Patrón sospechoso sin evidencia suficiente para asignar una categoría</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/roles/roles.service.ts</code> · línea 28 · typescript</div>
+    <div>
+      
+      
+      <span class="badge sev-Por">Sin categoría asignada</span>
+      <span class="badge sev-Por">Severidad: Por determinar</span>
+      <span class="badge cwe">Confianza del modelo: 0.92</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="hl">@Injectable()</span>
+<span class="">export class RolesService</span>
+<span class="">  constructor(</span>
+<span class="">    @InjectRepository(Role) private readonly roles: Repository&lt;Role&gt;,</span>
+<span class="">  ) {}</span>
+</pre>
+        
+        
+        <div class="muted">Candidatos del modelo: CWE-639 (0.529), CWE-22 (0.142)</div>
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>No se asigna severidad hasta que un analista confirme la categoría.</div>
+        <div class="label">Recomendación de remediación</div><div>Revisar manualmente el fragmento; candidatos del modelo: CWE-639 (0.529), CWE-22 (0.142)</div>
+        <div class="status">Estado: Pendiente de revisión</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Por determinar" data-service="auth-service" data-severity="Por determinar"
+       data-cats="REVIEW">
+    <h3>VM-038 · Patrón sospechoso sin evidencia suficiente para asignar una categoría</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/common/swagger-models.ts</code> · línea 4 · typescript</div>
+    <div>
+      
+      
+      <span class="badge sev-Por">Sin categoría asignada</span>
+      <span class="badge sev-Por">Severidad: Por determinar</span>
+      <span class="badge cwe">Confianza del modelo: 0.91</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="hl">const STATUS = [&#39;active&#39;, &#39;inactive&#39;];</span>
+</pre>
+        
+        
+        <div class="muted">Candidatos del modelo: CWE-798 (0.353), CWE-78 (0.353)</div>
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>No se asigna severidad hasta que un analista confirme la categoría.</div>
+        <div class="label">Recomendación de remediación</div><div>Revisar manualmente el fragmento; candidatos del modelo: CWE-798 (0.353), CWE-78 (0.353)</div>
+        <div class="status">Estado: Pendiente de revisión</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Por determinar" data-service="auth-service" data-severity="Por determinar"
+       data-cats="REVIEW">
+    <h3>VM-039 · Patrón sospechoso sin evidencia suficiente para asignar una categoría</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/user-roles/user-roles.service.ts</code> · línea 21 · typescript</div>
+    <div>
+      
+      
+      <span class="badge sev-Por">Sin categoría asignada</span>
+      <span class="badge sev-Por">Severidad: Por determinar</span>
+      <span class="badge cwe">Confianza del modelo: 0.90</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="hl">@Injectable()</span>
+<span class="">export class UserRolesService</span>
+<span class="">  constructor(</span>
+<span class="">    @InjectRepository(UserRole)</span>
+<span class="">    private readonly assignments: Repository&lt;UserRole&gt;,</span>
+<span class="">    @InjectRepository(User) private readonly users: Repository&lt;User&gt;,</span>
+<span class="">    @InjectRepository(Role) private readonly roles: Repository&lt;Role&gt;,</span>
+<span class="">  ) {}</span>
+</pre>
+        
+        
+        <div class="muted">Candidatos del modelo: CWE-639 (0.388), CWE-22 (0.184)</div>
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>No se asigna severidad hasta que un analista confirme la categoría.</div>
+        <div class="label">Recomendación de remediación</div><div>Revisar manualmente el fragmento; candidatos del modelo: CWE-639 (0.388), CWE-22 (0.184)</div>
+        <div class="status">Estado: Pendiente de revisión</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Por determinar" data-service="auth-service" data-severity="Por determinar"
+       data-cats="REVIEW">
+    <h3>VM-040 · Patrón sospechoso sin evidencia suficiente para asignar una categoría</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/database/migrations/1793836800000-InitIdentitySchema.ts</code> · línea 7 · typescript</div>
+    <div>
+      
+      
+      <span class="badge sev-Por">Sin categoría asignada</span>
+      <span class="badge sev-Por">Severidad: Por determinar</span>
+      <span class="badge cwe">Confianza del modelo: 0.88</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="hl">export class InitIdentitySchema1793836800000 implements MigrationInterface</span>
+<span class="">  public async up(q: QueryRunner): Promise&lt;void&gt; {</span>
+<span class="">        expires_at timestamptz NOT NULL,</span>
+<span class="">        revoked_at timestamptz NOT NULL DEFAULT now(),</span>
+<span class="">        CONSTRAINT fk_revoked_tokens_user FOREIGN KEY (user_id)</span>
+<span class="">          REFERENCES users (id) ON DELETE CASCADE</span>
+<span class="">      )`);</span>
+<span class="">    await q.query(</span>
+<span class="">      `CREATE INDEX ix_revoked_tokens_expires_at ON revoked_tokens (expires_at)`,</span>
+<span class="">    );</span>
+<span class="">  }</span>
+</pre>
+        
+        
+        <div class="muted">Candidatos del modelo: CWE-285 (0.39), CWE-755 (0.194), CWE-16 (0.103)</div>
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>No se asigna severidad hasta que un analista confirme la categoría.</div>
+        <div class="label">Recomendación de remediación</div><div>Revisar manualmente el fragmento; candidatos del modelo: CWE-285 (0.39), CWE-755 (0.194), CWE-16 (0.103)</div>
+        <div class="status">Estado: Pendiente de revisión</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Por determinar" data-service="auth-service" data-severity="Por determinar"
+       data-cats="REVIEW">
+    <h3>VM-041 · Patrón sospechoso sin evidencia suficiente para asignar una categoría</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/internal/authorization-check.service.ts</code> · línea 26 · typescript</div>
+    <div>
+      
+      
+      <span class="badge sev-Por">Sin categoría asignada</span>
+      <span class="badge sev-Por">Severidad: Por determinar</span>
+      <span class="badge cwe">Confianza del modelo: 0.88</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="hl">const ANALYZE = &#39;steganography.analyze&#39;;</span>
+<span class="">const RESULTS_READ = &#39;steganography.results.read&#39;;</span>
+<span class="">/**</span>
+<span class=""> * Decisión de autorización para STEGO (§6). Revalida el JWT como JwtAuthGuard</span>
+<span class=""> * (firma/claims → jti no revocado → usuario activo) y resuelve el permiso con</span>
+<span class=""> * AuthorizationService.can, la misma fuente que PermissionsGuard. La propiedad</span>
+<span class=""> * del recurso la aplica STEGO con `can_read_any`; `resource_id` no se usa aquí.</span>
+<span class=""> */</span>
+</pre>
+        
+        
+        <div class="muted">Candidatos del modelo: CWE-798 (0.461)</div>
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>No se asigna severidad hasta que un analista confirme la categoría.</div>
+        <div class="label">Recomendación de remediación</div><div>Revisar manualmente el fragmento; candidatos del modelo: CWE-798 (0.461)</div>
+        <div class="status">Estado: Pendiente de revisión</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Por determinar" data-service="auth-service" data-severity="Por determinar"
+       data-cats="REVIEW">
+    <h3>VM-042 · Patrón sospechoso sin evidencia suficiente para asignar una categoría</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/auth/guards/login-rate-limit.guard.ts</code> · línea 12 · typescript</div>
+    <div>
+      
+      
+      <span class="badge sev-Por">Sin categoría asignada</span>
+      <span class="badge sev-Por">Severidad: Por determinar</span>
+      <span class="badge cwe">Confianza del modelo: 0.86</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="hl">export const LOGIN_RATE_LIMIT_OPTIONS = Symbol(&#39;LOGIN_RATE_LIMIT_OPTIONS&#39;);</span>
+</pre>
+        
+        
+        <div class="muted">Candidatos del modelo: CWE-798 (0.372)</div>
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>No se asigna severidad hasta que un analista confirme la categoría.</div>
+        <div class="label">Recomendación de remediación</div><div>Revisar manualmente el fragmento; candidatos del modelo: CWE-798 (0.372)</div>
+        <div class="status">Estado: Pendiente de revisión</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Por determinar" data-service="stego-service" data-severity="Por determinar"
+       data-cats="REVIEW">
+    <h3>VM-043 · Patrón sospechoso sin evidencia suficiente para asignar una categoría</h3>
+    <div class="meta">Servicio <strong>stego-service</strong> · <code>stego-service/app/security/dependencies.py</code> · línea 14 · python</div>
+    <div>
+      
+      
+      <span class="badge sev-Por">Sin categoría asignada</span>
+      <span class="badge sev-Por">Severidad: Por determinar</span>
+      <span class="badge cwe">Confianza del modelo: 0.85</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="hl">logger = logging.getLogger(&#34;stego.security&#34;)</span>
+<span class="">_bearer = HTTPBearer(auto_error=False)</span>
+</pre>
+        
+        
+        <div class="muted">Candidatos del modelo: CWE-532 (0.428), CWE-287 (0.257)</div>
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>No se asigna severidad hasta que un analista confirme la categoría.</div>
+        <div class="label">Recomendación de remediación</div><div>Revisar manualmente el fragmento; candidatos del modelo: CWE-532 (0.428), CWE-287 (0.257)</div>
+        <div class="status">Estado: Pendiente de revisión</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Por determinar" data-service="auth-service" data-severity="Por determinar"
+       data-cats="REVIEW">
+    <h3>VM-044 · Patrón sospechoso sin evidencia suficiente para asignar una categoría</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/database/data-source.ts</code> · línea 6 · typescript</div>
+    <div>
+      
+      
+      <span class="badge sev-Por">Sin categoría asignada</span>
+      <span class="badge sev-Por">Severidad: Por determinar</span>
+      <span class="badge cwe">Confianza del modelo: 0.81</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="hl">export default new DataSource(buildDataSourceOptions(validateEnv(process.env)));</span>
+</pre>
+        
+        
+        <div class="muted">Candidatos del modelo: CWE-22 (0.357), CWE-918 (0.132)</div>
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>No se asigna severidad hasta que un analista confirme la categoría.</div>
+        <div class="label">Recomendación de remediación</div><div>Revisar manualmente el fragmento; candidatos del modelo: CWE-22 (0.357), CWE-918 (0.132)</div>
+        <div class="status">Estado: Pendiente de revisión</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Por determinar" data-service="(infraestructura)" data-severity="Por determinar"
+       data-cats="REVIEW">
+    <h3>VM-045 · Patrón sospechoso sin evidencia suficiente para asignar una categoría</h3>
+    <div class="meta">Servicio <strong>(infraestructura)</strong> · <code>docker-compose.yml</code> · línea 83 · yaml</div>
+    <div>
+      
+      
+      <span class="badge sev-Por">Sin categoría asignada</span>
+      <span class="badge sev-Por">Severidad: Por determinar</span>
+      <span class="badge cwe">Confianza del modelo: 0.80</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="hl">volumes:</span>
+<span class="">  pgdata: {}</span>
+<span class="">  stego_data: {}</span>
+</pre>
+        
+        
+        <div class="muted">Candidatos del modelo: CWE-770 (0.475), CWE-639 (0.158)</div>
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>No se asigna severidad hasta que un analista confirme la categoría.</div>
+        <div class="label">Recomendación de remediación</div><div>Revisar manualmente el fragmento; candidatos del modelo: CWE-770 (0.475), CWE-639 (0.158)</div>
+        <div class="status">Estado: Pendiente de revisión</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="finding s-Por determinar" data-service="auth-service" data-severity="Por determinar"
+       data-cats="REVIEW">
+    <h3>VM-046 · Patrón sospechoso sin evidencia suficiente para asignar una categoría</h3>
+    <div class="meta">Servicio <strong>auth-service</strong> · <code>auth-service/src/common/swagger-models.ts</code> · línea 85 · typescript</div>
+    <div>
+      
+      
+      <span class="badge sev-Por">Sin categoría asignada</span>
+      <span class="badge sev-Por">Severidad: Por determinar</span>
+      <span class="badge cwe">Confianza del modelo: 0.79</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="label">Evidencia técnica</div>
+        <pre><span class="hl">  @ApiProperty({</span>
+<span class="">    description: &#39;true solo en steganography.results.read con results.read_any&#39;,</span>
+<span class="">  })</span>
+<span class="">  can_read_any: boolean;</span>
+<span class="">}</span>
+</pre>
+        
+        
+        <div class="muted">Candidatos del modelo: CWE-798 (0.515)</div>
+      </div>
+      <div>
+        <div class="label">Justificación de la severidad</div><div>No se asigna severidad hasta que un analista confirme la categoría.</div>
+        <div class="label">Recomendación de remediación</div><div>Revisar manualmente el fragmento; candidatos del modelo: CWE-798 (0.515)</div>
+        <div class="status">Estado: Pendiente de revisión</div>
+        <div class="muted" style="margin-top:6px">Tipo: hallazgo potencial (no confirmado). La confianza del modelo no equivale a la severidad.</div>
+      </div>
+    </div>
+  </div>
+  
+</main>
+<footer>Generado por VulnMiner 1.0.0 · ESPE · Desarrollo de Software Seguro · Laboratorio 1</footer>
+<script>
+  const sel = id => document.getElementById(id);
+  function apply() {
+    const s = sel("fService").value, c = sel("fCat").value, v = sel("fSev").value, t = sel("fText").value.toLowerCase();
+    let n = 0;
+    document.querySelectorAll(".finding").forEach(el => {
+      const ok = (!s || el.dataset.service === s) && (!v || el.dataset.severity === v)
+              && (!c || el.dataset.cats.split(" ").includes(c)) && (!t || el.textContent.toLowerCase().includes(t));
+      el.style.display = ok ? "" : "none"; if (ok) n++;
+    });
+    sel("fCount").textContent = n + " hallazgo(s) visibles";
+  }
+  ["fService","fCat","fSev","fText"].forEach(id => sel(id).addEventListener("input", apply));
+  apply();
+</script>
+</body>
+</html>

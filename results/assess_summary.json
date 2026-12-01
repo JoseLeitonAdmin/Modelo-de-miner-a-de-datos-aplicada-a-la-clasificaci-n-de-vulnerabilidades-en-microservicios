@@ -1,0 +1,66 @@
+{
+  "selected_model": "Regresión Logística",
+  "test_multiclass": {
+    "accuracy": 0.6281,
+    "precision_macro": 0.6087,
+    "recall_macro": 0.6277,
+    "f1_macro": 0.6065,
+    "f1_weighted": 0.6233,
+    "bin_precision": 0.6928,
+    "bin_recall": 0.7186,
+    "bin_f1": 0.7055
+  },
+  "test_multilabel_owasp": {
+    "micro_precision": 0.6461,
+    "micro_recall": 0.6206,
+    "micro_f1": 0.6331,
+    "macro_f1_categorias_evaluadas": 0.6076,
+    "hamming_loss": 0.032,
+    "tasa_pendiente_revision": 0.0075,
+    "tasa_pendiente_revision_en_vulnerables": 0.0047,
+    "falsos_positivos_en_seguros": 0.3115
+  },
+  "unseen_projects": {
+    "proyecto-microservicios": {
+      "project": "proyecto-microservicios",
+      "services": [
+        "api-gateway",
+        "order-service",
+        "product-service",
+        "user-service",
+        "(infraestructura)"
+      ],
+      "blocks": 72,
+      "expected": 34,
+      "classified_findings": 35,
+      "review_findings": 4,
+      "tp_exact_cwe": 25,
+      "tp_owasp_category": 2,
+      "fp": 8,
+      "fn": 7,
+      "fn_flagged_for_review": 0,
+      "precision": 0.7714,
+      "recall": 0.7941,
+      "f1": 0.7826,
+      "owasp2025_categories_correctly_detected": [
+        "A01:2025",
+        "A02:2025",
+        "A03:2025",
+        "A04:2025",
+        "A05:2025",
+        "A06:2025",
+        "A07:2025",
+        "A08:2025",
+        "A10:2025"
+      ],
+      "api2023_categories_correctly_detected": [
+        "API10:2023",
+        "API1:2023",
+        "API2:2023",
+        "API4:2023",
+        "API7:2023",
+        "API8:2023"
+      ]
+    }
+  }
+}
